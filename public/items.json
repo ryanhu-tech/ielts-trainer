@@ -1,0 +1,19 @@
+[
+  {
+    "id": "m0-001",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m0-001.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.0,
+    "transcript": "The new student accommodation is about fifteen minutes from the main library.",
+    "prompt": "The new student ____ is about fifteen minutes from the main library.",
+    "accepted": ["accommodation"],
+    "forms": ["accommodations"],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  }
+]

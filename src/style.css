@@ -1,0 +1,28 @@
+:root { font-family: system-ui, "Noto Sans TC", sans-serif; color: #17212b; background: #fff; line-height: 1.6; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { max-width: 34rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+h1 { font-size: 1.35rem; margin: 0 0 1rem; }
+h2, legend { font-size: 1rem; font-weight: 700; margin: 0 0 .5rem; padding: 0; }
+section, fieldset { border: 0; border-top: 1px solid #d5dce3; margin: 0; padding: 1rem 0; min-width: 0; }
+fieldset label { display: inline-flex; align-items: center; gap: .4rem; min-height: 48px; margin-right: 1.25rem; }
+fieldset input { width: 1.25rem; height: 1.25rem; accent-color: #12355b; }
+legend { float: left; width: 100%; }
+legend + label { clear: both; }
+button { font: inherit; min-height: 48px; border: 1px solid #8a99a8; border-radius: 8px; background: #fff; color: inherit; touch-action: manipulation; }
+button.primary { width: 100%; background: #12355b; border-color: #12355b; color: #fff; font-weight: 700; }
+button:disabled { background: #e6eaee; border-color: #e6eaee; color: #5a6875; }
+button:focus-visible, input:focus-visible { outline: 3px solid #2f80c8; outline-offset: 2px; }
+#prompt { font-size: 1.15rem; }
+#answer { font: inherit; font-size: 1.25rem; width: 100%; min-height: 52px; padding: 0 .75rem; margin-bottom: .75rem; border: 2px solid #8a99a8; border-radius: 8px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+#keyboard { margin-bottom: .75rem; user-select: none; -webkit-user-select: none; }
+#keyboard div { display: flex; justify-content: center; gap: 4px; margin-bottom: 6px; }
+#keyboard button { flex: 1 1 0; min-width: 0; max-width: 3rem; padding: 0; font-size: 1.15rem; }
+#keyboard button.wide { flex: 3 1 0; max-width: none; font-size: 1rem; }
+#keyboard button:active { background: #cfe0f0; }
+ul { list-style: none; padding: 0; margin: 0 0 .75rem; }
+li { padding: .4rem 0; border-bottom: 1px solid #e6eaee; overflow-wrap: anywhere; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; margin: 0; }
+dd { margin: 0; font-weight: 700; }

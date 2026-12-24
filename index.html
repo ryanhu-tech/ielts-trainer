@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12355b">
+  <title>雅思聽寫 真機測試</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main>
+    <h1>雅思聽寫 真機測試</h1>
+
+    <fieldset id="mode">
+      <legend>1. 選鍵盤，兩種都要測</legend>
+      <label><input type="radio" name="kb" value="system" checked> A 手機鍵盤</label>
+      <label><input type="radio" name="kb" value="builtin"> B 網頁鍵盤</label>
+    </fieldset>
+
+    <section>
+      <h2>2. 聽一次，填一個字</h2>
+      <button id="play" class="primary" type="button" disabled>音檔載入中</button>
+      <p id="prompt" lang="en"></p>
+      <input id="answer" type="text" lang="en" aria-label="答案" autocomplete="off" autocorrect="off"
+             autocapitalize="none" spellcheck="false" inputmode="text" disabled>
+      <div id="keyboard" hidden></div>
+      <button id="submit" class="primary" type="button" disabled>交卷並存檔</button>
+    </section>
+
+    <section id="after" hidden>
+      <h2>剛才鍵盤上有出現建議字嗎？</h2>
+      <p id="transcript" lang="en"></p>
+      <div class="pair">
+        <button id="seen-yes" type="button">有</button>
+        <button id="seen-no" type="button">沒有</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. 已存紀錄：<span id="count">讀取中</span> 筆</h2>
+      <ul id="records"></ul>
+      <div class="pair">
+        <button id="export" type="button">下載備份</button>
+        <button id="share" type="button">分享到雲端硬碟</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. 裝置狀態</h2>
+      <dl>
+        <dt>離線可用</dt><dd id="s-offline">檢查中</dd>
+        <dt>資料長期保留</dt><dd id="s-persist">檢查中</dd>
+        <dt>開啟方式</dt><dd id="s-mode"></dd>
+      </dl>
+    </section>
+    <p id="message" role="status"></p>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
