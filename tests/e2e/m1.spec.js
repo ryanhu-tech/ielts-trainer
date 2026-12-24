@@ -190,7 +190,7 @@ test.describe("practice", () => {
     expect(file.suggestedFilename()).toMatch(/^ielts-backup-\d{4}-\d\d-\d\d\.json$/);
     const body = readFileSync(await file.path());
 
-    const other = await browser.newContext({ ...devices["Pixel 7"], baseURL, serviceWorkers: "block" });
+    const other = await browser.newContext({ baseURL, serviceWorkers: "block" });
     const fresh = await other.newPage();
     await openApp(fresh);
     await fresh.locator("#tab-records").click();
@@ -215,6 +215,32 @@ test.describe("practice", () => {
     expect((await rows(page, "attempt")).map(r => r.id)).toEqual(["old"]);
     await page.locator("#tab-records").click();
     await expect(page.getByRole("heading", { name: "還沒有紀錄" })).toBeVisible();
+  });
+
+  test("the number question says so and accepts words; the old unfair miss is void", async ({ page }) => {
+    await openApp(page);
+    await put(page, "attempt", [{ id: "old", milestone: "m1", kind: "new", itemId: "m1-001", errorId: null, form: "dictation", listenNo: 1,
+      input: "three hundred", result: "over_limit", confidence: 2, knewWord: null, createdAt: new Date().toISOString() }]);
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "今天 5 題" })).toBeVisible();
+    await expect(page.locator("#ios-tip")).toHaveCount(0);
+    await page.locator("#start").click();
+    await expect(page.locator("#note")).toHaveText("填數字，例如 48。");
+    await listen(page);
+    await fill(page, "three hundred and fifteen");
+    await page.locator("#send-2").click();
+    await expect(page.locator("#verdict")).toHaveText("答對了");
+    await page.locator("#next").click();
+    await expect(page.locator("#note")).toHaveText("填 1 個英文單字。");
+    await page.locator("#leave").click();
+    await page.locator("#tab-records").click();
+    await expect(page.locator("#total")).toHaveText("做了 1 題，第一次就答對 1 題。");
+  });
+
+  test("iPhone tabs are told to use the home screen", async ({ page }) => {
+    await page.addInitScript(() => { navigator.standalone = false; });
+    await openApp(page);
+    await expect(page.locator("#ios-tip")).toContainText("加入主畫面");
   });
 
   test("fits a narrow phone", async ({ page }) => {
@@ -252,7 +278,8 @@ test.describe("practice", () => {
   });
 });
 
-test("works offline after the browser is closed, with the real audio", async ({ baseURL }) => {
+test("works offline after the browser is closed, with the real audio", async ({ baseURL, browserName }) => {
+  test.skip(browserName !== "chromium", "uses a Chromium profile on disk");
   const dir = mkdtempSync(join(tmpdir(), "ielts-e2e-"));
   const launch = () => chromium.launchPersistentContext(dir, { ...devices["Pixel 7"], baseURL });
   try {

@@ -45,4 +45,9 @@ export const load = (): Promise<{ attempt: StoredRow[]; error: ErrorRecord[] }> 
   return { attempt, error };
 });
 
-export const practice = (rows: StoredRow[]): Attempt[] => rows.filter((r): r is Attempt => r.milestone === "m1");
+// The first M1 release told learners to write one word for a number and then
+// rejected "three hundred". Those answers stay stored but do not count.
+const voided = (a: Attempt) => a.itemId === "m1-001" && a.result === "over_limit";
+
+export const practice = (rows: StoredRow[]): Attempt[] =>
+  rows.filter((r): r is Attempt => r.milestone === "m1" && !voided(r as Attempt));

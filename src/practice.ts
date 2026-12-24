@@ -1,7 +1,7 @@
 import type { Backup } from "./backup";
 import { save } from "./db";
 import { attempt as guarded, h, message, monthDay, toast } from "./dom";
-import { closest, compareLetters, grade, type Letter, type Result } from "./grade";
+import { closest, compareLetters, grade, isNumber, type Letter, type Result } from "./grade";
 import { mountKeyboard } from "./keyboard";
 import { KeyLog } from "./keylog";
 import { describe } from "./labels";
@@ -19,8 +19,10 @@ const loadAudio = async (url: string): Promise<HTMLAudioElement> => {
   return new Audio(URL.createObjectURL(await res.blob()));
 };
 
-// Asking "did you know this word?" makes no sense for a number or a date
-const isNumber = (item: Item) => /\d/.test(item.accepted[0]);
+function hint(item: Item): string {
+  if (!isNumber(item)) return item.maxWords === 1 ? "填 1 個英文單字。" : `最多填 ${item.maxWords} 個英文單字。`;
+  return /[a-z]/i.test(item.accepted[0]) ? "填日期，例如 5 May。" : "填數字，例如 48。";
+}
 
 // Keep "£" and the comma on the same line as the gap
 function sentence(before: string, gap: HTMLElement, after: string): Node[] {
@@ -71,7 +73,7 @@ export function practiceScreen({ queue: initial, data, keyboard, done }: Options
       autocapitalize: "none", spellcheck: "false", inputmode: keyboard === "builtin" ? "none" : "text", disabled: true,
     });
     const play = h("button", { id: "play", class: "primary", type: "button", disabled: true }, "音檔載入中");
-    const note = h("p", { id: "note", role: "status" }, `答案最多 ${item.maxWords} 個字。`);
+    const note = h("p", { id: "note", role: "status" }, hint(item));
     const submit = h("div", { id: "submit", class: "submit" });
     const keys = h("div", { id: "keyboard", hidden: keyboard !== "builtin" });
     mountKeyboard(keys, input);
@@ -150,6 +152,7 @@ export function practiceScreen({ queue: initial, data, keyboard, done }: Options
       const row: Attempt = {
         id: crypto.randomUUID(), milestone: "m1", kind: q.kind, itemId: item.id, errorId: existing?.id ?? null,
         form: "dictation", listenNo, input: typed, result, confidence,
+        // "Did you know this word?" makes no sense for a number or a date
         knewWord: result !== "correct" && isNumber(item) ? true : null,
         firstKeyMs: log.firstKeyMs(endedAt), typingMs: log.typingMs(), backspaces: log.deletions,
         maxInsert: log.maxInsert, keyboard, createdAt: now.toISOString(),
@@ -190,7 +193,7 @@ export function practiceScreen({ queue: initial, data, keyboard, done }: Options
           listenNo = 2;
           endedAt = null;
           log = new KeyLog(input.value.length);
-          note.textContent = result === "over_limit" ? `超過字數。答案最多 ${item.maxWords} 個字，再聽一次。` : "還不對。再聽一次，改好再交。";
+          note.textContent = result === "over_limit" ? `超過字數。${hint(item)}再聽一次。` : `還不對。${hint(item)}再聽一次，改好再交。`;
           note.className = "wrong";
           submit.replaceChildren();
           input.disabled = true;

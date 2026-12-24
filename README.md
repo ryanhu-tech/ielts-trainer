@@ -19,6 +19,8 @@ npm run e2e          # 先 build；需要 npx playwright install chromium-headle
 
 推到 `main` 會自動測試並部署到 GitHub Pages。
 
+`ENGINE=webkit npm run e2e` 用 Safari 引擎模擬 iPhone 跑同一套測試；`BROWSER_PATH` 可指定瀏覽器執行檔。
+
 WSL 缺少瀏覽器的系統函式庫又不想用 sudo 時，可用 conda-forge 裝在獨立環境，再設定 `LD_LIBRARY_PATH` 執行 `npm run e2e`。
 
 ## 題目與音檔

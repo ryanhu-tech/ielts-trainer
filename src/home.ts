@@ -30,10 +30,16 @@ export function homeScreen(data: HomeData, start: (queue: Question[]) => void): 
     }
   }
 
+  // Only iOS browsers have navigator.standalone. Safari there may clear a site
+  // after a week without visits, and a home-screen app has its own storage.
+  const iosTab = (navigator as { standalone?: boolean }).standalone === false;
   const names = ["一", "二", "三", "四", "五", "六", "日"];
   const week = weekOf(today);
   const days = week.filter(d => practised.has(d)).length;
   return h("div", {}, band,
+    iosTab && h("section", { class: "block" }, h("div", { id: "ios-tip", class: "notice" },
+      h("h2", {}, "用 iPhone 的話，先加到主畫面"),
+      h("p", {}, "點 Safari 的分享按鈕，選「加入主畫面」，之後都從主畫面打開。直接在 Safari 裡練，太久沒開紀錄可能會被清掉。"))),
     h("section", { class: "block" },
       h("h2", {}, `這週練了 ${days} 天`),
       h("ol", { class: "week" }, ...week.map((d, i) => h("li", {

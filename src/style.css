@@ -46,7 +46,9 @@ progress::-moz-progress-bar { background: var(--blue); }
 h1.right { color: var(--right); }
 .sentence { font-size: 1.35rem; line-height: 1.75; }
 #answer { font: inherit; font-weight: 700; width: 9.5em; max-width: 100%; height: 2.1em; padding: 0 .4em; border: 0; border-bottom: 3px solid var(--ink); border-radius: 0; background: var(--marker); color: var(--ink); opacity: 1; }
-#answer:focus { outline: none; box-shadow: 0 0 0 3px var(--ink); }
+#answer { margin: 0 .15em; }
+#answer:focus { outline: none; box-shadow: inset 0 0 0 3px var(--ink); }
+.notice { padding: .9rem 1rem; border: 2px solid var(--ink); border-radius: 10px; }
 .gap { background: var(--marker); font-weight: 700; padding: .1em .25em; }
 .nowrap { white-space: nowrap; }
 .submit { min-height: 84px; display: grid; gap: .3rem; align-content: end; }

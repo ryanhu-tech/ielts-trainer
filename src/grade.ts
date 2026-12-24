@@ -1,3 +1,4 @@
+import { wordsToDigits } from "./numbers";
 import { american } from "./spelling";
 
 export type Result = "correct" | "spelling" | "inflection" | "misheard" | "confusable" | "blank" | "over_limit";
@@ -33,14 +34,25 @@ export function editDistance(a: string, b: string): number {
 
 const both = (list: string[]) => list.map(norm).flatMap(w => [...new Set([w, american(w)])]);
 
+export const isNumber = (key: Pick<Key, "accepted">) => /\d/.test(key.accepted[0]);
+
+// "the twenty-third of March" and "23rd March" both become "23 march"
+const plainNumber = (x: string) =>
+  wordsToDigits(x).replace(/\b(?:the|of)\b/g, " ").replace(/(\d)(?:st|nd|rd|th)\b/g, "$1").replace(/\s+/g, " ").trim();
+
 export function grade(input: string, key: Key): Result {
   const x = norm(input), gold = both(key.accepted);
   if (!x) return "blank";
+  if (isNumber(key)) {
+    // A number is one answer however many words it takes to write out
+    if (gold.map(plainNumber).includes(plainNumber(x))) return "correct";
+    return both(key.confusables).map(plainNumber).includes(plainNumber(x)) ? "confusable" : "misheard";
+  }
   if (x.split(" ").length > key.maxWords) return "over_limit";
   if (gold.includes(x)) return "correct";
   if (both(key.forms).includes(x)) return "inflection";
   if (both(key.confusables).includes(x)) return "confusable";
-  if (/\d/.test(x + gold.join(""))) return "misheard"; // numbers skip edit distance
+  if (/\d/.test(x)) return "misheard";
   const r = Math.min(...gold.map(g => editDistance(x, g) / g.length));
   return r <= 0.34 ? "spelling" : "misheard";
 }

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { closest, compareLetters, grade, type Key } from "../../src/grade";
+import { wordsToDigits } from "../../src/numbers";
 
 const key = (accepted: string | string[], more: Partial<Key> = {}): Key =>
   ({ accepted: [accepted].flat(), forms: [], confusables: [], maxWords: 3, ...more });
@@ -23,6 +24,20 @@ test("uses word forms, confusable words and the word limit", () => {
   expect(grade("farm", key("form", { confusables: ["farm"] }))).toBe("confusable");
   expect(grade("the big bus", key("bus", { maxWords: 2 }))).toBe("over_limit");
 });
+
+test("accepts a number however it is written", () => {
+  const fee = key(["315", "£315"], { maxWords: 1, confusables: ["350"] });
+  for (const a of ["315", "£315", "three hundred and fifteen", "Three hundred fifteen", "three-hundred and fifteen"]) expect(grade(a, fee), a).toBe("correct");
+  for (const a of ["three hundred", "three hundred and fifty one", "3 15", "three fifteen"]) expect(grade(a, fee), a).toBe("misheard");
+  expect(grade("three hundred and fifty", fee)).toBe("confusable");
+  const date = key(["March 23rd", "23 March"], { maxWords: 2 });
+  for (const a of ["23rd of March", "the twenty-third of March", "March twenty third", "23 march"]) expect(grade(a, date), a).toBe("correct");
+  for (const a of ["March 22nd", "twenty-second of March", "March", "23 May"]) expect(grade(a, date), a).toBe("misheard");
+});
+
+test.each([["two thousand and five", "2005"], ["one thousand two hundred", "1200"], ["twenty one", "21"], ["thirty", "30"],
+  ["fourteen", "14"], ["nine thirty", "9 30"], ["the thirtieth", "the 30"], ["salt and pepper", "salt and pepper"], ["hundred", "hundred"],
+])("reads %s as %s", (text, digits) => expect(wordsToDigits(text)).toBe(digits));
 
 test("compares letters", () => {
   const show = (row: { ch: string; ok: boolean }[]) => row.map(l => l.ok ? l.ch : `[${l.ch}]`).join("");
