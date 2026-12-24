@@ -1,12 +1,14 @@
 import { h, message, toast } from "./dom";
 import { loadAudio } from "./practice";
 import type { Attempt, Item, Kind, Question } from "./session";
+import { type Reading, type Skill, SKILLS, type Speaking, stages, type TaskRow, type Writing } from "./tasks";
 
 export interface Line { who: string; text: string; start: number; end: number }
 export interface Person { id: string; name: string; role: string }
 export interface Episode {
   id: string; number: number; series: string; title: string; intro: string; next: string;
   cast: Person[]; audio: string; items: (Item & { lines: Line[] })[];
+  read: Reading; speak: Speaking; write: Writing;
 }
 
 const firstsOf = (ep: Episode, attempts: Attempt[]) =>
@@ -53,15 +55,24 @@ function house(someone: boolean): HTMLElement {
   return box;
 }
 
-export function episodeCard(ep: Episode, attempts: Attempt[], open: () => void): HTMLElement {
+const NAMES: Record<Skill, string> = { listen: "聽", read: "讀", speak: "說", write: "寫" };
+const NEXT: Record<Skill, string> = { listen: "開始聽", read: "接著讀短文", speak: "接著開口說", write: "最後寫一段" };
+
+export function episodeCard(ep: Episode, attempts: Attempt[], tasks: TaskRow[], open: (skill: Skill) => void): HTMLElement {
   const { left } = progress(ep, attempts);
-  const label = left.length === ep.items.length ? "開始聽" : left.length > 0 ? `繼續，還有 ${left.length} 段` : "再聽一次整集";
-  return h("section", { class: "block" }, h("div", { id: "episode", class: "night card" }, house(left.length === 0),
+  const done = stages(ep, attempts, tasks);
+  const next = SKILLS.find(s => !done[s]);
+  const label = next === "listen" && left.length < ep.items.length ? `繼續，還有 ${left.length} 段` : NEXT[next ?? "listen"];
+  const size: Record<Skill, string> = { listen: `${ep.items.length} 段`, read: `${ep.read.questions.length} 題`, speak: "2 分鐘", write: `${ep.write.min} 字` };
+  return h("section", { class: "block" }, h("div", { id: "episode", class: "night card" }, house(done.listen !== null),
     h("div", { class: "words" },
       h("p", {}, `連續劇，第 ${ep.number} 集`),
       h("h2", { lang: "en" }, ep.title),
       h("p", {}, ep.intro),
-      h("button", { id: "open-episode", class: "start", type: "button", onclick: open }, label))));
+      next !== undefined && h("button", { id: "open-episode", class: "start", type: "button", onclick: () => open(next) }, label),
+      h("div", { class: "stages" }, ...SKILLS.map(s => h("button", {
+        id: `stage-${s}`, type: "button", class: done[s] ? "done" : "", onclick: () => open(s),
+      }, h("b", {}, NAMES[s]), h("small", {}, done[s] ? "完成" : size[s])))))));
 }
 
 export function introScreen(ep: Episode, begin: () => void, leave: () => void): HTMLElement {
@@ -73,8 +84,8 @@ export function introScreen(ep: Episode, begin: () => void, leave: () => void): 
       h("h1", { lang: "en" }, ep.title),
       h("p", {}, ep.intro),
       h("ul", { class: "cast" }, ...ep.cast.map(p => h("li", {}, h("b", { lang: "en" }, p.name), p.role))),
-      h("p", {}, `整通電話分成 ${ep.items.length} 段，每段填一個空格，約 5 分鐘。戴耳機比較有氣氛。`),
-      h("button", { id: "begin", class: "start", type: "button", onclick: begin }, "接通電話")));
+      h("p", {}, `這一集分成 ${ep.items.length} 段，每段填一個空格，約 5 分鐘。戴耳機比較有氣氛。`),
+      h("button", { id: "begin", class: "start", type: "button", onclick: begin }, "開始")));
 }
 
 export function finaleScreen(ep: Episode, attempts: Attempt[], done: () => void): HTMLElement {

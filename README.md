@@ -1,6 +1,11 @@
-# 雅思聽寫
+# 雅思練習
 
-給手機使用的雅思聽寫練習網頁，可加到主畫面並離線使用。目前有 30 題單句聽寫、1 集連續劇（5 題）、批改、錯題複習、備份與還原。
+給手機使用的雅思練習網頁，可加到主畫面並離線使用。
+
+- **連續劇 3 集，每集四關**：聽（5 段填空）、讀（短文加 True / False / Not Given）、說（準備 1 分鐘、說 2 分鐘）、寫（一段 80 字）。
+- **單句聽寫 30 題**：錯的會排進複習。
+- 口說只分析停頓，寫作只抓固定規則的小錯；文法和內容要另外請人或 AI 批改。
+- 四關都做完後，貼上同伴的代碼就能開下一集，沒有同伴則 2 天後自動開。
 
 線上版：https://ryanhu-tech.github.io/ielts-trainer/
 
@@ -46,7 +51,7 @@ curl -fL -o ~/.cache/ielts-tts/voices-v1.0.bin $B/voices-v1.0.bin
 
 conda run -n ielts-tts python tools/make_audio.py          # 全部
 conda run -n ielts-tts python tools/make_audio.py m1-001   # 指定題目
-conda run -n ielts-tts python tools/make_episode.py        # 連續劇（public/episodes.json），音效也在這裡合成
+conda run -n ielts-tts python tools/make_episode.py ep2    # 指定集數的故事與口說示範，音效也在這裡合成；不寫就全部重做
 conda run -n ielts-tts python tools/check_audio.py         # 語音辨識回聽，答案字沒聽到會標 CHECK
 ```
 

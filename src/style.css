@@ -42,6 +42,17 @@ button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .night .words { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; max-width: 34rem; margin: 0 auto; padding: 1rem 1.25rem 1.5rem; }
 .night p, .night .cast li { color: #cdd2e8; }
 .practice.night header button { background: none; color: #cdd2e8; }
+.stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+.stages button { display: grid; justify-items: center; padding: .3rem 0; border: 2px solid #4a5280; background: none; color: #fff; line-height: 1.3; }
+.stages small { color: #cdd2e8; }
+.stages .done { background: #343b5e; border-color: #343b5e; }
+.stages .done small { color: var(--marker); }
+.lock .code { font-size: 1.5rem; font-weight: 800; letter-spacing: .08em; color: #fff; }
+.lock .share { background: none; color: #fff; border-color: #8d95b8; }
+.lock input { font: inherit; width: 100%; min-height: 48px; padding: 0 .75rem; border: 2px solid #8d95b8; border-radius: 10px; background: #fff; color: var(--ink); }
+.lock label { display: grid; gap: .4rem; color: #cdd2e8; }
+.past li button { width: 100%; text-align: left; }
+.past { display: grid; gap: .5rem; }
 .house { overflow: hidden; }
 .house svg { display: block; width: 100%; height: 170px; overflow: visible; }
 .card { border-radius: 14px; overflow: hidden; }
@@ -125,6 +136,28 @@ fieldset label { display: inline-flex; align-items: center; gap: .5rem; min-heig
 fieldset input { width: 1.3rem; height: 1.3rem; accent-color: var(--blue); }
 .status { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; }
 .status dd { font-weight: 700; }
+
+/* Reading, speaking and writing */
+.passage { font-size: 1.1rem; line-height: 1.75; display: grid; gap: .9rem; }
+.passage mark { background: var(--marker); color: inherit; padding: .1em .2em; }
+.answers { display: grid; gap: 1.25rem; margin: .5rem 0; }
+.answers li { display: grid; gap: .5rem; }
+.answers .three button { padding: .4rem .2rem; }
+.answers .ok b { color: var(--right); }
+.answers .no b { color: var(--wrong); }
+.points { list-style: disc; padding-left: 1.3rem; }
+ol.points { list-style: decimal; }
+.clock { font-size: 3.4rem; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.clock.live { color: var(--wrong); }
+textarea { font: inherit; font-size: 1.1rem; width: 100%; padding: .75rem; border: 2px solid var(--ink); border-radius: 10px; resize: vertical; }
+.notes, .essay { white-space: pre-wrap; overflow-wrap: anywhere; }
+.self label { display: flex; margin: 0; }
+summary { min-height: 48px; display: flex; align-items: center; font-weight: 700; color: var(--blue); cursor: pointer; }
+details > :not(summary) { margin-bottom: .75rem; }
+audio { width: 100%; }
+.rescued li { display: flex; flex-wrap: wrap; gap: 0 1rem; padding: .6rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.rescued s, .rescued span { color: var(--soft); }
+.rescued b { color: var(--right); }
 
 #nav { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; background: #fff; border-top: 1px solid var(--line); }
 #nav button { border: 0; border-radius: 0; min-height: 60px; color: var(--soft); }

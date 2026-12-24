@@ -3,50 +3,9 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
 import { chromium, devices, expect, test } from "@playwright/test";
+import { episodes, fill, items, listen, openApp, put, right, rows, shots } from "./helpers.js";
 
-const items = JSON.parse(readFileSync("public/items.json", "utf8"));
-const episode = JSON.parse(readFileSync("public/episodes.json", "utf8"))[0];
-const shots = "test-results/shots";
-
-// 0.15 s of silence, so tests do not wait for real speech
-function silence() {
-  const n = 1200, b = Buffer.alloc(44 + n * 2);
-  b.write("RIFF", 0); b.writeUInt32LE(36 + n * 2, 4); b.write("WAVEfmt ", 8); b.writeUInt32LE(16, 16);
-  b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(8000, 24); b.writeUInt32LE(16000, 28);
-  b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write("data", 36); b.writeUInt32LE(n * 2, 40);
-  return b;
-}
-
-async function openApp(page) {
-  await page.route("**/audio/*.mp3", r => r.fulfill({ contentType: "audio/wav", body: silence() }));
-  await page.goto("./");
-  await expect(page.locator("#nav")).toBeVisible();
-}
-
-const listen = async page => {
-  await page.locator("#play").click();
-  await expect(page.locator("#submit button").first()).toBeVisible({ timeout: 15_000 });
-};
-const fill = (page, text) => page.locator("#answer").fill(text);
-const right = page => page.locator("#next").click();
-const rows = (page, store) => page.evaluate(name => new Promise((resolve, reject) => {
-  const req = indexedDB.open("ielts-trainer");
-  req.onerror = () => reject(req.error);
-  req.onsuccess = () => {
-    const get = req.result.transaction(name).objectStore(name).getAll();
-    get.onsuccess = () => { req.result.close(); resolve(get.result); };
-  };
-}), store);
-const put = (page, store, list) => page.evaluate(([name, values]) => new Promise((resolve, reject) => {
-  const req = indexedDB.open("ielts-trainer");
-  req.onsuccess = () => {
-    const tx = req.result.transaction(name, "readwrite");
-    for (const v of values) tx.objectStore(name).put(v);
-    tx.oncomplete = () => { req.result.close(); resolve(); };
-    tx.onerror = () => reject(tx.error);
-  };
-}), [store, list]);
-
+const [episode] = episodes;
 test.describe("practice", () => {
   test.use({ serviceWorkers: "block" });
 
@@ -350,7 +309,8 @@ test.describe("practice", () => {
     await page.locator("#play-all").click();
     await expect(page.locator("#play-all")).toHaveText("繼續");
     await page.locator("#finish").click();
-    await expect(page.locator("#open-episode")).toHaveText("再聽一次整集");
+    await expect(page.locator("#open-episode")).toHaveText("接著讀短文");
+    await expect(page.locator("#stage-listen")).toContainText("完成");
 
     // The missed word comes back as a review with its part of the call
     const errors = await rows(page, "error");
@@ -489,7 +449,7 @@ test("every clip is served and decodes", async ({ page }) => {
     const res = await fetch(u);
     const ctx = new OfflineAudioContext(1, 1, 24000);
     return res.ok ? (await ctx.decodeAudioData(await res.arrayBuffer())).duration : 0;
-  })), [...items, ...episode.items, episode].map(i => i.audio));
+  })), [...items, ...episodes.flatMap(e => [...e.items, e.speak, e])].map(i => i.audio));
   for (const s of seconds) expect(s).toBeGreaterThan(2);
-  expect(seconds.at(-1)).toBeGreaterThan(episode.items.at(-1).lines.at(-1).end);
+  expect(seconds.at(-1)).toBeGreaterThan(episodes.at(-1).items.at(-1).lines.at(-1).end);
 });

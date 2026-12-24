@@ -276,6 +276,808 @@
           }
         ]
       }
-    ]
+    ],
+    "overPhone": true,
+    "read": {
+      "title": "Why Old Houses Make Noises at Night",
+      "paragraphs": [
+        "Many people who move into an old house complain about the same thing: it seems to come alive after dark. Floors creak, pipes tap and doors appear to move on their own. In most cases, the explanation is temperature.",
+        "During the day, the sun and the heating system warm a building, and its materials expand slightly. When the temperature falls at night, the same materials shrink again. Wood, metal and brick do not change size at the same speed. As a result, the parts rub against each other, stick for a moment and then suddenly slip. That small slip is the sound we hear.",
+        "Moisture also plays a part. Wood takes in water from damp air and swells, and it becomes smaller as it dries. A wooden staircase may therefore be noisier in one season than in another, even if nobody has touched it.",
+        "There is also a simpler reason. Houses do not necessarily make more noise at night, but the world around them becomes quieter. Traffic slows down, televisions are switched off, and a sound that nobody noticed at noon is suddenly easy to hear.",
+        "Most of these noises are harmless. However, a new crack in a wall, or a door that no longer closes, should be checked by a professional."
+      ],
+      "questions": [
+        {
+          "statement": "Building materials become slightly larger when they are warm.",
+          "answer": "T",
+          "why": "larger 就是原文的 expand，換句話說。",
+          "evidence": "its materials expand slightly"
+        },
+        {
+          "statement": "Wood, metal and brick change size at the same rate.",
+          "answer": "F",
+          "why": "原文說速度不同，意思正好相反。",
+          "evidence": "Wood, metal and brick do not change size at the same speed."
+        },
+        {
+          "statement": "Wooden stairs are noisiest in winter.",
+          "answer": "NG",
+          "why": "原文只說不同季節會有差別，沒說哪一季最吵。",
+          "evidence": null
+        },
+        {
+          "statement": "Old houses always produce more noise at night than during the day.",
+          "answer": "F",
+          "why": "always 和原文的 not necessarily 互相矛盾。",
+          "evidence": "Houses do not necessarily make more noise at night"
+        },
+        {
+          "statement": "New houses are quieter than old ones.",
+          "answer": "NG",
+          "why": "整篇沒有拿新房子來比較，不要用常識補。",
+          "evidence": null
+        }
+      ]
+    },
+    "speak": {
+      "topic": "Describe a place you visited or lived in that felt strange.",
+      "points": [
+        "where it was",
+        "when you went there",
+        "what was unusual about it",
+        "and explain how you felt"
+      ],
+      "phrases": [
+        "The first thing I noticed was ...",
+        "What made it strange was that ...",
+        "Looking back, ..."
+      ],
+      "voice": "bf_emma",
+      "accent": "en-GB",
+      "audio": "audio/ep1-speak.mp3",
+      "sample": "I'd like to talk about a small hotel I stayed in about three years ago. It was in a fishing village in the north, and I was there for a friend's wedding. The first thing I noticed was the silence. There were twenty rooms, but I didn't see any other guests. What made it strange was that breakfast was always ready when I came down, and yet I never met the person who cooked it. There was just a hot pot of coffee and a note that said good morning. On the first night I hardly slept, because I kept listening for footsteps. But by the third day, I had started to enjoy it. It felt as if the whole building belonged to me. When I was leaving, I finally met the owner, who told me she was simply very shy. Looking back, I think it was one of the kindest places I've ever stayed in."
+    },
+    "write": {
+      "topic": "Some students choose cheap housing far from their university. Others pay more to live close to it. Which choice do you think is better?",
+      "instruction": "Give one main reason and one example.",
+      "min": 80,
+      "tips": [
+        "第一句就說你選哪一邊",
+        "接著說理由",
+        "再舉一個具體的例子",
+        "最後用一句話收尾"
+      ],
+      "sample": "In my opinion, it is better for students to pay more and live close to their university. The main reason is time. A student who lives an hour away spends about ten hours a week on buses or trains, and this time could be used for studying, working or resting. For example, one of my classmates moved closer to the campus last year. Although his rent increased, he was able to take a part-time job in the library, which covered the extra cost. For this reason, I believe that a shorter journey is worth the higher price."
+    }
+  },
+  {
+    "id": "ep2",
+    "number": 2,
+    "series": "The Quiet House",
+    "title": "The Thirteen-Year Piano",
+    "intro": "星期四下午四點，Maya 來看房子。門沒有鎖，裡面有人，但不是房東。",
+    "next": "時鐘裡真的有一把鑰匙，大小剛好打得開那個舊櫃子。五天後，又是星期二。",
+    "overPhone": false,
+    "cast": [
+      {
+        "id": "maya",
+        "name": "Maya",
+        "role": "找房子的學生",
+        "voice": "af_heart",
+        "accent": "en-US",
+        "speed": 1.0,
+        "phone": false
+      },
+      {
+        "id": "ruth",
+        "name": "Ruth",
+        "role": "每週來打掃的人",
+        "voice": "bf_emma",
+        "accent": "en-GB",
+        "speed": 0.96,
+        "phone": false
+      }
+    ],
+    "audio": "audio/ep2.mp3",
+    "items": [
+      {
+        "id": "ep2-1",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep2-1.mp3",
+        "prompt": "Mr Pemberton is currently in ____.",
+        "transcript": "Mr Pemberton is currently in hospital.",
+        "accepted": [
+          "hospital"
+        ],
+        "forms": [
+          "hospitals"
+        ],
+        "confusables": [
+          "hospitality"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "Hello? Mr Pemberton? The door was open.",
+            "sound": "knock",
+            "start": 1.93,
+            "end": 4.51
+          },
+          {
+            "who": "ruth",
+            "text": "Oh! You made me jump. He's not here, I'm afraid. I'm Ruth. I clean the house once a week.",
+            "start": 4.86,
+            "end": 9.6
+          },
+          {
+            "who": "maya",
+            "text": "I'm Maya. I'm here about the room. He told me to come at four o'clock.",
+            "start": 9.95,
+            "end": 13.79
+          },
+          {
+            "who": "ruth",
+            "text": "Did he? That's odd. He's been in {hospital} since Monday.",
+            "pause": 0.7,
+            "start": 14.49,
+            "end": 17.52
+          },
+          {
+            "who": "maya",
+            "text": "But I spoke to him yesterday.",
+            "pause": 1.0,
+            "after": "note",
+            "start": 18.52,
+            "end": 20.27
+          }
+        ]
+      },
+      {
+        "id": "ep2-2",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep2-2.mp3",
+        "prompt": "Previous student: Daniel ____",
+        "transcript": "Previous student: Daniel Hargreave",
+        "accepted": [
+          "Hargreave"
+        ],
+        "forms": [],
+        "confusables": [
+          "Hargreaves"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "Did you know the last student who lived here?",
+            "start": 23.92,
+            "end": 25.96
+          },
+          {
+            "who": "ruth",
+            "text": "Daniel? Oh yes, a lovely boy. He left all his books behind.",
+            "start": 26.31,
+            "end": 30.03
+          },
+          {
+            "who": "maya",
+            "text": "Maybe I can send them to him. What's his full name?",
+            "start": 30.38,
+            "end": 33.21
+          },
+          {
+            "who": "ruth",
+            "text": "Daniel {Hargreave}. H, A, R, G, R, E, A, V, E. There's no S at the end. People always add an S.",
+            "start": 33.56,
+            "end": 39.28
+          }
+        ]
+      },
+      {
+        "id": "ep2-3",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep2-3.mp3",
+        "prompt": "Nobody has played the piano for ____ years.",
+        "transcript": "Nobody has played the piano for 13 years.",
+        "accepted": [
+          "13"
+        ],
+        "forms": [],
+        "confusables": [
+          "12",
+          "30"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "And whose piano is that? He told me he didn't have one.",
+            "start": 39.83,
+            "end": 42.9
+          },
+          {
+            "who": "ruth",
+            "text": "It was his wife's. Eleanor taught music in this room.",
+            "start": 43.25,
+            "end": 46.15
+          },
+          {
+            "who": "ruth",
+            "text": "It hasn't been touched for twelve years. No, wait. {Thirteen}. It was thirteen in November.",
+            "pause": 0.5,
+            "start": 46.65,
+            "end": 51.92
+          },
+          {
+            "who": "maya",
+            "text": "That's strange. There's no dust on the keys.",
+            "pause": 0.9,
+            "start": 52.82,
+            "end": 55.34
+          }
+        ]
+      },
+      {
+        "id": "ep2-4",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep2-4.mp3",
+        "prompt": "The bedroom is cold, so Maya will need extra ____.",
+        "transcript": "The bedroom is cold, so Maya will need extra blankets.",
+        "accepted": [
+          "blankets"
+        ],
+        "forms": [
+          "blanket"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "Wow, it's freezing in this bedroom!",
+            "start": 55.89,
+            "end": 57.77
+          },
+          {
+            "who": "ruth",
+            "text": "The heating up here has never worked. They've had three engineers in, and none of them could fix it.",
+            "start": 58.12,
+            "end": 63.3
+          },
+          {
+            "who": "ruth",
+            "text": "You'll want some more {blankets}. Take the ones on the chair.",
+            "start": 63.65,
+            "end": 66.66
+          },
+          {
+            "who": "ruth",
+            "text": "Not the ones in the cupboard. Please don't open the cupboard.",
+            "pause": 0.6,
+            "start": 67.26,
+            "end": 70.33
+          }
+        ]
+      },
+      {
+        "id": "ep2-5",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep2-5.mp3",
+        "prompt": "The ____ is hidden inside the clock.",
+        "transcript": "The key is hidden inside the clock.",
+        "accepted": [
+          "key"
+        ],
+        "forms": [
+          "keys"
+        ],
+        "confusables": [
+          "tea"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "Ruth, there's a piece of paper here, under the music.",
+            "sound": "clock",
+            "start": 72.98,
+            "end": 75.76
+          },
+          {
+            "who": "ruth",
+            "text": "Is there? What does it say?",
+            "start": 76.11,
+            "end": 77.64
+          },
+          {
+            "who": "maya",
+            "text": "It says, welcome, Maya. The {key} is inside the clock.",
+            "start": 77.99,
+            "end": 81.08
+          },
+          {
+            "who": "ruth",
+            "text": "That's not Mr Pemberton's writing.",
+            "pause": 0.9,
+            "start": 81.98,
+            "end": 84.14
+          },
+          {
+            "who": "maya",
+            "text": "Then whose is it?",
+            "start": 84.49,
+            "end": 85.58
+          },
+          {
+            "who": "ruth",
+            "text": "It's Eleanor's.",
+            "pause": 1.0,
+            "after": "note",
+            "start": 86.58,
+            "end": 87.71
+          }
+        ]
+      }
+    ],
+    "read": {
+      "title": "Why You Sleep Badly in a New Place",
+      "paragraphs": [
+        "Most travellers know the feeling. The bed is comfortable and the room is dark, but the first night in a new place is rarely a good one. Sleep researchers call this the first-night effect. It is so common that many laboratories do not use the results of a volunteer's first night.",
+        "In 2016, a team at Brown University in the United States published a possible explanation. They measured the brain activity of volunteers who were sleeping in a laboratory. On the first night, part of one half of the brain slept less deeply than the other. It was also more sensitive to unusual sounds, and the volunteers woke up faster when a strange sound reached that half.",
+        "When the same people slept there again about a week later, the difference was no longer clear. The researchers suggested that one side of the brain acts as a night guard in an unfamiliar place, and that it stops when the place feels safe.",
+        "The idea is not as strange as it sounds. Dolphins and some birds can rest half of the brain while the other half stays awake. Humans do not go that far, because both halves of the brain still sleep.",
+        "Some travellers bring their own pillow, or stay in the same hotel every time. These habits may help, but the study did not test them."
+      ],
+      "questions": [
+        {
+          "statement": "Many sleep laboratories ignore the data from a volunteer's first night.",
+          "answer": "T",
+          "why": "ignore the data 就是原文的 do not use the results。",
+          "evidence": "many laboratories do not use the results of a volunteer's first night"
+        },
+        {
+          "statement": "On the first night, both halves of the brain slept equally deeply.",
+          "answer": "F",
+          "why": "原文說其中一邊睡得比較淺，意思相反。",
+          "evidence": "part of one half of the brain slept less deeply than the other"
+        },
+        {
+          "statement": "Most of the volunteers in the study were students.",
+          "answer": "NG",
+          "why": "原文只說是 volunteers，沒說他們是誰。",
+          "evidence": null
+        },
+        {
+          "statement": "The effect was weaker on a later visit.",
+          "answer": "T",
+          "why": "no longer clear 就是變弱了。",
+          "evidence": "the difference was no longer clear"
+        },
+        {
+          "statement": "Dolphins need less sleep than humans.",
+          "answer": "NG",
+          "why": "原文只說海豚怎麼睡，沒有比較睡多久。",
+          "evidence": null
+        }
+      ]
+    },
+    "speak": {
+      "topic": "Describe a time when you arrived somewhere and things were not as you expected.",
+      "points": [
+        "where you went",
+        "what you expected",
+        "what you found when you arrived",
+        "and explain what you did about it"
+      ],
+      "phrases": [
+        "I was expecting ..., but in fact ...",
+        "To my surprise, ...",
+        "In the end, ..."
+      ],
+      "voice": "bm_george",
+      "accent": "en-GB",
+      "audio": "audio/ep2-speak.mp3",
+      "sample": "I'm going to describe my first day at a summer job, when I was nineteen. I had applied to work in a bookshop in the city centre. I was expecting a quiet place with wooden shelves and a few customers. But when I arrived, the shop was completely empty. There were no books, no shelves, and a man was painting the walls bright orange. To my surprise, he told me that the shop had closed, and that a restaurant was opening there the following week. I felt quite embarrassed, because I hadn't checked my email that morning. The owner had written to explain everything. I was about to go home, but then the man asked me if I knew how to paint. So in the end, I spent the summer painting walls and carrying tables. It wasn't the job I had planned, but I learned a lot from it, and the food was free."
+    },
+    "write": {
+      "topic": "Some people like to plan every detail of a trip. Others prefer to travel without a plan. Which way do you think is better?",
+      "instruction": "Give one main reason and one example.",
+      "min": 80,
+      "tips": [
+        "第一句就說你選哪一邊",
+        "也可以承認另一邊的好處，再說為什麼不選",
+        "例子要具體：哪裡、發生什麼事",
+        "最後用一句話收尾"
+      ],
+      "sample": "I believe that travelling without a detailed plan is usually better. It is true that a plan can save time, especially in a large city. However, it also makes people hurry from one place to the next. When there is no fixed programme, travellers can change their minds and stay longer in the places they enjoy. For instance, on a trip to the coast last summer, I met a local family who invited me to a festival. I would have missed it if I had followed a timetable. Therefore, I think that some freedom makes a trip more memorable."
+    }
+  },
+  {
+    "id": "ep3",
+    "number": 3,
+    "series": "The Quiet House",
+    "title": "Tuesday",
+    "intro": "Maya 搬進來了。今天是星期二，她終於找到上一個房客 Daniel 的電話。",
+    "next": "Eleanor 說，每個學生都要先回答她一個問題，才能離開這個房間。",
+    "overPhone": false,
+    "cast": [
+      {
+        "id": "maya",
+        "name": "Maya",
+        "role": "找房子的學生",
+        "voice": "af_heart",
+        "accent": "en-US",
+        "speed": 1.0,
+        "phone": false
+      },
+      {
+        "id": "daniel",
+        "name": "Daniel",
+        "role": "上一個房客",
+        "voice": "bm_lewis",
+        "accent": "en-GB",
+        "speed": 1.0,
+        "phone": true
+      },
+      {
+        "id": "eleanor",
+        "name": "Eleanor",
+        "role": "？",
+        "voice": "bf_isabella",
+        "accent": "en-GB",
+        "speed": 0.88,
+        "phone": false
+      }
+    ],
+    "audio": "audio/ep3.mp3",
+    "items": [
+      {
+        "id": "ep3-1",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep3-1.mp3",
+        "prompt": "The strange things always start at ____.",
+        "transcript": "The strange things always start at midnight.",
+        "accepted": [
+          "midnight"
+        ],
+        "forms": [],
+        "confusables": [
+          "midday"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "daniel",
+            "text": "Hello?",
+            "sound": "ring",
+            "start": 4.15,
+            "end": 4.85
+          },
+          {
+            "who": "maya",
+            "text": "Hi, is that Daniel? My name's Maya. I've just moved into your old room.",
+            "start": 5.2,
+            "end": 9.53
+          },
+          {
+            "who": "daniel",
+            "text": "Oh no. Please tell me it isn't Tuesday today.",
+            "pause": 0.8,
+            "start": 10.33,
+            "end": 13.24
+          },
+          {
+            "who": "maya",
+            "text": "It is, actually. Why?",
+            "start": 13.59,
+            "end": 15.19
+          },
+          {
+            "who": "daniel",
+            "text": "Then you have about ten minutes. It always begins at {midnight}.",
+            "start": 15.54,
+            "end": 19.27
+          }
+        ]
+      },
+      {
+        "id": "ep3-2",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep3-2.mp3",
+        "prompt": "The old cupboard is full of ____.",
+        "transcript": "The old cupboard is full of letters.",
+        "accepted": [
+          "letters"
+        ],
+        "forms": [
+          "letter"
+        ],
+        "confusables": [
+          "ladders"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "I found a key. I think it's for the cupboard.",
+            "start": 19.82,
+            "end": 22.06
+          },
+          {
+            "who": "daniel",
+            "text": "It is. I opened it the night I left.",
+            "start": 22.41,
+            "end": 24.86
+          },
+          {
+            "who": "maya",
+            "text": "So what's in there? Money? Old clothes?",
+            "start": 25.21,
+            "end": 27.52
+          },
+          {
+            "who": "daniel",
+            "text": "I thought it would be clothes, too. But no. It's {letters}. Hundreds of them.",
+            "pause": 0.6,
+            "start": 28.12,
+            "end": 32.81
+          }
+        ]
+      },
+      {
+        "id": "ep3-3",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep3-3.mp3",
+        "prompt": "Eleanor wrote to give each student some ____.",
+        "transcript": "Eleanor wrote to give each student some advice.",
+        "accepted": [
+          "advice"
+        ],
+        "forms": [
+          "advices"
+        ],
+        "confusables": [
+          "advise"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "Who are they from?",
+            "start": 33.36,
+            "end": 34.38
+          },
+          {
+            "who": "daniel",
+            "text": "Eleanor. There's one for every student who has ever lived there.",
+            "start": 34.73,
+            "end": 38.38
+          },
+          {
+            "who": "maya",
+            "text": "Is it something horrible?",
+            "start": 38.73,
+            "end": 40.12
+          },
+          {
+            "who": "daniel",
+            "text": "Not at all. It's {advice}. How to cook rice. How to pass an exam. How to say sorry.",
+            "start": 40.47,
+            "end": 45.89
+          }
+        ]
+      },
+      {
+        "id": "ep3-4",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep3-4.mp3",
+        "prompt": "Daniel's letter was written ____ years ago.",
+        "transcript": "Daniel's letter was written 30 years ago.",
+        "accepted": [
+          "30"
+        ],
+        "forms": [],
+        "confusables": [
+          "13",
+          "24",
+          "20"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "That's actually quite sweet. So why did you run away?",
+            "start": 46.44,
+            "end": 49.45
+          },
+          {
+            "who": "daniel",
+            "text": "Because of the date. Mine had my full name on it, and it was {thirty} years old.",
+            "pause": 0.6,
+            "start": 50.05,
+            "end": 54.97
+          },
+          {
+            "who": "maya",
+            "text": "So?",
+            "start": 55.32,
+            "end": 56.01
+          },
+          {
+            "who": "daniel",
+            "text": "So I'm twenty-four.",
+            "pause": 0.9,
+            "after": "note",
+            "start": 56.91,
+            "end": 58.44
+          }
+        ]
+      },
+      {
+        "id": "ep3-5",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep3-5.mp3",
+        "prompt": "There is a ____ on top of the piano.",
+        "transcript": "There is a candle on top of the piano.",
+        "accepted": [
+          "candle"
+        ],
+        "forms": [
+          "candles"
+        ],
+        "confusables": [
+          "handle"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "Daniel, can you hear that? The piano has started.",
+            "sound": "music",
+            "start": 65.09,
+            "end": 67.89
+          },
+          {
+            "who": "daniel",
+            "text": "Go downstairs. I never did, and I've always been sorry.",
+            "start": 68.24,
+            "end": 71.78
+          },
+          {
+            "who": "maya",
+            "text": "Okay. Okay, I'm at the door. It's dark, but there's a {candle} on the piano.",
+            "start": 72.13,
+            "end": 76.71
+          },
+          {
+            "who": "maya",
+            "text": "And there's somebody sitting there.",
+            "pause": 0.8,
+            "start": 77.51,
+            "end": 79.01
+          },
+          {
+            "who": "eleanor",
+            "text": "You're late, my dear.",
+            "sound": "silence",
+            "pause": 1.6,
+            "start": 80.76,
+            "end": 82.34
+          },
+          {
+            "who": "eleanor",
+            "text": "Sit down. Your lesson starts now.",
+            "pause": 0.8,
+            "after": "note",
+            "start": 83.14,
+            "end": 85.57
+          }
+        ]
+      }
+    ],
+    "read": {
+      "title": "The Piano That Played Itself",
+      "paragraphs": [
+        "In the early twentieth century, a visitor could walk into a room and see a piano playing with nobody at the keys. There was no ghost. It was a player piano, and for some years it was one of the most popular forms of home entertainment in the United States.",
+        "The music was stored on a long roll of paper. Small holes in the paper represented the notes. As the roll moved, the holes let air through, and this controlled the parts that pressed the keys. Early models needed a person to work the pedals, which moved the air. Later, electric motors could do this job.",
+        "Some instruments did more than play the correct notes. So-called reproducing pianos could also copy a musician's changes in speed and volume, so listeners heard something close to a real performance.",
+        "The player piano lost its place in the home quite quickly. Radio and better record players offered more variety, and the economic crisis that began in 1929 hurt sales as well.",
+        "The instruments did not disappear completely. Collectors still repair old ones, and modern digital versions can play music sent from a phone."
+      ],
+      "questions": [
+        {
+          "statement": "Holes in the paper roll stood for musical notes.",
+          "answer": "T",
+          "why": "stood for 就是原文的 represented。",
+          "evidence": "Small holes in the paper represented the notes."
+        },
+        {
+          "statement": "The first player pianos worked without any human effort.",
+          "answer": "F",
+          "why": "早期的要有人踩踏板，所以不是完全不用人力。",
+          "evidence": "Early models needed a person to work the pedals"
+        },
+        {
+          "statement": "Reproducing pianos cost more than ordinary player pianos.",
+          "answer": "NG",
+          "why": "聽起來很合理，但原文完全沒提價錢。",
+          "evidence": null
+        },
+        {
+          "statement": "Radio was one reason why player pianos became less popular.",
+          "answer": "T",
+          "why": "原文把收音機列為原因之一。",
+          "evidence": "Radio and better record players offered more variety"
+        },
+        {
+          "statement": "Nobody repairs old player pianos any more.",
+          "answer": "F",
+          "why": "原文說收藏家還在修，正好相反。",
+          "evidence": "Collectors still repair old ones"
+        }
+      ]
+    },
+    "speak": {
+      "topic": "Describe a piece of advice that was useful to you.",
+      "points": [
+        "who gave it to you",
+        "what the advice was",
+        "why you needed it at that time",
+        "and explain how it helped you"
+      ],
+      "phrases": [
+        "At the time, I was ...",
+        "What she said was ...",
+        "If I hadn't listened, I would have ..."
+      ],
+      "voice": "bf_emma",
+      "accent": "en-GB",
+      "audio": "audio/ep3-speak.mp3",
+      "sample": "The best advice I've ever had came from my grandmother. At the time, I was in my last year of school, and I was so worried about my exams that I couldn't sleep. I was studying until two in the morning, and I was still forgetting everything. One evening she came into my room, closed my book and said, a tired farmer digs in the wrong place. I laughed, because we don't even have a farm. But what she meant was that working longer isn't the same as working well. So I made a new plan. I stopped at ten o'clock every night, and I used the morning for the difficult subjects. After a week, I could remember much more, and I wasn't angry with everyone. If I hadn't listened to her, I would probably have failed at least one exam. Even now, when I have a deadline, I still hear her voice."
+    },
+    "write": {
+      "topic": "Some people say that advice from older people is less useful today because the world is changing so quickly. Do you agree or disagree?",
+      "instruction": "Give one main reason and one example.",
+      "min": 80,
+      "tips": [
+        "第一句就說同意或不同意",
+        "想一想：哪種建議會過時，哪種不會",
+        "例子要能支持你的理由",
+        "最後用一句話收尾"
+      ],
+      "sample": "I disagree with the view that advice from older people has lost its value. It is true that they may know less about new technology. However, the most important problems in life have not changed very much. People still have to deal with stress, money and difficult relationships, and older people have more experience of these. For example, when I had a serious argument with a friend, my uncle advised me to wait a day before I replied. This saved our friendship, and no application could have taught me that. In short, experience is still useful, even in a modern world."
+    }
   }
 ]

@@ -3,6 +3,8 @@ import { practice, save } from "./db";
 import { attempt as guarded, h, monthDay, toast } from "./dom";
 import { CAUSE } from "./labels";
 import { causeCounts, type KeyboardMode, scored, taipeiDay } from "./session";
+import { countWords } from "./checks";
+import { rescued, taskRows } from "./tasks";
 
 interface Options { data: Backup; keyboard: KeyboardMode; setKeyboard: (mode: KeyboardMode) => void; reload: () => Promise<void>; status: HTMLElement }
 
@@ -43,6 +45,10 @@ export function recordsScreen({ data, keyboard, setKeyboard, reload, status }: O
   const missed = causes.reduce((sum, [, n]) => sum + n, 0);
   const open = data.error.filter(e => !e.repaired).sort((a, b) => a.due.localeCompare(b.due));
   const fixed = data.error.length - open.length;
+  const saved = rescued(data.error);
+  const tasks = taskRows(data.attempt), of = (skill: string) => tasks.filter(t => t.skill === skill);
+  const sum = (list: typeof tasks, key: "correct" | "total" | "seconds") => list.reduce((n, t) => n + (t[key] ?? 0), 0);
+  const essays = of("write");
 
   const file = h("input", { id: "restore", type: "file", accept: ".json,.txt,application/json,text/plain" });
   file.addEventListener("change", guarded("還原", async () => {
@@ -68,6 +74,19 @@ export function recordsScreen({ data, keyboard, setKeyboard, reload, status }: O
       missed > 0 && h("ul", { id: "causes", class: "causes" }, ...causes.map(([cause, n]) => h("li", {},
         h("span", {}, CAUSE[cause]), h("b", {}, `${n} 次`),
         h("i", { style: `width:${Math.round(n / missed * 100)}%`, "aria-hidden": "true" }))))),
+    saved.length > 0 && h("section", { class: "block" },
+      h("h2", {}, `救回來的字 ${saved.length} 個`),
+      h("p", {}, "以前寫錯，最近一次複習寫對了。"),
+      h("ul", { id: "rescued", class: "rescued", lang: "en" }, ...saved.map(e => h("li", {},
+        e.wrong.trim() ? h("s", {}, e.wrong) : h("span", { lang: "zh-Hant" }, "沒聽出來"), h("b", {}, e.right))))),
+    tasks.length > 0 && h("section", { class: "block" },
+      h("h2", {}, "讀、說、寫"),
+      h("dl", { id: "skills", class: "status" },
+        h("dt", {}, "讀"), h("dd", {}, `${sum(of("read"), "total")} 題，答對 ${sum(of("read"), "correct")} 題`),
+        h("dt", {}, "說"), h("dd", {}, `${of("speak").length} 次，共 ${Math.round(sum(of("speak"), "seconds") / 60)} 分鐘`),
+        h("dt", {}, "寫"), h("dd", {}, `${essays.length} 篇，共 ${essays.reduce((n, t) => n + countWords(t.input), 0)} 字`)),
+      ...essays.slice(-10).reverse().map(t => h("details", {},
+        h("summary", {}, `${monthDay(taipeiDay(t.createdAt))}寫的，${countWords(t.input)} 字`), h("p", { class: "essay", lang: "en" }, t.input)))),
     data.error.length > 0 && h("section", { class: "block" },
       h("h2", {}, `還沒修好的錯 ${open.length} 個${fixed > 0 ? `，已修好 ${fixed} 個` : ""}`),
       h("ul", { id: "errors", class: "missed" }, ...open.map(e => h("li", {},

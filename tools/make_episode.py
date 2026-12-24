@@ -1,11 +1,14 @@
-"""Render every episode in public/episodes.json: one clip per question and one full clip.
+"""Render the episodes in public/episodes.json: one clip per question, one full clip
+and the spoken sample answer.
 
-Usage: python tools/make_episode.py
+Usage: python tools/make_episode.py [episode_id ...]
 Writes the start and end second of each line in the full clip back to the JSON.
 All sound effects are synthesised here, so there is nothing to license.
 """
 import json
+import re
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -81,12 +84,39 @@ def music(seconds: float) -> np.ndarray:
     return fade(out / np.max(np.abs(out)), 0.05)
 
 
-def render(tts: Kokoro, item: dict, cast: dict) -> tuple[np.ndarray, list[tuple[float, float]]]:
+def low_pass(x: np.ndarray, cutoff: float) -> np.ndarray:
+    spectrum, f = np.fft.rfft(x), np.fft.rfftfreq(len(x), 1 / RATE)
+    return np.fft.irfft(spectrum / (1 + (f / cutoff) ** 4), len(x)).astype(np.float32)
+
+
+def thump(seconds: float, cutoff: float, decay: float, gain: float) -> np.ndarray:
+    """A short burst of dull noise: a hand on a door, or the tick of a clock."""
+    n = int(seconds * RATE)
+    x = np.random.default_rng(1).standard_normal(n) * np.exp(-np.arange(n) / RATE * decay)
+    x = low_pass(x, cutoff)
+    return fade(x / np.max(np.abs(x)) * gain, 0.002)
+
+
+def knock() -> np.ndarray:
+    one = np.concatenate([thump(0.12, 420, 45, 0.5), silence(0.14)])
+    return np.concatenate([silence(0.2), one, one, one, silence(0.7)])
+
+
+def clock() -> np.ndarray:
+    tick, tock = thump(0.05, 3200, 130, 0.13), thump(0.05, 2200, 130, 0.11)
+    return np.concatenate([np.concatenate([tick, silence(0.45), tock, silence(0.45)])] * 2 + [silence(0.1)])
+
+
+def render(tts: Kokoro, item: dict, cast: dict, over_phone: bool) -> tuple[np.ndarray, list[tuple[float, float]]]:
     out, times, music_from = silence(0.25), [], None
+    # In a phone call the piano is heard down the line, otherwise in the room
+    distant = phone if over_phone else (lambda x: x)
     for n, line in enumerate(item["lines"]):
         who, sound = cast[line["who"]], line.get("sound")
         if sound == "ring":
             out = np.concatenate([out, ring()])
+        elif sound in ("knock", "clock"):
+            out = np.concatenate([out, knock() if sound == "knock" else clock()])
         elif sound == "music":
             music_from = len(out)
             out = np.concatenate([out, silence(3.0)])
@@ -94,7 +124,7 @@ def render(tts: Kokoro, item: dict, cast: dict) -> tuple[np.ndarray, list[tuple[
             out = np.concatenate([out, silence(0.15 if sound == "silence" else line.get("pause", PAUSE))])
         if sound == "silence":
             # The music is cut off in the middle of a bar
-            under = phone(music((len(out) - music_from) / RATE))
+            under = distant(music((len(out) - music_from) / RATE))
             out[music_from:] += 0.10 * under[: len(out) - music_from]
             out = np.concatenate([out, silence(line["pause"])])
         x, rate = tts.create(line["text"].replace("{", "").replace("}", ""), voice=who["voice"], speed=who["speed"], lang=who["accent"].lower())
@@ -104,7 +134,7 @@ def render(tts: Kokoro, item: dict, cast: dict) -> tuple[np.ndarray, list[tuple[
         out = np.concatenate([out, x])
         times.append((start, len(out) / RATE))
         if line.get("after") == "note":
-            out = np.concatenate([out, silence(0.9), phone(key(45, 2.2)) * 0.22])
+            out = np.concatenate([out, silence(0.9), distant(key(45, 2.2)) * 0.22])
         elif line.get("after") == "hangup":
             beep = np.concatenate([tone([400], 0.35, 0.12), silence(0.35)])
             out = np.concatenate([out, silence(0.5), beep, beep, beep])
@@ -118,13 +148,27 @@ def write(path: Path, x: np.ndarray) -> None:
     wav.unlink()
 
 
+def sample(tts: Kokoro, speak: dict) -> None:
+    # One sentence at a time: read as a whole it is rushed, without room to breathe
+    x = silence(0.2)
+    for sentence in re.split(r"(?<=[.?!])\s+", speak["sample"]):
+        voice, rate = tts.create(sentence, voice=speak["voice"], speed=0.84, lang=speak["accent"].lower())
+        assert rate == RATE
+        x = np.concatenate([x, voice, silence(0.5)])
+    write(ROOT / "public" / speak["audio"], level(x, 0.13))
+    print(f"{speak['audio']}: {len(x) / RATE:.1f}s")
+
+
 def main() -> None:
     episodes = json.loads(EPISODES.read_text(encoding="utf-8"))
     tts = Kokoro(str(CACHE / "kokoro-v1.0.onnx"), str(CACHE / "voices-v1.0.bin"))
+    wanted = set(sys.argv[1:])
     for episode in episodes:
+        if wanted and episode["id"] not in wanted:
+            continue
         cast, full = {c["id"]: c for c in episode["cast"]}, silence(0)
         for item in episode["items"]:
-            x, times = render(tts, item, cast)
+            x, times = render(tts, item, cast, episode["overPhone"])
             offset = len(full) / RATE
             for line, (start, end) in zip(item["lines"], times, strict=True):
                 line["start"], line["end"] = round(offset + start, 2), round(offset + end, 2)
@@ -133,6 +177,7 @@ def main() -> None:
             print(f"{item['id']}: {len(x) / RATE:.1f}s, peak {np.abs(x).max():.2f}")
         write(ROOT / "public" / episode["audio"], full)
         print(f"{episode['id']}: {len(full) / RATE:.1f}s")
+        sample(tts, episode["speak"])
     EPISODES.write_text(json.dumps(episodes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

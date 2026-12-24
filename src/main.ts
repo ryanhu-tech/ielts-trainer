@@ -1,15 +1,21 @@
 import type { Backup } from "./backup";
-import { load, practice } from "./db";
+import { load, practice, save, type StoredRow } from "./db";
 import { h, message, toast } from "./dom";
 import { type Episode, episodeCard, finaleScreen, introScreen, progress } from "./episode";
+import { lockCard, pastEpisodes } from "./next";
 import { homeScreen } from "./home";
 import { practiceScreen } from "./practice";
 import { recordsScreen } from "./records";
 import { type Item, type KeyboardMode, planToday, type Question, taipeiDay } from "./session";
+import { readScreen, speakScreen, writeScreen } from "./skills";
+import { finishedAt, lockAfter, newPlayerId, partnerRow, type Skill, taskRows } from "./tasks";
 
 declare const __BUILT__: string;
 
 const KEYBOARD = "ielts-trainer-keyboard";
+const PLAYER = "ielts-trainer-player";
+const player = localStorage.getItem(PLAYER) ?? newPlayerId();
+localStorage.setItem(PLAYER, player);
 const view = document.getElementById("view")!;
 const nav = document.getElementById("nav")!;
 const tabs = { home: document.getElementById("tab-home")!, records: document.getElementById("tab-records")! };
@@ -40,8 +46,37 @@ function home(): HTMLElement {
   const attempts = practice(data.attempt);
   const plan = planToday(items, attempts, data.error, today);
   const later = data.error.filter(e => e.due > today).map(e => e.due).sort();
-  const episode = episodes.at(-1);
-  return homeScreen({ version, episode: episode ? episodeCard(episode, attempts, () => openEpisode(episode)) : null, plan, today, practised: new Set(attempts.map(a => taipeiDay(a.createdAt))), nextDue: later[0] ?? null }, start);
+  const practised = new Set([...attempts, ...taskRows(data.attempt)].map(a => taipeiDay(a.createdAt)));
+  return homeScreen({ version, story: story(today), plan, today, practised, nextDue: later[0] ?? null }, start);
+}
+
+// The first unfinished episode, or the door in front of it
+function story(today: string): HTMLElement[] {
+  const attempts = practice(data.attempt), tasks = taskRows(data.attempt);
+  const card = (ep: Episode) => episodeCard(ep, attempts, tasks, skill => openSkill(ep, skill));
+  const at = episodes.findIndex(ep => !finishedAt(ep, attempts, tasks));
+  const past = at < 0 ? episodes : episodes.slice(0, at);
+  const previous = past.at(-1), current = episodes[at] as Episode | undefined;
+  const lock = lockAfter(previous, attempts, data.attempt, today);
+  const front = current && lock.open ? card(current)
+    : lockCard({ previous: previous!, player, opens: current && !lock.open ? lock.opens : null, open: async (number, who) => {
+      await store(partnerRow(number, who));
+      open("home");
+    } });
+  return [front, ...(past.length > 0 ? [pastEpisodes(past, ep => enter(h("div", { class: "practice" },
+    h("header", {}, h("button", { id: "leave", class: "quiet", type: "button", onclick: goHome }, "離開")), card(ep))))] : [])];
+}
+
+async function store(row: StoredRow): Promise<void> {
+  await save({ attempt: [row] });
+  data.attempt = [...data.attempt.filter(a => a.id !== row.id), row];
+}
+
+function openSkill(ep: Episode, skill: Skill): void {
+  if (skill === "listen") return openEpisode(ep);
+  void navigator.storage?.persist?.();
+  const screen = { read: readScreen, speak: speakScreen, write: writeScreen }[skill];
+  enter(screen({ ep, past: taskRows(data.attempt).filter(t => t.itemId === `${ep.id}-${skill}`), save: store, done: goHome }));
 }
 
 const goHome = () => open("home");
