@@ -13,5 +13,6 @@ export function describe(a: Attempt): string {
   const cause = causeOf(a);
   if (cause === null) return "答對了";
   if (a.result === "blank" && a.knewWord === null) return "沒有作答";
+  if (a.result === "confusable" && a.knewWord === null) return "和相近的字搞混了";
   return cause === "misheard" && a.knewWord === null ? "和答案差很多" : CAUSE[cause];
 }

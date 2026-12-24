@@ -1,6 +1,7 @@
 import type { Backup } from "./backup";
 import { load, practice } from "./db";
 import { h, message, toast } from "./dom";
+import { type Episode, episodeCard, finaleScreen, introScreen, progress } from "./episode";
 import { homeScreen } from "./home";
 import { practiceScreen } from "./practice";
 import { recordsScreen } from "./records";
@@ -14,6 +15,7 @@ const nav = document.getElementById("nav")!;
 const tabs = { home: document.getElementById("tab-home")!, records: document.getElementById("tab-records")! };
 
 let items: Item[] = [];
+let episodes: Episode[] = [];
 let data: Backup = { attempt: [], error: [] };
 let keyboard: KeyboardMode = localStorage.getItem(KEYBOARD) === "system" ? "system" : "builtin";
 const version = new Date(__BUILT__).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
@@ -38,15 +40,35 @@ function home(): HTMLElement {
   const attempts = practice(data.attempt);
   const plan = planToday(items, attempts, data.error, today);
   const later = data.error.filter(e => e.due > today).map(e => e.due).sort();
-  return homeScreen({ version, plan, today, practised: new Set(attempts.map(a => taipeiDay(a.createdAt))), nextDue: later[0] ?? null }, start);
+  const episode = episodes.at(-1);
+  return homeScreen({ version, episode: episode ? episodeCard(episode, attempts, () => openEpisode(episode)) : null, plan, today, practised: new Set(attempts.map(a => taipeiDay(a.createdAt))), nextDue: later[0] ?? null }, start);
+}
+
+const goHome = () => open("home");
+const cast = () => episodes.flatMap(e => e.cast);
+
+function enter(screen: HTMLElement): void {
+  practising = true;
+  nav.hidden = true;
+  view.replaceChildren(screen);
+  window.scrollTo(0, 0);
+}
+
+function openEpisode(ep: Episode): void {
+  const finale = () => enter(finaleScreen(ep, practice(data.attempt), goHome));
+  const { left } = progress(ep, practice(data.attempt));
+  if (left.length === 0) return finale();
+  const play = () => {
+    void navigator.storage?.persist?.();
+    enter(practiceScreen({ queue: left, data, keyboard, cast: ep.cast, done: goHome, story: { number: ep.number, end: finale } }));
+  };
+  enter(introScreen(ep, play, goHome));
 }
 
 function start(queue: Question[]): void {
-  practising = true;
-  nav.hidden = true;
   // Chrome weighs a user gesture and installation when deciding this
   void navigator.storage?.persist?.();
-  view.replaceChildren(practiceScreen({ queue, data, keyboard, done: () => open("home") }));
+  enter(practiceScreen({ queue, data, keyboard, cast: cast(), done: goHome }));
 }
 
 function records(): HTMLElement {
@@ -90,9 +112,14 @@ async function setupOffline(): Promise<void> {
 }
 
 async function boot(): Promise<void> {
-  const res = await fetch("items.json");
-  if (!res.ok) throw new Error(`題目 HTTP ${res.status}`);
-  items = await res.json() as Item[];
+  const json = async (file: string) => {
+    const res = await fetch(file);
+    if (!res.ok) throw new Error(`題目 HTTP ${res.status}`);
+    return res.json();
+  };
+  const [single, stories] = await Promise.all([json("items.json") as Promise<Item[]>, json("episodes.json") as Promise<Episode[]>]);
+  episodes = stories;
+  items = [...single, ...stories.flatMap(e => e.items)];
   data = await load();
   open("home");
 }

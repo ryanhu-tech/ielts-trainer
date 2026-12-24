@@ -1,4 +1,4 @@
-"""Transcribe public/audio with Whisper and report items whose answer was not heard.
+"""Transcribe the question clips with Whisper and report items whose answer was not heard.
 
 Usage: python tools/check_audio.py [item_id ...]   (needs: pip install faster-whisper)
 """
@@ -30,6 +30,8 @@ def words(text: str) -> str:
 
 def main() -> None:
     items = json.loads((ROOT / "public/items.json").read_text(encoding="utf-8"))
+    for episode in json.loads((ROOT / "public/episodes.json").read_text(encoding="utf-8")):
+        items += episode["items"]
     model = WhisperModel("small.en", device="cpu", compute_type="int8")
     wanted = set(sys.argv[1:])
     for item in items:

@@ -2,6 +2,7 @@ import type { Backup } from "./backup";
 import { save } from "./db";
 import { attempt as guarded, h, message, monthDay, toast } from "./dom";
 import { closest, compareLetters, grade, isNumber, type Letter, type Result } from "./grade";
+import { dialogue, type Person } from "./episode";
 import { mountKeyboard } from "./keyboard";
 import { KeyLog } from "./keylog";
 import { describe } from "./labels";
@@ -10,9 +11,9 @@ import { type Attempt, type ErrorRecord, type Item, type KeyboardMode, type Ques
 
 const ENABLED = ["dictation" as const];
 
-interface Options { queue: Question[]; data: Backup; keyboard: KeyboardMode; done: () => void }
+interface Options { queue: Question[]; data: Backup; keyboard: KeyboardMode; done: () => void; cast: Person[]; story?: { number: number; end: () => void } }
 
-const loadAudio = async (url: string): Promise<HTMLAudioElement> => {
+export const loadAudio = async (url: string): Promise<HTMLAudioElement> => {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`音檔 HTTP ${res.status}`);
   // A blob avoids Range requests, which the offline cache cannot serve
@@ -37,7 +38,7 @@ function sentence(before: string, gap: HTMLElement, after: string): Node[] {
 // Marking single letters only helps when the two words are alike
 const letters = (row: Letter[], mark: boolean) => row.map(l => l.ok || !mark ? l.ch : h("mark", {}, l.ch === " " ? "\u00a0" : l.ch));
 
-export function practiceScreen({ queue: initial, data, keyboard, done }: Options): HTMLElement {
+export function practiceScreen({ queue: initial, data, keyboard, done, cast, story }: Options): HTMLElement {
   let queue = initial;
   let index = 0;
   let audio: HTMLAudioElement | null = null;
@@ -50,7 +51,7 @@ export function practiceScreen({ queue: initial, data, keyboard, done }: Options
   };
 
   function show(): void {
-    if (index >= queue.length) return summary();
+    if (index >= queue.length) return story ? story.end() : summary();
     const q = queue[index];
     const total = queue.length;
     const body = h("div", { class: "question" });
@@ -67,7 +68,7 @@ export function practiceScreen({ queue: initial, data, keyboard, done }: Options
   function ask(q: Question, body: HTMLElement): void {
     const { item } = q;
     const [before, after] = item.prompt.split("____");
-    const tag = q.kind === "retry" ? "剛才答錯的，再試一次" : q.kind === "review" ? "複習" : q.kind === "extra" ? "重練，不計分" : `聽力 Part ${item.part}`;
+    const tag = q.kind === "retry" ? "剛才答錯的，再試一次" : q.kind === "review" ? "複習" : q.kind === "extra" ? "重練，不計分" : story ? `第 ${story.number} 集，第 ${item.id.split("-")[1]} 段` : `聽力 Part ${item.part}`;
     const input = h("input", {
       id: "answer", type: "text", lang: "en", "aria-label": "答案", autocomplete: "off", autocorrect: "off",
       autocapitalize: "none", spellcheck: "false", inputmode: keyboard === "builtin" ? "none" : "text", disabled: true,
@@ -209,7 +210,8 @@ export function practiceScreen({ queue: initial, data, keyboard, done }: Options
       if (listenNo === 1) {
         first = row;
         results.push({ attempt: row, right: closest(typed, item.accepted) });
-        if (result !== "correct") queue = withRetry(queue, index);
+        // A story moves on; its missed words come back tomorrow
+        if (result !== "correct" && !story) queue = withRetry(queue, index);
         if (result !== "correct" && q.kind !== "retry") {
           listenNo = 2;
           endedAt = null;
@@ -231,12 +233,12 @@ export function practiceScreen({ queue: initial, data, keyboard, done }: Options
     const ok = first.result === "correct";
     const [before, after] = item.prompt.split("____");
     const next = h("button", { id: "next", class: "primary", type: "button", onclick: () => { audio?.pause(); index += 1; show(); } },
-      index + 1 < queue.length ? "下一題" : "看結果");
+      index + 1 < queue.length ? (story ? "下一段" : "下一題") : story ? "聽完整集" : "看結果");
     const replay = h("button", { id: "replay", type: "button", onclick: guarded("播放", async () => {
       if (!audio) return;
       audio.currentTime = 0;
       await audio.play();
-    }) }, "再聽一次這句");
+    }) }, item.lines ? "再聽一次這段" : "再聽一次這句");
     const verdict = h("h1", { id: "verdict", class: ok ? "right" : "wrong" });
     const due = h("p", { id: "due" });
     const refresh = () => {
@@ -283,6 +285,8 @@ export function practiceScreen({ queue: initial, data, keyboard, done }: Options
         h("p", { class: "ask" }, "看到這個字，你原本就懂意思嗎？"),
         h("div", { class: "two" }, yes, no), due, next, replay);
     }
+    // Below the buttons, so a long conversation never pushes them off the screen
+    if (item.lines) parts.push(h("section", { id: "heard" }, h("h2", {}, "剛才這段對話"), dialogue(item.lines, cast)));
     root.classList.remove("docked");
     body.replaceChildren(...parts.filter((p): p is Node => p !== null));
     window.scrollTo(0, 0);

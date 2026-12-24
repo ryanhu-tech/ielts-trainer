@@ -1,7 +1,7 @@
 import { h, monthDay } from "./dom";
 import { estimate, NEW_PER_DAY, type Plan, type Question, weekOf } from "./session";
 
-export interface HomeData { version: string; plan: Plan; today: string; practised: Set<string>; nextDue: string | null }
+export interface HomeData { version: string; episode: HTMLElement | null; plan: Plan; today: string; practised: Set<string>; nextDue: string | null }
 
 export function homeScreen(data: HomeData, start: (queue: Question[]) => void): HTMLElement {
   const { plan, today, practised, nextDue } = data;
@@ -36,7 +36,7 @@ export function homeScreen(data: HomeData, start: (queue: Question[]) => void): 
   const names = ["一", "二", "三", "四", "五", "六", "日"];
   const week = weekOf(today);
   const days = week.filter(d => practised.has(d)).length;
-  return h("div", {}, band,
+  return h("div", {}, band, data.episode,
     iosTab && h("section", { class: "block" }, h("div", { id: "ios-tip", class: "notice" },
       h("h2", {}, "用 iPhone 的話，先加到主畫面"),
       h("p", {}, "點 Safari 的分享按鈕，選「加入主畫面」，之後都從主畫面打開。直接在 Safari 裡練，太久沒開紀錄可能會被清掉。"))),
@@ -47,7 +47,7 @@ export function homeScreen(data: HomeData, start: (queue: Question[]) => void): 
         "aria-label": `星期${names[i]}${practised.has(d) ? "，有練" : ""}`,
       }, names[i])))),
     h("section", { class: "block" },
-      h("h2", {}, "每一題怎麼做"),
-      h("p", {}, "先讀句子，再按播放。音檔只播一次，和考試一樣。邊聽邊打，選你有多確定就會交卷。"),
+      practised.size === 0 && h("h2", {}, "每一題怎麼做"),
+      practised.size === 0 && h("p", {}, "先讀句子，再按播放。音檔只播一次，和考試一樣。邊聽邊打，選你有多確定就會交卷。"),
       h("p", { id: "version" }, `版本 ${data.version}`)));
 }

@@ -1,8 +1,9 @@
+import type { Line } from "./episode";
 import type { Key, Result } from "./grade";
 import type { Confidence, ErrorType, Form, Review } from "./schedule";
 import { errorType } from "./schedule";
 
-export interface Item extends Key { id: string; part: number; audio: string; prompt: string; transcript: string }
+export interface Item extends Key { id: string; part: number; audio: string; prompt: string; transcript: string; lines?: Line[] }
 
 // new and review count towards the score; retry and extra are practice only
 export type Kind = "new" | "review" | "retry" | "extra";
@@ -65,8 +66,10 @@ export function planToday(items: Item[], attempts: Attempt[], errors: ErrorRecor
   const firsts = attempts.filter(a => a.kind === "new" && a.listenNo === 1);
   const done = new Set(firsts.map(a => a.itemId));
   const doneToday = firsts.filter(a => taipeiDay(a.createdAt) === today).length;
-  const unseen = items.filter(i => !done.has(i.id)).map(i => ask(i, "new"));
-  const seen = items.filter(i => done.has(i.id)).map(i => ask(i, "extra"));
+  // Story questions are only asked inside their episode, or as a review
+  const single = items.filter(i => !i.lines);
+  const unseen = single.filter(i => !done.has(i.id)).map(i => ask(i, "new"));
+  const seen = single.filter(i => done.has(i.id)).map(i => ask(i, "extra"));
   const fresh = unseen.slice(0, Math.max(0, NEW_PER_DAY - doneToday));
   return { due, fresh, unseen, seen, minutes: estimate(due.length + fresh.length) };
 }

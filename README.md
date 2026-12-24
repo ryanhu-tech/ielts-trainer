@@ -46,6 +46,7 @@ curl -fL -o ~/.cache/ielts-tts/voices-v1.0.bin $B/voices-v1.0.bin
 
 conda run -n ielts-tts python tools/make_audio.py          # 全部
 conda run -n ielts-tts python tools/make_audio.py m1-001   # 指定題目
+conda run -n ielts-tts python tools/make_episode.py        # 連續劇（public/episodes.json），音效也在這裡合成
 conda run -n ielts-tts python tools/check_audio.py         # 語音辨識回聽，答案字沒聽到會標 CHECK
 ```
 

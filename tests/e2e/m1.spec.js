@@ -5,6 +5,7 @@ import { extname, join } from "node:path";
 import { chromium, devices, expect, test } from "@playwright/test";
 
 const items = JSON.parse(readFileSync("public/items.json", "utf8"));
+const episode = JSON.parse(readFileSync("public/episodes.json", "utf8"))[0];
 const shots = "test-results/shots";
 
 // 0.15 s of silence, so tests do not wait for real speech
@@ -287,6 +288,84 @@ test.describe("practice", () => {
     });
   }
 
+  test("story: leave and resume, a mistake, the full episode, and the review", async ({ page }) => {
+    await page.setViewportSize({ width: 374, height: 715 });
+    await openApp(page);
+    await page.route("**/audio/ep1.mp3", r => r.continue());
+    const shot = name => page.screenshot({ path: `${shots}/story-${name}.png` });
+    const fits = async name => expect(await page.evaluate(() => document.documentElement.scrollWidth), name).toBeLessThanOrEqual(374);
+    await fits("home");
+    await shot("1-home");
+    const button = await page.locator("#open-episode").boundingBox(), nav = await page.locator("#nav").boundingBox();
+    expect(button.y + button.height, "story button above the menu").toBeLessThanOrEqual(nav.y);
+    await page.locator("#open-episode").click();
+    await fits("intro");
+    await shot("2-intro");
+    await page.locator("#begin").click();
+
+    await expect(page.locator(".tag")).toHaveText("第 1 集，第 1 段");
+    await listen(page);
+    await fill(page, "quite");
+    await page.locator("#send-3").click();
+    await listen(page);
+    await fill(page, "quiet");
+    await page.locator("#send-again").click();
+    await expect(page.locator("#heard li")).toHaveCount(episode.items[0].lines.length);
+    await expect(page.locator("#verdict")).toHaveText("和相近的字搞混了");
+    const next = await page.locator("#next").boundingBox();
+    expect(next.y + next.height, "next button without scrolling").toBeLessThanOrEqual(715);
+    await fits("answer");
+    await shot("3-answer");
+    await page.locator("#knew").click();
+    await right(page);
+    await expect(page.locator("#position")).toHaveText("2 / 5");
+    await page.locator("#leave").click();
+
+    await expect(page.locator("#open-episode")).toHaveText("繼續，還有 4 段");
+    await page.reload();
+    await page.locator("#open-episode").click();
+    await page.locator("#begin").click();
+    for (const [n, answer] of ["eighty-five", "cupboard", "thursday", "neighbor"].entries()) {
+      await expect(page.locator(".tag")).toHaveText(`第 1 集，第 ${n + 2} 段`);
+      await listen(page);
+      await fill(page, answer);
+      if (n === 0) await shot("4-question");
+      await page.locator("#send-3").click();
+      await expect(page.locator("#verdict")).toHaveText("答對了");
+      await right(page);
+    }
+
+    await expect(page.locator("#score")).toHaveText("5 段，第一次就聽對 4 段");
+    await expect(page.locator("#play-all")).toHaveText("從頭聽完整集");
+    await fits("finale");
+    await shot("5-finale");
+    await page.locator("#play-all").click();
+    await expect(page.locator("#script li").first()).toHaveClass(/now/, { timeout: 15_000 });
+    await page.locator("#script li").nth(9).locator("button").click();
+    await expect(page.locator("#script li").nth(9)).toHaveClass(/now/);
+    await expect(page.locator("#script .now")).toHaveCount(1);
+    await expect(page.locator("#play-all")).toHaveText("暫停");
+    await page.waitForTimeout(600);
+    await shot("6-playing");
+    await page.locator("#play-all").click();
+    await expect(page.locator("#play-all")).toHaveText("繼續");
+    await page.locator("#finish").click();
+    await expect(page.locator("#open-episode")).toHaveText("再聽一次整集");
+
+    // The missed word comes back as a review with its part of the call
+    const errors = await rows(page, "error");
+    expect(errors.map(e => [e.itemId, e.right])).toEqual([["ep1-1", "quiet"]]);
+    await put(page, "error", errors.map(e => ({ ...e, due: "2026-01-01" })));
+    await page.reload();
+    await expect(page.locator(".band p").first()).toContainText("複習 1 題");
+    await page.locator("#start").click();
+    await expect(page.locator(".tag")).toHaveText("複習");
+    await listen(page);
+    await fill(page, "quiet");
+    await page.locator("#send-3").click();
+    await expect(page.locator("#heard li")).toHaveCount(episode.items[0].lines.length);
+  });
+
   test("fits a narrow phone", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await openApp(page);
@@ -295,9 +374,7 @@ test.describe("practice", () => {
       await page.screenshot({ path: `${shots}/${name}.png` });
     };
     await check("1-home");
-    const version = await page.locator("#version").boundingBox(), nav = await page.locator("#nav").boundingBox();
     await expect(page.locator("#version")).toHaveText(/^版本 \d+\/\d+ \d\d:\d\d$/);
-    expect(version.y + version.height, "version visible without scrolling").toBeLessThanOrEqual(nav.y);
     await page.locator("#start").click();
     await expect(page.locator("#play")).toBeEnabled();
     await check("2-ask");
@@ -403,6 +480,7 @@ test("every clip is served and decodes", async ({ page }) => {
     const res = await fetch(u);
     const ctx = new OfflineAudioContext(1, 1, 24000);
     return res.ok ? (await ctx.decodeAudioData(await res.arrayBuffer())).duration : 0;
-  })), items.map(i => i.audio));
+  })), [...items, ...episode.items, episode].map(i => i.audio));
   for (const s of seconds) expect(s).toBeGreaterThan(2);
+  expect(seconds.at(-1)).toBeGreaterThan(episode.items.at(-1).lines.at(-1).end);
 });

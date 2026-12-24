@@ -1,0 +1,281 @@
+[
+  {
+    "id": "ep1",
+    "number": 1,
+    "series": "The Quiet House",
+    "title": "Not on a Tuesday",
+    "intro": "Maya 剛到英國念書，正在找房子。有一間便宜得不太合理，她決定打電話問問。",
+    "next": "星期四下午四點，Maya 到了。門沒有鎖，客廳裡有一架鋼琴。",
+    "cast": [
+      {
+        "id": "maya",
+        "name": "Maya",
+        "role": "找房子的學生",
+        "voice": "af_heart",
+        "accent": "en-US",
+        "speed": 1.0,
+        "phone": false
+      },
+      {
+        "id": "pemberton",
+        "name": "Mr Pemberton",
+        "role": "房東",
+        "voice": "bm_george",
+        "accent": "en-GB",
+        "speed": 0.94,
+        "phone": true
+      }
+    ],
+    "audio": "audio/ep1.mp3",
+    "items": [
+      {
+        "id": "ep1-1",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep1-1.mp3",
+        "prompt": "The last student left because the house was too ____.",
+        "transcript": "The last student left because the house was too quiet.",
+        "accepted": [
+          "quiet"
+        ],
+        "forms": [
+          "quietly",
+          "quieter"
+        ],
+        "confusables": [
+          "quite"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "pemberton",
+            "text": "Hello. Edwin Pemberton speaking.",
+            "sound": "ring",
+            "start": 4.15,
+            "end": 6.65
+          },
+          {
+            "who": "maya",
+            "text": "Oh, hi! My name's Maya. I'm calling about the room. Is it still available?",
+            "start": 7.0,
+            "end": 11.33
+          },
+          {
+            "who": "pemberton",
+            "text": "It is, yes. The last student moved out on Tuesday. In the middle of the night, in fact.",
+            "start": 11.68,
+            "end": 17.76
+          },
+          {
+            "who": "maya",
+            "text": "Really? Was something wrong?",
+            "start": 18.11,
+            "end": 19.75
+          },
+          {
+            "who": "pemberton",
+            "text": "Not at all. The poor boy just said the house was too {quiet}.",
+            "start": 20.1,
+            "end": 23.96
+          }
+        ]
+      },
+      {
+        "id": "ep1-2",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep1-2.mp3",
+        "prompt": "Rent: £____ a week",
+        "transcript": "Rent: £85 a week",
+        "accepted": [
+          "85",
+          "£85"
+        ],
+        "forms": [],
+        "confusables": [
+          "150",
+          "£150"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "Well, quiet sounds perfect. I have exams in June. How much is the rent?",
+            "start": 24.51,
+            "end": 29.18
+          },
+          {
+            "who": "pemberton",
+            "text": "It used to be a hundred and fifty pounds a week. But for you, let's say {eighty-five}.",
+            "start": 29.53,
+            "end": 35.06
+          },
+          {
+            "who": "maya",
+            "text": "Wow. For a room that big? That's amazing.",
+            "start": 35.41,
+            "end": 37.84
+          }
+        ]
+      },
+      {
+        "id": "ep1-3",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep1-3.mp3",
+        "prompt": "House rule: do not open the old ____.",
+        "transcript": "House rule: do not open the old cupboard.",
+        "accepted": [
+          "cupboard"
+        ],
+        "forms": [
+          "cupboards"
+        ],
+        "confusables": [
+          "cardboard"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "pemberton",
+            "text": "There is just one rule. You will find an old {cupboard} next to your bed. Please don't open it.",
+            "start": 38.39,
+            "end": 44.04
+          },
+          {
+            "who": "maya",
+            "text": "Okay. Why, what's inside?",
+            "start": 44.39,
+            "end": 46.06
+          },
+          {
+            "who": "pemberton",
+            "text": "Nothing. Nothing at all. So there is no reason to open it.",
+            "pause": 0.9,
+            "start": 46.96,
+            "end": 50.75
+          }
+        ]
+      },
+      {
+        "id": "ep1-4",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep1-4.mp3",
+        "prompt": "Visit the house on ____ at 4 o'clock.",
+        "transcript": "Visit the house on Thursday at 4 o'clock.",
+        "accepted": [
+          "Thursday"
+        ],
+        "forms": [
+          "Thursdays"
+        ],
+        "confusables": [
+          "Tuesday"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "All right. So, can I come and see the room? I'm free next Tuesday.",
+            "start": 51.3,
+            "end": 54.95
+          },
+          {
+            "who": "pemberton",
+            "text": "No. Not on a Tuesday. Nobody comes here on a Tuesday.",
+            "pause": 0.7,
+            "start": 55.65,
+            "end": 59.47
+          },
+          {
+            "who": "pemberton",
+            "text": "Come on {Thursday}, at four o'clock, while it's still light.",
+            "pause": 0.6,
+            "start": 60.07,
+            "end": 63.66
+          },
+          {
+            "who": "maya",
+            "text": "At four. Got it.",
+            "start": 64.01,
+            "end": 65.26
+          }
+        ]
+      },
+      {
+        "id": "ep1-5",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep1-5.mp3",
+        "prompt": "The nearest ____ is five miles away.",
+        "transcript": "The nearest neighbour is five miles away.",
+        "accepted": [
+          "neighbour"
+        ],
+        "forms": [
+          "neighbours",
+          "neighbourhood"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "By the way, I love that piano music. Who's playing?",
+            "sound": "music",
+            "start": 68.81,
+            "end": 71.76
+          },
+          {
+            "who": "pemberton",
+            "text": "Piano music?",
+            "sound": "silence",
+            "pause": 0.8,
+            "start": 72.71,
+            "end": 74.12
+          },
+          {
+            "who": "maya",
+            "text": "Yes, I could hear it just now. Is it coming from next door?",
+            "start": 74.47,
+            "end": 77.64
+          },
+          {
+            "who": "pemberton",
+            "text": "My dear, the nearest {neighbour} is five miles away.",
+            "pause": 0.7,
+            "start": 78.34,
+            "end": 81.95
+          },
+          {
+            "who": "pemberton",
+            "text": "And I don't have a piano.",
+            "pause": 1.0,
+            "after": "note",
+            "start": 82.95,
+            "end": 84.81
+          },
+          {
+            "who": "maya",
+            "text": "Hello? Mr Pemberton? Hello?",
+            "pause": 0.3,
+            "after": "hangup",
+            "start": 88.21,
+            "end": 90.17
+          }
+        ]
+      }
+    ]
+  }
+]

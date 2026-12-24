@@ -4,3 +4,4 @@ test-results/
 playwright-report/
 # Personal exports must never reach this public repo
 ielts-backup-*
+__pycache__/
