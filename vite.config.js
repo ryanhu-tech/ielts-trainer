@@ -14,18 +14,17 @@ const serviceWorker = () => ({
   apply: "build",
   enforce: "post",
   generateBundle(_, bundle) {
-    const hash = createHash("sha256");
-    for (const name of Object.keys(bundle).sort()) hash.update(name).update(bundle[name].code ?? bundle[name].source);
-    const files = publicFiles().sort();
-    for (const f of files) hash.update(f).update(readFileSync(join("public", f)));
+    const digest = data => createHash("sha256").update(data).digest("hex").slice(0, 12);
+    const precache = [
+      ...Object.keys(bundle).sort().map(f => [f === "index.html" ? "./" : f, bundle[f].code ?? bundle[f].source]),
+      ...publicFiles().sort().map(f => [f, readFileSync(join("public", f))]),
+    ].map(([file, data]) => `${file}?v=${digest(data)}`);
     const template = readFileSync("src/sw.template.js", "utf8");
-    hash.update(template);
-    const precache = ["./", ...Object.keys(bundle).filter(f => f !== "index.html"), ...files];
     this.emitFile({
       type: "asset",
       fileName: "sw.js",
       source: template
-        .replace("__VERSION__", hash.digest("hex").slice(0, 12))
+        .replace("__VERSION__", digest(template + precache.join()))
         .replace("__FILES__", JSON.stringify(precache)),
     });
   },

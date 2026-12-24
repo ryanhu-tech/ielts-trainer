@@ -404,6 +404,7 @@ test.describe("practice", () => {
 
 test("works offline after the browser is closed, with the real audio", async ({ baseURL, browserName }) => {
   test.skip(browserName !== "chromium", "uses a Chromium profile on disk");
+  test.setTimeout(120_000); // the live site can take a while to send all audio
   const dir = mkdtempSync(join(tmpdir(), "ielts-e2e-"));
   const launch = () => chromium.launchPersistentContext(dir, { ...devices["Pixel 7"], baseURL });
   try {
@@ -411,7 +412,7 @@ test("works offline after the browser is closed, with the real audio", async ({ 
     let page = await context.newPage();
     await page.goto("./");
     await page.locator("#tab-records").click();
-    await expect(page.locator("#s-offline")).toHaveText("是");
+    await expect(page.locator("#s-offline")).toHaveText("是", { timeout: 90_000 });
     await context.close();
 
     context = await launch();
@@ -433,15 +434,18 @@ test("works offline after the browser is closed, with the real audio", async ({ 
 
 test("a new version replaces the old one by itself, but not during practice", async ({ page }) => {
   // Serve dist, with a version number that this test can raise
-  let version = 1;
+  let version = 1, drop = null;
+  const served = [];
   const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".mp3": "audio/mpeg" };
   const server = createServer((req, res) => {
     const path = new URL(req.url, "http://x").pathname;
     const file = path === "/" ? "/index.html" : path;
+    served.push(file);
+    if (file === drop) { drop = null; req.socket.destroy(); return; }
     let body;
     try { body = readFileSync(join("dist", file)); } catch { res.writeHead(404).end(); return; }
     if (file === "/index.html") body = body.toString().replace("<body", `<body data-version="${version}"`);
-    if (file === "/sw.js") body = `// ${version}\n` + body.toString().replace('PREFIX + "', `PREFIX + "v${version}-`);
+    if (file === "/sw.js") body = `// ${version}\n` + body.toString().replace('PREFIX + "', `PREFIX + "v${version}-`).replace(/(\.\/|icon-192\.png)\?v=/g, `$1?v=${version}`);
     res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" }).end(body);
   });
   await new Promise(done => server.listen(0, "localhost", done));
@@ -454,8 +458,12 @@ test("a new version replaces the old one by itself, but not during practice", as
     await shown(1);
 
     version = 2;
+    drop = "/icon-192.png"; // one lost connection must not stop the update
+    served.length = 0;
     await page.goto(url); // opened once, no second visit
     await shown(2);
+    expect(served.filter(f => f === "/icon-192.png").length).toBeGreaterThanOrEqual(2);
+    expect(served.filter(f => f.endsWith(".mp3")), "unchanged audio is not downloaded again").toEqual([]);
 
     await page.locator("#start").click();
     version = 3;
@@ -475,6 +483,7 @@ test("a new version replaces the old one by itself, but not during practice", as
 });
 
 test("every clip is served and decodes", async ({ page }) => {
+  test.setTimeout(120_000);
   await page.goto("./");
   const seconds = await page.evaluate(urls => Promise.all(urls.map(async u => {
     const res = await fetch(u);

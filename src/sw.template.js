@@ -1,12 +1,31 @@
 // The github.io origin is shared with other projects, so only touch our own caches
 const PREFIX = "ielts-trainer-";
 const CACHE = PREFIX + "__VERSION__";
+// Every entry ends in ?v=<hash of its content>, so an unchanged file is known by its URL
 const FILES = __FILES__;
+
+async function add(cache, file) {
+  const url = new URL(file, self.registration.scope).href;
+  for (const name of await caches.keys()) {
+    if (!name.startsWith(PREFIX)) continue;
+    const kept = await (await caches.open(name)).match(url);
+    if (kept) return cache.put(url, kept);
+  }
+  for (let left = 2; ; left--) {
+    try {
+      const res = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(45_000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status} ${file}`);
+      return await cache.put(url, res);
+    } catch (err) {
+      if (left === 0) throw err;
+    }
+  }
+}
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(FILES.map(f => new Request(f, { cache: "reload" })));
+    await Promise.all(FILES.map(f => add(cache, f)));
     await self.skipWaiting();
   })());
 });
