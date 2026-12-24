@@ -56,7 +56,7 @@ test("shows the accepted answer the learner was aiming at", () => {
 
 test("every item grades its own answers correctly and fits its sentence", () => {
   const items = JSON.parse(readFileSync("public/items.json", "utf8"));
-  expect(items).toHaveLength(10);
+  expect(new Set(items.map((i: { id: string }) => i.id)).size).toBe(items.length);
   for (const item of items) {
     for (const a of item.accepted) expect(grade(a, item), `${item.id} ${a}`).toBe("correct");
     for (const f of item.forms) expect(grade(f, item), `${item.id} ${f}`).toBe("inflection");

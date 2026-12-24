@@ -79,15 +79,33 @@ export function practiceScreen({ queue: initial, data, keyboard, done }: Options
     mountKeyboard(keys, input);
 
     let listenNo: 1 | 2 = 1;
+    let played = false;
     let log = new KeyLog();
     let endedAt: number | null = null;
     let first: Attempt | null = null;
     let error: ErrorRecord | null = null;
 
-    body.replaceChildren(
+    const reading = h("div", { class: "reading" },
       h("p", { class: "tag" }, tag),
-      h("p", { class: "sentence", lang: "en" }, ...sentence(before, input, after)),
-      note, play, submit, keys);
+      h("p", { class: "sentence", lang: "en" }, ...sentence(before, input, after)));
+    // Fade the last line while part of a long question is still below it
+    const fade = () => reading.classList.toggle("more", reading.scrollHeight - reading.clientHeight - reading.scrollTop > 4);
+    reading.addEventListener("scroll", fade, { passive: true });
+    // Safari does not scroll a focused field into view here, so do it by hand
+    const showGap = () => {
+      if (played) {
+        const area = reading.getBoundingClientRect(), box = input.getBoundingClientRect();
+        const spare = Math.max(0, Math.min(40, (area.height - box.height) / 2));
+        if (box.bottom > area.bottom - spare) reading.scrollTop += Math.ceil(box.bottom - area.bottom + spare);
+        else if (box.top < area.top) reading.scrollTop -= Math.ceil(area.top - box.top + spare);
+      }
+      fade();
+    };
+    new ResizeObserver(showGap).observe(reading);
+    body.replaceChildren(reading,
+      // Play and submit share one slot, so the keyboard never moves
+      h("div", { class: "dock" }, note, h("div", { class: "slot" }, play, submit), keys));
+    root.classList.toggle("docked", keyboard === "builtin");
 
     const drawSubmit = () => {
       if (endedAt === null) return submit.replaceChildren();
@@ -98,9 +116,10 @@ export function practiceScreen({ queue: initial, data, keyboard, done }: Options
       else submit.replaceChildren(h("p", {}, "交卷。你有多確定？"),
         h("div", { class: "three" }, send("用猜的", 1, "send-1"), send("不確定", 2, "send-2"), send("確定", 3, "send-3")));
     };
-    input.addEventListener("input", () => { log.record(input.value, performance.now()); drawSubmit(); });
+    input.addEventListener("input", () => { log.record(input.value, performance.now()); drawSubmit(); showGap(); });
 
     const ready = () => {
+      play.hidden = false;
       play.disabled = false;
       play.textContent = listenNo === 1 ? "播放，只有一次" : "再聽一次";
     };
@@ -109,6 +128,8 @@ export function practiceScreen({ queue: initial, data, keyboard, done }: Options
       play.disabled = true;
       input.disabled = false;
       input.focus();
+      played = true;
+      showGap();
       try {
         audio.currentTime = 0;
         await audio.play();
@@ -135,7 +156,7 @@ export function practiceScreen({ queue: initial, data, keyboard, done }: Options
       audio.addEventListener("ended", () => {
         if (endedAt !== null || !play.isConnected) return;
         endedAt = performance.now();
-        play.textContent = "播完了";
+        play.hidden = true;
         drawSubmit();
       });
       ready();
@@ -193,7 +214,7 @@ export function practiceScreen({ queue: initial, data, keyboard, done }: Options
           listenNo = 2;
           endedAt = null;
           log = new KeyLog(input.value.length);
-          note.textContent = result === "over_limit" ? `超過字數。${hint(item)}再聽一次。` : `還不對。${hint(item)}再聽一次，改好再交。`;
+          note.textContent = result === "over_limit" ? `超過字數。${hint(item)}再聽一次。` : `還不對，再聽一次。${hint(item)}`;
           note.className = "wrong";
           submit.replaceChildren();
           input.disabled = true;
@@ -262,6 +283,7 @@ export function practiceScreen({ queue: initial, data, keyboard, done }: Options
         h("p", { class: "ask" }, "看到這個字，你原本就懂意思嗎？"),
         h("div", { class: "two" }, yes, no), due, next, replay);
     }
+    root.classList.remove("docked");
     body.replaceChildren(...parts.filter((p): p is Node => p !== null));
     window.scrollTo(0, 0);
   }

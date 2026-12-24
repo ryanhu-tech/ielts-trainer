@@ -23,7 +23,7 @@ async function openApp(page) {
 
 const listen = async page => {
   await page.locator("#play").click();
-  await expect(page.locator("#play")).toHaveText("播完了", { timeout: 15_000 });
+  await expect(page.locator("#submit button").first()).toBeVisible({ timeout: 15_000 });
 };
 const fill = (page, text) => page.locator("#answer").fill(text);
 const right = page => page.locator("#next").click();
@@ -55,7 +55,7 @@ test.describe("practice", () => {
 
     // 1: correct
     await listen(page);
-    await expect(page.locator("#play")).toBeDisabled();
+    await expect(page.locator("#play")).toBeHidden();
     await fill(page, "315");
     await page.locator("#send-3").click();
     await expect(page.locator("#verdict")).toHaveText("答對了");
@@ -242,6 +242,49 @@ test.describe("practice", () => {
     await openApp(page);
     await expect(page.locator("#ios-tip")).toContainText("加入主畫面");
   });
+
+  const early = "I think we should interview fewer ____ but ask more detailed questions, because the last survey was far too short to tell us anything useful about how first-year students actually choose their courses.";
+  const late = "I think we should ask more detailed questions, because the last survey was far too short to tell us anything useful about how first-year students actually choose their courses, and we should interview fewer ____.";
+  for (const [width, height, gap] of [[360, 560, "early"], [360, 560, "late"], [360, 640, "early"], [393, 660, "late"], [412, 760, "early"]]) {
+    test(`keyboard stays on screen with a long question at ${width}x${height}, ${gap} gap`, async ({ page }) => {
+      const item = { ...items[2], id: "long", prompt: gap === "early" ? early : late };
+      await page.route("**/items.json", r => r.fulfill({ json: [item] }));
+      await page.setViewportSize({ width, height });
+      await openApp(page);
+      await page.locator("#start").click();
+      const visible = async (selector, name) => {
+        await expect(page.locator(selector), name).toBeVisible();
+        const box = await page.locator(selector).boundingBox();
+        expect(box.y, name).toBeGreaterThanOrEqual(0);
+        expect(box.y + box.height, name).toBeLessThanOrEqual(height);
+      };
+      await expect(page.locator("#play")).toBeEnabled();
+      await visible("#play", "play");
+      await visible("#keyboard", "keyboard before playing");
+      const before = await page.locator("#keyboard").boundingBox();
+      await listen(page);
+      for (const c of "partisipant") await page.locator(`#keyboard [data-key="${c}"]`).tap();
+      await expect(page.locator("#answer")).toHaveValue("partisipant");
+      await visible("#answer", "answer");
+      const unclipped = name => expect.poll(async () => {
+        const area = await page.locator(".reading").boundingBox(), field = await page.locator("#answer").boundingBox();
+        return field.y >= area.y && field.y + field.height <= area.y + area.height + 1;
+      }, name).toBe(true);
+      await unclipped("answer not clipped");
+      await visible("#send-3", "submit");
+      expect(await page.locator("#keyboard").boundingBox()).toEqual(before);
+      await page.screenshot({ path: `${shots}/long-${width}x${height}-${gap}.png` });
+      await page.locator("#send-3").click();
+      await expect(page.locator("#note")).toContainText("還不對");
+      await visible("#note", "feedback");
+      await unclipped("answer not clipped after a miss");
+      await visible("#play", "second play");
+      await page.screenshot({ path: `${shots}/miss-${width}x${height}-${gap}.png` });
+      await listen(page);
+      await visible("#send-again", "second submit");
+      await visible("#keyboard", "keyboard after a miss");
+    });
+  }
 
   test("fits a narrow phone", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });

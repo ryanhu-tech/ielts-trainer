@@ -51,7 +51,20 @@ h1.right { color: var(--right); }
 .notice { padding: .9rem 1rem; border: 2px solid var(--ink); border-radius: 10px; }
 .gap { background: var(--marker); font-weight: 700; padding: .1em .25em; }
 .nowrap { white-space: nowrap; }
-.submit { min-height: 84px; display: grid; gap: .3rem; align-content: end; }
+.reading, .dock { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.slot { min-height: 84px; display: grid; align-content: end; }
+.submit { display: grid; gap: .3rem; }
+/* On-page keyboard: pinned to the bottom, a long question scrolls above it */
+@media (min-height: 481px) {
+  .docked { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+  .docked header, .docked .question { width: 100%; }
+  .docked .question { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: max(.5rem, env(safe-area-inset-bottom)); }
+  .docked .reading { flex: 1; min-height: 0; overflow-y: auto; align-content: start; margin: 0 -.5rem; padding: 0 .5rem; }
+  .docked .reading.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(#000 calc(100% - 2.5rem), transparent); }
+  .docked .dock { flex: none; padding-top: .5rem; }
+  .docked #keyboard button { min-height: clamp(38px, 6.4dvh, 48px); }
+}
+@media (max-height: 640px) { .docked .sentence { font-size: 1.2rem; } }
 #keyboard { user-select: none; -webkit-user-select: none; }
 #keyboard div { display: flex; justify-content: center; gap: 4px; margin-bottom: 6px; }
 #keyboard button { flex: 1 1 0; min-width: 0; max-width: 3rem; padding: 0; border: 0; border-radius: 7px; background: #e4e7f2; font-size: 1.2rem; }

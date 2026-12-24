@@ -230,5 +230,428 @@
     "maxWords": 1,
     "source": "original",
     "contentVersion": 1
+  },
+  {
+    "id": "m1-011",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-011.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.0,
+    "transcript": "Student accommodation is available from the first week of September.",
+    "prompt": "Student ____ is available from the first week of September.",
+    "accepted": [
+      "accommodation"
+    ],
+    "forms": [
+      "accommodations"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-012",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-012.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "The library is closed every Wednesday afternoon.",
+    "prompt": "The library is closed every ____ afternoon.",
+    "accepted": [
+      "Wednesday"
+    ],
+    "forms": [
+      "Wednesdays"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-013",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-013.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.0,
+    "transcript": "The new law was designed to protect the natural environment.",
+    "prompt": "The new law was designed to protect the natural ____.",
+    "accepted": [
+      "environment"
+    ],
+    "forms": [
+      "environments",
+      "environmental"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-014",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-014.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "All the safety equipment is kept in the room next to reception.",
+    "prompt": "All the safety ____ is kept in the room next to reception.",
+    "accepted": [
+      "equipment"
+    ],
+    "forms": [],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-015",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-015.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.0,
+    "transcript": "We need to keep the results from the two groups separate.",
+    "prompt": "We need to keep the results from the two groups ____.",
+    "accepted": [
+      "separate"
+    ],
+    "forms": [
+      "separated",
+      "separately"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-016",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-016.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.0,
+    "transcript": "I'd like to book a table at the restaurant for six people.",
+    "prompt": "I'd like to book a table at the ____ for six people.",
+    "accepted": [
+      "restaurant"
+    ],
+    "forms": [
+      "restaurants"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-017",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-017.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "transcript": "The government introduced free bus travel for older people.",
+    "prompt": "The ____ introduced free bus travel for older people.",
+    "accepted": [
+      "government"
+    ],
+    "forms": [
+      "governments"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-018",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-018.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "The final assignment must be handed in before the end of term.",
+    "prompt": "The final ____ must be handed in before the end of term.",
+    "accepted": [
+      "assignment"
+    ],
+    "forms": [
+      "assignments"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-019",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-019.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.0,
+    "transcript": "The guided tour lasts approximately forty minutes.",
+    "prompt": "The guided tour lasts ____ forty minutes.",
+    "accepted": [
+      "approximately"
+    ],
+    "forms": [
+      "approximate"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-020",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-020.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "Some species of fish can survive in very cold water.",
+    "prompt": "Some ____ of fish can survive in very cold water.",
+    "accepted": [
+      "species"
+    ],
+    "forms": [],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-021",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-021.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.0,
+    "transcript": "The next course begins in February and lasts ten weeks.",
+    "prompt": "The next course begins in ____ and lasts ten weeks.",
+    "accepted": [
+      "February"
+    ],
+    "forms": [],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-022",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-022.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "It isn't necessary to include every detail in the introduction.",
+    "prompt": "It isn't ____ to include every detail in the introduction.",
+    "accepted": [
+      "necessary"
+    ],
+    "forms": [
+      "necessarily"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-023",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-023.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.0,
+    "transcript": "Fresh vegetables are sold at the market every morning.",
+    "prompt": "Fresh ____ are sold at the market every morning.",
+    "accepted": [
+      "vegetables"
+    ],
+    "forms": [
+      "vegetable"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-024",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-024.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "Most of the experiments were carried out in a laboratory.",
+    "prompt": "Most of the experiments were carried out in a ____.",
+    "accepted": [
+      "laboratory"
+    ],
+    "forms": [
+      "laboratories"
+    ],
+    "confusables": [
+      "lavatory"
+    ],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-025",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-025.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "transcript": "Please check the schedule before you book your interview.",
+    "prompt": "Please check the ____ before you book your interview.",
+    "accepted": [
+      "schedule"
+    ],
+    "forms": [
+      "schedules",
+      "scheduled"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-026",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-026.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.0,
+    "transcript": "We also need your signature at the bottom of the form.",
+    "prompt": "We also need your ____ at the bottom of the form.",
+    "accepted": [
+      "signature"
+    ],
+    "forms": [
+      "signatures"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-027",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-027.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "transcript": "There is a beautiful garden behind the main building.",
+    "prompt": "There is a ____ garden behind the main building.",
+    "accepted": [
+      "beautiful"
+    ],
+    "forms": [
+      "beautifully"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-028",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-028.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.0,
+    "transcript": "Regular exercise has a significant effect on sleep.",
+    "prompt": "Regular exercise has a ____ effect on sleep.",
+    "accepted": [
+      "significant"
+    ],
+    "forms": [
+      "significantly"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-029",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-029.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "transcript": "I was disappointed with the marks for my presentation.",
+    "prompt": "I was ____ with the marks for my presentation.",
+    "accepted": [
+      "disappointed"
+    ],
+    "forms": [
+      "disappointing",
+      "disappoint",
+      "disappointment"
+    ],
+    "confusables": [
+      "appointed"
+    ],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-030",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-030.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.0,
+    "transcript": "Scientists have developed a cheaper technique for cleaning water.",
+    "prompt": "Scientists have developed a cheaper ____ for cleaning water.",
+    "accepted": [
+      "technique"
+    ],
+    "forms": [
+      "techniques"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
   }
 ]

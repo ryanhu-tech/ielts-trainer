@@ -1,6 +1,6 @@
 """Transcribe public/audio with Whisper and report items whose answer was not heard.
 
-Usage: python tools/check_audio.py   (needs: pip install faster-whisper)
+Usage: python tools/check_audio.py [item_id ...]   (needs: pip install faster-whisper)
 """
 import json
 import re
@@ -31,7 +31,10 @@ def words(text: str) -> str:
 def main() -> None:
     items = json.loads((ROOT / "public/items.json").read_text(encoding="utf-8"))
     model = WhisperModel("small.en", device="cpu", compute_type="int8")
+    wanted = set(sys.argv[1:])
     for item in items:
+        if wanted and item["id"] not in wanted:
+            continue
         segments, _ = model.transcribe(decode(ROOT / "public" / item["audio"]), beam_size=5)
         heard = "".join(s.text for s in segments).strip()
         ok = any(f" {words(a)} " in f" {words(heard)} " for a in item["accepted"])
