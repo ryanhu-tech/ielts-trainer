@@ -1,6 +1,7 @@
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { extname, join } from "node:path";
 import { chromium, devices, expect, test } from "@playwright/test";
 
 const items = JSON.parse(readFileSync("public/items.json", "utf8"));
@@ -245,7 +246,7 @@ test.describe("practice", () => {
 
   const early = "I think we should interview fewer ____ but ask more detailed questions, because the last survey was far too short to tell us anything useful about how first-year students actually choose their courses.";
   const late = "I think we should ask more detailed questions, because the last survey was far too short to tell us anything useful about how first-year students actually choose their courses, and we should interview fewer ____.";
-  for (const [width, height, gap] of [[360, 560, "early"], [360, 560, "late"], [360, 640, "early"], [393, 660, "late"], [412, 760, "early"]]) {
+  for (const [width, height, gap] of [[360, 560, "early"], [360, 560, "late"], [360, 640, "early"], [393, 660, "late"], [374, 715, "late"], [412, 760, "early"]]) {
     test(`keyboard stays on screen with a long question at ${width}x${height}, ${gap} gap`, async ({ page }) => {
       const item = { ...items[2], id: "long", prompt: gap === "early" ? early : late };
       await page.route("**/items.json", r => r.fulfill({ json: [item] }));
@@ -347,6 +348,50 @@ test("works offline after the browser is closed, with the real audio", async ({ 
     await context.close();
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a new version replaces the old one by itself, but not during practice", async ({ page }) => {
+  // Serve dist, with a version number that this test can raise
+  let version = 1;
+  const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".mp3": "audio/mpeg" };
+  const server = createServer((req, res) => {
+    const path = new URL(req.url, "http://x").pathname;
+    const file = path === "/" ? "/index.html" : path;
+    let body;
+    try { body = readFileSync(join("dist", file)); } catch { res.writeHead(404).end(); return; }
+    if (file === "/index.html") body = body.toString().replace("<body", `<body data-version="${version}"`);
+    if (file === "/sw.js") body = `// ${version}\n` + body.toString().replace('PREFIX + "', `PREFIX + "v${version}-`);
+    res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" }).end(body);
+  });
+  await new Promise(done => server.listen(0, "localhost", done));
+  const shown = n => expect(page.locator("body")).toHaveAttribute("data-version", String(n), { timeout: 15_000 });
+  try {
+    const url = `http://localhost:${server.address().port}/`;
+    await page.goto(url);
+    await page.locator("#tab-records").click();
+    await expect(page.locator("#s-offline")).toHaveText("是");
+    await expect(page.locator("#s-version")).toHaveText(/\d/);
+    await shown(1);
+
+    version = 2;
+    await page.goto(url); // opened once, no second visit
+    await shown(2);
+
+    await page.locator("#start").click();
+    version = 3;
+    await page.evaluate(() => new Promise(done => {
+      navigator.serviceWorker.addEventListener("controllerchange", () => done());
+      void navigator.serviceWorker.getRegistration().then(r => r.update());
+    }));
+    await expect(page.locator("#play")).toBeVisible();
+    await shown(2);
+    await page.locator("#leave").click();
+    await shown(3);
+    await expect(page.locator("#start")).toBeVisible();
+  } finally {
+    server.closeAllConnections();
+    server.close();
   }
 });
 

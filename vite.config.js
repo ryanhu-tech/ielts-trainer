@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -32,6 +33,8 @@ const serviceWorker = () => ({
 
 export default defineConfig({
   base: "./",
+  // Commit time, shown on the records page to tell which version a phone runs
+  define: { __BUILT__: JSON.stringify(execFileSync("git", ["log", "-1", "--format=%cI"], { encoding: "utf8" }).trim()) },
   plugins: [serviceWorker()],
   test: { include: ["tests/unit/**/*.test.ts"] },
 });

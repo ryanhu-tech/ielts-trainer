@@ -6,6 +6,8 @@ import { practiceScreen } from "./practice";
 import { recordsScreen } from "./records";
 import { type Item, type KeyboardMode, planToday, type Question, taipeiDay } from "./session";
 
+declare const __BUILT__: string;
+
 const KEYBOARD = "ielts-trainer-keyboard";
 const view = document.getElementById("view")!;
 const nav = document.getElementById("nav")!;
@@ -15,10 +17,12 @@ let items: Item[] = [];
 let data: Backup = { attempt: [], error: [] };
 let keyboard: KeyboardMode = localStorage.getItem(KEYBOARD) === "system" ? "system" : "builtin";
 let practising = false;
+let updated = false;
 const offline = h("dd", { id: "s-offline" }, "檢查中");
 
 function open(tab: keyof typeof tabs): void {
   practising = false;
+  if (updated) return location.reload();
   nav.hidden = false;
   for (const [name, el] of Object.entries(tabs)) {
     if (name === tab) el.setAttribute("aria-current", "page");
@@ -50,7 +54,8 @@ function records(): HTMLElement {
   const status = h("dl", { class: "status" },
     h("dt", {}, "離線可用"), offline,
     h("dt", {}, "資料長期保留"), persist,
-    h("dt", {}, "開啟方式"), h("dd", {}, matchMedia("(display-mode: standalone)").matches ? "從主畫面開啟" : "瀏覽器分頁"));
+    h("dt", {}, "開啟方式"), h("dd", {}, matchMedia("(display-mode: standalone)").matches ? "從主畫面開啟" : "瀏覽器分頁"),
+    h("dt", {}, "版本"), h("dd", { id: "s-version" }, new Date(__BUILT__).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })));
   return recordsScreen({
     data, keyboard, status,
     setKeyboard: mode => { keyboard = mode; localStorage.setItem(KEYBOARD, mode); },
@@ -63,6 +68,17 @@ async function setupOffline(): Promise<void> {
     offline.textContent = "否";
     return;
   }
+  // The old version is on screen while a new one downloads: switch as soon as
+  // it is ready, but never in the middle of a practice session
+  let controlled = navigator.serviceWorker.controller !== null;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!controlled) { controlled = true; return; } // first install, already current
+    updated = true;
+    if (!practising && tabs.home.hasAttribute("aria-current")) location.reload();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) void navigator.serviceWorker.getRegistration().then(r => r?.update()).catch(() => { /* offline */ });
+  });
   try {
     await navigator.serviceWorker.register("./sw.js", { scope: "./" });
     await navigator.serviceWorker.ready;
