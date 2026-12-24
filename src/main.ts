@@ -16,6 +16,7 @@ const tabs = { home: document.getElementById("tab-home")!, records: document.get
 let items: Item[] = [];
 let data: Backup = { attempt: [], error: [] };
 let keyboard: KeyboardMode = localStorage.getItem(KEYBOARD) === "system" ? "system" : "builtin";
+const version = new Date(__BUILT__).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
 let practising = false;
 let updated = false;
 const offline = h("dd", { id: "s-offline" }, "檢查中");
@@ -37,7 +38,7 @@ function home(): HTMLElement {
   const attempts = practice(data.attempt);
   const plan = planToday(items, attempts, data.error, today);
   const later = data.error.filter(e => e.due > today).map(e => e.due).sort();
-  return homeScreen({ plan, today, practised: new Set(attempts.map(a => taipeiDay(a.createdAt))), nextDue: later[0] ?? null }, start);
+  return homeScreen({ version, plan, today, practised: new Set(attempts.map(a => taipeiDay(a.createdAt))), nextDue: later[0] ?? null }, start);
 }
 
 function start(queue: Question[]): void {
@@ -54,8 +55,7 @@ function records(): HTMLElement {
   const status = h("dl", { class: "status" },
     h("dt", {}, "離線可用"), offline,
     h("dt", {}, "資料長期保留"), persist,
-    h("dt", {}, "開啟方式"), h("dd", {}, matchMedia("(display-mode: standalone)").matches ? "從主畫面開啟" : "瀏覽器分頁"),
-    h("dt", {}, "版本"), h("dd", { id: "s-version" }, new Date(__BUILT__).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })));
+    h("dt", {}, "開啟方式"), h("dd", {}, matchMedia("(display-mode: standalone)").matches ? "從主畫面開啟" : "瀏覽器分頁"));
   return recordsScreen({
     data, keyboard, status,
     setKeyboard: mode => { keyboard = mode; localStorage.setItem(KEYBOARD, mode); },

@@ -295,6 +295,9 @@ test.describe("practice", () => {
       await page.screenshot({ path: `${shots}/${name}.png` });
     };
     await check("1-home");
+    const version = await page.locator("#version").boundingBox(), nav = await page.locator("#nav").boundingBox();
+    await expect(page.locator("#version")).toHaveText(/^版本 \d+\/\d+ \d\d:\d\d$/);
+    expect(version.y + version.height, "version visible without scrolling").toBeLessThanOrEqual(nav.y);
     await page.locator("#start").click();
     await expect(page.locator("#play")).toBeEnabled();
     await check("2-ask");
@@ -371,7 +374,6 @@ test("a new version replaces the old one by itself, but not during practice", as
     await page.goto(url);
     await page.locator("#tab-records").click();
     await expect(page.locator("#s-offline")).toHaveText("是");
-    await expect(page.locator("#s-version")).toHaveText(/\d/);
     await shown(1);
 
     version = 2;

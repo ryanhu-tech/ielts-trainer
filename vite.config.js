@@ -33,7 +33,7 @@ const serviceWorker = () => ({
 
 export default defineConfig({
   base: "./",
-  // Commit time, shown on the records page to tell which version a phone runs
+  // Commit time, shown on the home page to tell which version a phone runs
   define: { __BUILT__: JSON.stringify(execFileSync("git", ["log", "-1", "--format=%cI"], { encoding: "utf8" }).trim()) },
   plugins: [serviceWorker()],
   test: { include: ["tests/unit/**/*.test.ts"] },

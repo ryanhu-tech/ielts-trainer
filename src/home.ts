@@ -1,7 +1,7 @@
 import { h, monthDay } from "./dom";
 import { estimate, NEW_PER_DAY, type Plan, type Question, weekOf } from "./session";
 
-export interface HomeData { plan: Plan; today: string; practised: Set<string>; nextDue: string | null }
+export interface HomeData { version: string; plan: Plan; today: string; practised: Set<string>; nextDue: string | null }
 
 export function homeScreen(data: HomeData, start: (queue: Question[]) => void): HTMLElement {
   const { plan, today, practised, nextDue } = data;
@@ -48,5 +48,6 @@ export function homeScreen(data: HomeData, start: (queue: Question[]) => void): 
       }, names[i])))),
     h("section", { class: "block" },
       h("h2", {}, "每一題怎麼做"),
-      h("p", {}, "先讀句子，再按播放。音檔只播一次，和考試一樣。邊聽邊打，選你有多確定就會交卷。")));
+      h("p", {}, "先讀句子，再按播放。音檔只播一次，和考試一樣。邊聽邊打，選你有多確定就會交卷。"),
+      h("p", { id: "version" }, `版本 ${data.version}`)));
 }
