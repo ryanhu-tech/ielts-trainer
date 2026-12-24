@@ -280,43 +280,125 @@
     "overPhone": true,
     "read": {
       "title": "Why Old Houses Make Noises at Night",
+      "first": 1,
+      "letters": false,
       "paragraphs": [
-        "Many people who move into an old house complain about the same thing: it seems to come alive after dark. Floors creak, pipes tap and doors appear to move on their own. In most cases, the explanation is temperature.",
-        "During the day, the sun and the heating system warm a building, and its materials expand slightly. When the temperature falls at night, the same materials shrink again. Wood, metal and brick do not change size at the same speed. As a result, the parts rub against each other, stick for a moment and then suddenly slip. That small slip is the sound we hear.",
-        "Moisture also plays a part. Wood takes in water from damp air and swells, and it becomes smaller as it dries. A wooden staircase may therefore be noisier in one season than in another, even if nobody has touched it.",
-        "There is also a simpler reason. Houses do not necessarily make more noise at night, but the world around them becomes quieter. Traffic slows down, televisions are switched off, and a sound that nobody noticed at noon is suddenly easy to hear.",
-        "Most of these noises are harmless. However, a new crack in a wall, or a door that no longer closes, should be checked by a professional."
+        "Anyone who has slept in an old house knows that it is rarely silent. Long after the last light has been switched off, stairs creak although nobody is climbing them, a pipe taps behind a wall, and a door that was closed at bedtime is found slightly open in the morning. Such events have long supplied material for ghost stories. The real causes, however, lie in the behaviour of ordinary building materials, and in the way human hearing works.",
+        "The first cause is temperature. Almost all solid materials grow slightly when they are heated and shrink when they cool. During the day, sunshine and central heating warm the structure of a house; after sunset, and especially once the heating has been turned off, the structure cools again. If a building were made of a single material and cooled evenly, this would cause few problems. In practice, a house is a combination of timber, brick, metal and plaster, and each of these changes size at its own rate. Two parts that fitted together comfortably in the afternoon may therefore be pulling against each other by midnight.",
+        "What happens next is known to engineers as stick-slip motion. Friction holds the two surfaces together while the force between them slowly builds up. When the force becomes too great, the surfaces suddenly slide past each other, and they then stick again in a new position. The movement is usually too small to see, but the sudden release of energy makes the material vibrate, and we hear a crack or a creak. The same process is responsible for the squeak of sports shoes on a wooden court. It is not always unwelcome: a violin produces its notes in this way, as the bow repeatedly catches and releases the string.",
+        "Pipes are particularly noticeable. When hot water flows through a metal pipe, the pipe becomes longer, and it contracts again as the water inside cools. If it has been fixed too tightly, or passes through a narrow hole in a wooden beam, it cannot move freely and advances in tiny jumps, each of which makes a tap. One common remedy is to place a soft material, such as felt, between the pipe and the wood.",
+        "The second cause, moisture, is less obvious but often more important where wood is concerned. Timber absorbs water from damp air and releases it when the air is dry. In a heated house, the indoor air is generally driest in winter, so boards shrink in the colder months and swell again as humidity rises in spring and summer. The change is not the same in every direction. A board that dries out becomes noticeably narrower, but its length hardly alters: shrinkage across the grain can be around fifty times greater than shrinkage along it. According to a Canadian guide for builders, a board ten inches wide may lose as much as a quarter of an inch in width if it is installed damp and then dries indoors. Gaps open, nails that once held a stair firmly become loose, and the wood is free to rub against its neighbours. A staircase may therefore complain under every footstep in January and yet be almost silent in July.",
+        "Neither temperature nor moisture, however, fully explains why the sounds seem to belong to the night. Part of the answer lies in the listener. The ear does not judge a sound in isolation; a quiet sound can be hidden completely by a louder one, an effect that scientists call masking. In one textbook example, a person can hear a cat scratching a post at a level of only 10 decibels when the room is otherwise quiet. If a vacuum cleaner is running, the scratching has to reach about 26 decibels before the same person notices it. During the day, traffic, conversation and kitchen machines play the part of the vacuum cleaner. When they stop, sounds that were there all along can finally be heard.",
+        "Most of these noises are harmless, and a house that creaks is not a house that is about to fall down. Nevertheless, it is wise to pay attention to changes. A crack that is getting wider, or a door that used to close easily and no longer does, may indicate that the ground beneath the building is moving, and should be examined by a professional. A noise that has been heard every winter for decades, by contrast, is probably just the sound of a building adjusting to the weather."
       ],
-      "questions": [
+      "groups": [
         {
-          "statement": "Building materials become slightly larger when they are warm.",
-          "answer": "T",
-          "why": "larger 就是原文的 expand，換句話說。",
-          "evidence": "its materials expand slightly"
+          "kind": "pick",
+          "scale": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "lead": "Do the following statements agree with the information in the passage?",
+          "questions": [
+            {
+              "text": "Ghost stories are more popular in areas where there are many old houses.",
+              "answer": "NOT GIVEN",
+              "why": "原文只說這些聲音成了鬼故事的題材，沒有比較哪個地區更流行。",
+              "evidence": null
+            },
+            {
+              "text": "A house built of only one material would probably have fewer problems when it cooled.",
+              "answer": "TRUE",
+              "why": "題目把 single material 換成 only one material，cause few problems 換成 have fewer problems。",
+              "evidence": "If a building were made of a single material and cooled evenly, this would cause few problems."
+            },
+            {
+              "text": "The movement that produces a creak can normally be seen.",
+              "answer": "FALSE",
+              "why": "原文說通常小到看不見，正好相反。",
+              "evidence": "The movement is usually too small to see"
+            },
+            {
+              "text": "Stick-slip motion can have a useful result.",
+              "answer": "TRUE",
+              "why": "not always unwelcome 就是有時候有好處，例子是小提琴。",
+              "evidence": "It is not always unwelcome: a violin produces its notes in this way"
+            },
+            {
+              "text": "Copper pipes make more noise than pipes made of other metals.",
+              "answer": "NOT GIVEN",
+              "why": "原文只說 metal pipe，沒有拿不同金屬比較。",
+              "evidence": null
+            },
+            {
+              "text": "The air inside a heated house usually contains least moisture in summer.",
+              "answer": "FALSE",
+              "why": "原文說室內最乾的是冬天。",
+              "evidence": "the indoor air is generally driest in winter"
+            },
+            {
+              "text": "A noise that returns every winter should be checked by a professional.",
+              "answer": "FALSE",
+              "why": "要請人檢查的是「有變化」的狀況。每年冬天都有的聲音，原文說多半只是房子在適應天氣。",
+              "evidence": "A noise that has been heard every winter for decades, by contrast, is probably just the sound of a building adjusting to the weather."
+            }
+          ]
         },
         {
-          "statement": "Wood, metal and brick change size at the same rate.",
-          "answer": "F",
-          "why": "原文說速度不同，意思正好相反。",
-          "evidence": "Wood, metal and brick do not change size at the same speed."
-        },
-        {
-          "statement": "Wooden stairs are noisiest in winter.",
-          "answer": "NG",
-          "why": "原文只說不同季節會有差別，沒說哪一季最吵。",
-          "evidence": null
-        },
-        {
-          "statement": "Old houses always produce more noise at night than during the day.",
-          "answer": "F",
-          "why": "always 和原文的 not necessarily 互相矛盾。",
-          "evidence": "Houses do not necessarily make more noise at night"
-        },
-        {
-          "statement": "New houses are quieter than old ones.",
-          "answer": "NG",
-          "why": "整篇沒有拿新房子來比較，不要用常識補。",
-          "evidence": null
+          "kind": "gap",
+          "flow": false,
+          "title": "Noises in old houses",
+          "lead": "Complete the notes. Choose ONE WORD ONLY from the passage for each answer.",
+          "questions": [
+            {
+              "text": "noise is reduced by putting a soft material, for example ___, next to the wood",
+              "answer": "felt",
+              "why": "soft material, such as felt。for example 對應 such as。",
+              "evidence": "One common remedy is to place a soft material, such as felt",
+              "head": "Pipes"
+            },
+            {
+              "text": "when a board dries, its width changes but its ___ stays almost the same",
+              "answer": "length",
+              "why": "hardly alters 就是 stays almost the same。",
+              "evidence": "but its length hardly alters",
+              "head": "Wood"
+            },
+            {
+              "text": "___ in a staircase no longer hold it tightly",
+              "answer": "nails",
+              "why": "become loose 就是 no longer hold it tightly。注意要用複數。",
+              "evidence": "nails that once held a stair firmly become loose",
+              "forms": [
+                "nail"
+              ]
+            },
+            {
+              "text": "a loud sound can hide a quiet one; this is called ___",
+              "answer": "masking",
+              "why": "an effect that scientists call 後面就是名稱。",
+              "evidence": "a quiet sound can be hidden completely by a louder one, an effect that scientists call masking",
+              "forms": [
+                "mask",
+                "masked"
+              ],
+              "head": "Hearing"
+            },
+            {
+              "text": "daytime sounds that have this effect: ___, people talking, kitchen equipment",
+              "answer": "traffic",
+              "why": "people talking 是 conversation，kitchen equipment 是 kitchen machines，剩下的就是答案。",
+              "evidence": "During the day, traffic, conversation and kitchen machines play the part of the vacuum cleaner."
+            },
+            {
+              "text": "a crack that grows may mean that the ___ under the house is moving",
+              "answer": "ground",
+              "why": "beneath the building 換成 under the house。",
+              "evidence": "may indicate that the ground beneath the building is moving",
+              "head": "Warning signs"
+            }
+          ]
         }
       ]
     },
@@ -637,44 +719,174 @@
       }
     ],
     "read": {
-      "title": "Why You Sleep Badly in a New Place",
+      "title": "Half Awake: Why We Sleep Badly in a New Place",
+      "first": 14,
+      "letters": true,
       "paragraphs": [
-        "Most travellers know the feeling. The bed is comfortable and the room is dark, but the first night in a new place is rarely a good one. Sleep researchers call this the first-night effect. It is so common that many laboratories do not use the results of a volunteer's first night.",
-        "In 2016, a team at Brown University in the United States published a possible explanation. They measured the brain activity of volunteers who were sleeping in a laboratory. On the first night, part of one half of the brain slept less deeply than the other. It was also more sensitive to unusual sounds, and the volunteers woke up faster when a strange sound reached that half.",
-        "When the same people slept there again about a week later, the difference was no longer clear. The researchers suggested that one side of the brain acts as a night guard in an unfamiliar place, and that it stops when the place feels safe.",
-        "The idea is not as strange as it sounds. Dolphins and some birds can rest half of the brain while the other half stays awake. Humans do not go that far, because both halves of the brain still sleep.",
-        "Some travellers bring their own pillow, or stay in the same hotel every time. These habits may help, but the study did not test them."
+        "The complaint is familiar to business travellers, tourists and new tenants alike. The bed is comfortable, the street is quiet and the journey has been exhausting, yet sleep comes slowly, is easily broken and leaves the sleeper tired the next day. After a night or two the problem has usually gone. The experience is so widely recognised that it has found its way into everyday language: in Japan, people say that if you change your pillow, you cannot sleep.",
+        "For scientists who study sleep, this is more than a minor annoyance. Their volunteers are asked to spend the night in an unfamiliar laboratory with wires attached to their heads, and what is recorded on the first occasion may say more about the strange surroundings than about normal sleep. Researchers refer to this as the first-night effect. The usual solution has been to build an extra night, known as an adaptation night, into the beginning of an experiment, so that volunteers are used to the room before the real measurements begin. In other words, the effect was generally treated as an obstacle to be removed rather than as something worth studying in itself.",
+        "A team at Brown University in the United States decided to make the obstacle their subject. In a study published in 2016, Masako Tamaki, Yuka Sasaki and their colleagues recorded the brains of 35 volunteers in a series of three experiments. Volunteers slept in the laboratory twice, with about a week between the two sessions. No single instrument could provide all the information required, so the team combined several: some detected the electrical or magnetic signals produced by the brain, while a scanner supplied detailed images of its structure. Together, these allowed activity to be linked to particular regions with unusual precision.",
+        "The results pointed to a surprising imbalance. During the first night, the two halves, or hemispheres, of the brain did not sleep equally deeply. In the phase known as slow-wave sleep, which is normally the deepest, one network in the left hemisphere remained more active than the matching area on the right. The network concerned, called the default-mode network, is associated with daydreaming and tends to keep running when the brain has no particular task. Three other networks were examined and showed no such difference, nor did it appear in other phases of sleep. When the volunteers returned a week later, the imbalance was no longer found.",
+        "A difference in activity does not by itself show that the left side is standing guard. To test this idea, the researchers played sounds through earphones while the volunteers were asleep. Because each ear is connected mainly to the opposite side of the brain, a sound in the right ear chiefly reaches the left hemisphere. On the first night, irregular sounds in the right ear were more likely to wake the sleepers than the same sounds in the left ear, and those who woke also reacted more quickly. The sleeping brain, it seemed, was still checking its surroundings for anything out of the ordinary.",
+        "Resting with part of the brain on duty is not unique to humans. Marine mammals show a much stronger form of it, presumably because they must come to the surface to breathe even while they are asleep. The human version is modest by comparison: both halves of the brain sleep, and only a limited area sleeps less deeply than it should. Nevertheless, the authors suggest that it serves to keep us safe. In a strange place, where possible dangers are unknown, a partial night watch may be worth the cost of feeling tired in the morning.",
+        "Much remains uncertain. The team analysed only the first period of slow-wave sleep, so it is not known whether the left hemisphere keeps watch until morning or whether the two sides take turns. Nor is it clear why the left side in particular should be given the job. Worry does not appear to be the explanation, since the volunteers reported no unusual anxiety. The findings also leave travellers without a tested cure. Some people pack their own pillow or return to the same hotel every time, and it is reasonable to suppose that familiar surroundings might help, but the study did not examine such habits."
       ],
-      "questions": [
+      "groups": [
         {
-          "statement": "Many sleep laboratories ignore the data from a volunteer's first night.",
-          "answer": "T",
-          "why": "ignore the data 就是原文的 do not use the results。",
-          "evidence": "many laboratories do not use the results of a volunteer's first night"
+          "kind": "match",
+          "lead": "The passage has seven paragraphs, A–G. Choose the correct heading for each paragraph. There are more headings than paragraphs.",
+          "title": "List of headings",
+          "options": [
+            [
+              "i",
+              "A protective habit that other species share"
+            ],
+            [
+              "ii",
+              "Why some people need less sleep than others"
+            ],
+            [
+              "iii",
+              "An experience that most people recognise"
+            ],
+            [
+              "iv",
+              "Using several tools to obtain a detailed picture"
+            ],
+            [
+              "v",
+              "An uneven pattern in one part of the brain"
+            ],
+            [
+              "vi",
+              "Advice for people who travel on business"
+            ],
+            [
+              "vii",
+              "Questions that are still open"
+            ],
+            [
+              "viii",
+              "A difficulty that scientists preferred to avoid"
+            ],
+            [
+              "ix",
+              "Checking the response to unexpected sounds"
+            ]
+          ],
+          "questions": [
+            {
+              "text": "Paragraph A",
+              "answer": "iii",
+              "why": "整段在說大家都有這個經驗，連日文俗語都有。開頭的 business travellers 會讓人想選 vi，但這段沒有給建議。",
+              "evidence": "The experience is so widely recognised that it has found its way into everyday language"
+            },
+            {
+              "text": "Paragraph B",
+              "answer": "viii",
+              "why": "重點是最後一句：研究人員把它當成要排除的障礙，不是要研究的對象。",
+              "evidence": "the effect was generally treated as an obstacle to be removed"
+            },
+            {
+              "text": "Paragraph C",
+              "answer": "iv",
+              "why": "several tools 對應 combined several instruments。",
+              "evidence": "No single instrument could provide all the information required, so the team combined several"
+            },
+            {
+              "text": "Paragraph D",
+              "answer": "v",
+              "why": "uneven 就是 imbalance，而且只出現在一個網路。",
+              "evidence": "one network in the left hemisphere remained more active than the matching area on the right"
+            },
+            {
+              "text": "Paragraph E",
+              "answer": "ix",
+              "why": "這段是播聲音測反應的實驗，unexpected sounds 對應 irregular sounds。",
+              "evidence": "irregular sounds in the right ear were more likely to wake the sleepers than the same sounds in the left ear"
+            },
+            {
+              "text": "Paragraph F",
+              "answer": "i",
+              "why": "other species 對應海洋哺乳類，protective 對應 keep us safe。",
+              "evidence": "Resting with part of the brain on duty is not unique to humans."
+            },
+            {
+              "text": "Paragraph G",
+              "answer": "vii",
+              "why": "整段列出還不知道的事。後半提到旅客的習慣，但只說沒有研究過，不是建議。",
+              "evidence": "Much remains uncertain."
+            }
+          ]
         },
         {
-          "statement": "On the first night, both halves of the brain slept equally deeply.",
-          "answer": "F",
-          "why": "原文說其中一邊睡得比較淺，意思相反。",
-          "evidence": "part of one half of the brain slept less deeply than the other"
-        },
-        {
-          "statement": "Most of the volunteers in the study were students.",
-          "answer": "NG",
-          "why": "原文只說是 volunteers，沒說他們是誰。",
-          "evidence": null
-        },
-        {
-          "statement": "The effect was weaker on a later visit.",
-          "answer": "T",
-          "why": "no longer clear 就是變弱了。",
-          "evidence": "the difference was no longer clear"
-        },
-        {
-          "statement": "Dolphins need less sleep than humans.",
-          "answer": "NG",
-          "why": "原文只說海豚怎麼睡，沒有比較睡多久。",
-          "evidence": null
+          "kind": "gap",
+          "flow": true,
+          "title": "A night watch in the brain",
+          "lead": "Complete the summary. Choose ONE WORD ONLY from the passage for each answer.",
+          "questions": [
+            {
+              "text": "Researchers at Brown University studied volunteers who slept in a laboratory on two occasions, about a ___ apart.",
+              "answer": "week",
+              "why": "with about a week between the two sessions，between 換成 apart。",
+              "evidence": "with about a week between the two sessions",
+              "forms": [
+                "weeks"
+              ]
+            },
+            {
+              "text": "On the first visit, a network that is linked with ___ was busier on the left side of the brain than on the right.",
+              "answer": "daydreaming",
+              "why": "is associated with 換成 is linked with。",
+              "evidence": "is associated with daydreaming",
+              "forms": [
+                "daydream",
+                "daydreams"
+              ]
+            },
+            {
+              "text": "This was seen only during the phase of sleep that is usually the ___.",
+              "answer": "deepest",
+              "why": "normally 換成 usually。填 deep 不合文法，因為前面有 the。",
+              "evidence": "which is normally the deepest",
+              "forms": [
+                "deep",
+                "deeper"
+              ]
+            },
+            {
+              "text": "Unusual sounds reached the left hemisphere through the right ___, and people woke up more often.",
+              "answer": "ear",
+              "why": "right ear 主要連到左腦。",
+              "evidence": "a sound in the right ear chiefly reaches the left hemisphere",
+              "forms": [
+                "ears"
+              ]
+            },
+            {
+              "text": "Sea animals show a stronger form of the same behaviour, probably because they have to visit the ___ for air.",
+              "answer": "surface",
+              "why": "for air 就是 to breathe，probably 對應 presumably。",
+              "evidence": "presumably because they must come to the surface to breathe",
+              "forms": [
+                "surfaces"
+              ]
+            },
+            {
+              "text": "In humans the cause does not seem to be ___, because the volunteers did not report feeling more nervous than usual.",
+              "answer": "worry",
+              "why": "空格要填「不是原因的那件事」，原文主詞就是 Worry。",
+              "evidence": "Worry does not appear to be the explanation",
+              "also": [
+                "anxiety"
+              ],
+              "forms": [
+                "worries",
+                "worried",
+                "anxious"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1009,43 +1221,183 @@
     ],
     "read": {
       "title": "The Piano That Played Itself",
+      "first": 27,
+      "letters": false,
       "paragraphs": [
-        "In the early twentieth century, a visitor could walk into a room and see a piano playing with nobody at the keys. There was no ghost. It was a player piano, and for some years it was one of the most popular forms of home entertainment in the United States.",
-        "The music was stored on a long roll of paper. Small holes in the paper represented the notes. As the roll moved, the holes let air through, and this controlled the parts that pressed the keys. Early models needed a person to work the pedals, which moved the air. Later, electric motors could do this job.",
-        "Some instruments did more than play the correct notes. So-called reproducing pianos could also copy a musician's changes in speed and volume, so listeners heard something close to a real performance.",
-        "The player piano lost its place in the home quite quickly. Radio and better record players offered more variety, and the economic crisis that began in 1929 hurt sales as well.",
-        "The instruments did not disappear completely. Collectors still repair old ones, and modern digital versions can play music sent from a phone."
+        "The history of home entertainment is usually told as a story of loss. Once, the argument runs, families gathered round the piano and made music for themselves; then the gramophone arrived, followed by the radio, and people who had been performers were turned into mere listeners. It is an attractive story, and it contains some truth. It also leaves out an awkward object. In the early decades of the twentieth century, one of the most desirable possessions in an American living room was a piano that needed no pianist at all.",
+        "The first practical machine of this kind, the Pianola, was invented by Edwin Votey in 1896 and sold by the Aeolian Company for $250. Its music was stored as a pattern of holes in a long roll of paper. As the roll turned, air passing through each hole set off a mechanism that struck the corresponding note. The power came from the user, who worked a pair of pedals with the feet. Early rolls covered only 65 notes, and some makers used systems that did not match those of their rivals, until an industry meeting at Buffalo in 1908 agreed on a common standard for all 88 notes of the keyboard. The significance of that agreement is easily overlooked. A customer could now play any company's roll on any company's instrument, and the industry was spared the kind of format war that has troubled so many recorded media since.",
+        "By 1919 player pianos were outselling ordinary ones in the United States. It is tempting to explain this success as simple laziness, and the manufacturers did little to discourage that view: the Pianola, one advertisement promised, 'solves the problem of music in the home'. Yet the customers were not all looking for an easy life. The roll supplied the notes, but speed and expression were largely left to the person at the pedals, and controlling them well was a skill. In a manual published in London in 1922, Sydney Grew estimated that it took about three years to become a good player-pianist, compared with about seven for a conventional pianist. Grew had a book to sell, and his figures should not be taken too seriously. What matters is that the claim could be made at all. It is hard to imagine a similar manual on the art of switching on a radio.",
+        "A second development complicates the picture further. In 1904 the German inventor Edwin Welte launched an instrument that could reproduce not only the notes of a performance but also the original pianist's timing and touch. Leading musicians recorded for it, and American rivals soon followed. With these reproducing pianos, the owner's contribution really did shrink to almost nothing. If the usual story were correct, one would expect them to have swept the simpler machines aside. They did not. Only about one in twenty of the player pianos sold was a reproducing piano. Price was probably part of the reason, but it seems likely that many buyers also enjoyed having something to do.",
+        "This is why I find the work of the scholar Timothy Taylor helpful. Taylor argues that music did not suddenly become a product when the gramophone appeared. Families who played for themselves already depended on a large sheet-music industry, and a player piano without rolls was only an expensive piece of furniture. Nor was the instrument itself a modest purchase, since an advertisement from 1922 lists prices from $300 to $700. On this view, the piano in the living room had never stood outside the world of buying and selling; it was a sign that a family had succeeded in it. The move from piano to player piano to gramophone was therefore not a fall from art into commerce, but a series of steps within a market that already existed.",
+        "The end, when it came, was quick. Sales reached their highest point in the middle of the 1920s and then fell sharply, as electrical recording improved the gramophone and radio brought a constant supply of music into the home. The economic crash of 1929 finished what these inventions had begun. An instrument that cost hundreds of dollars could not compete with rivals that were cheaper and offered more variety. It would be wrong, though, to conclude that people had grown tired of taking part. They had been offered a better bargain, and they accepted it.",
+        "From the early 1950s, collectors began to rescue the abandoned machines, and societies and museums followed. Today, digital descendants of the reproducing piano can repeat a performance with remarkable precision, and it is chiefly for this that they are admired. To my mind, such admiration misses what was most interesting about the original. The ordinary player piano was neither a musical instrument in the full sense nor a mere machine for listening. It occupied a space between the two, in which people with no training could shape a performance without having to produce every note. Modern software that allows beginners to build songs from ready-made parts occupies much the same space, and it is often met with much the same suspicion. Before we dismiss its users as passive, we might remember the people at the pedals."
       ],
-      "questions": [
+      "groups": [
         {
-          "statement": "Holes in the paper roll stood for musical notes.",
-          "answer": "T",
-          "why": "stood for 就是原文的 represented。",
-          "evidence": "Small holes in the paper represented the notes."
+          "kind": "choice",
+          "lead": "Choose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "text": "What is the writer's main point in the first paragraph?",
+              "answer": "B",
+              "why": "It also leaves out an awkward object 是關鍵：一般的說法漏掉了一樣東西。A 是那個說法本身，不是作者的重點。",
+              "evidence": "It also leaves out an awkward object.",
+              "options": [
+                "Families enjoyed music more before the gramophone was invented.",
+                "The usual account of home entertainment ignores something important.",
+                "The radio changed family life more than the gramophone did.",
+                "Few American families could afford a piano."
+              ]
+            },
+            {
+              "text": "The writer regards the 1908 agreement as important because it",
+              "answer": "C",
+              "why": "any company's roll on any company's instrument 就是不同廠牌可以互用。",
+              "evidence": "A customer could now play any company's roll on any company's instrument",
+              "options": [
+                "made the instruments cheaper to produce.",
+                "persuaded more musicians to record their work.",
+                "allowed products from different makers to be used together.",
+                "gave one company control of the whole market."
+              ]
+            },
+            {
+              "text": "Why does the writer mention Sydney Grew's manual?",
+              "answer": "A",
+              "why": "作者說數字不用太當真，重要的是「有人能這樣主張」，也就是大家認為這要學。",
+              "evidence": "What matters is that the claim could be made at all.",
+              "options": [
+                "To show that using a player piano was seen as something to be learned",
+                "To prove that ordinary pianists were better trained",
+                "To explain why many customers gave up",
+                "To criticise the advertisements of the time"
+              ]
+            },
+            {
+              "text": "What does the writer suggest about reproducing pianos?",
+              "answer": "D",
+              "why": "它們不用人動手卻賣得少，作者推測很多買家喜歡有事可做。",
+              "evidence": "it seems likely that many buyers also enjoyed having something to do",
+              "options": [
+                "They were less reliable than simpler machines.",
+                "They disappointed the musicians who recorded for them.",
+                "They were bought mainly by professional pianists.",
+                "Their limited sales show that many owners liked to take part."
+              ]
+            }
+          ]
         },
         {
-          "statement": "The first player pianos worked without any human effort.",
-          "answer": "F",
-          "why": "早期的要有人踩踏板，所以不是完全不用人力。",
-          "evidence": "Early models needed a person to work the pedals"
+          "kind": "pick",
+          "scale": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ],
+          "lead": "Do the following statements agree with the views of the writer?",
+          "questions": [
+            {
+              "text": "Grew's figures are a reliable guide to how long people needed to learn.",
+              "answer": "NO",
+              "why": "作者說不要太當真，因為 Grew 自己要賣書。",
+              "evidence": "Grew had a book to sell, and his figures should not be taken too seriously."
+            },
+            {
+              "text": "Reproducing pianos were harder to repair than ordinary player pianos.",
+              "answer": "NOT GIVEN",
+              "why": "整篇沒有比較維修難度。",
+              "evidence": null
+            },
+            {
+              "text": "Music in the home was already connected with business before the gramophone appeared.",
+              "answer": "YES",
+              "why": "自己彈琴的家庭早就要買樂譜。",
+              "evidence": "Families who played for themselves already depended on a large sheet-music industry"
+            },
+            {
+              "text": "Player pianos disappeared because people no longer wished to take part in making music.",
+              "answer": "NO",
+              "why": "作者直接說這樣推論是錯的，真正的原因是有了更划算的選擇。",
+              "evidence": "It would be wrong, though, to conclude that people had grown tired of taking part."
+            },
+            {
+              "text": "Trained musicians will eventually accept modern music software.",
+              "answer": "NOT GIVEN",
+              "why": "作者只說這類軟體常被懷疑，沒有預測以後會怎樣。",
+              "evidence": null
+            }
+          ]
         },
         {
-          "statement": "Reproducing pianos cost more than ordinary player pianos.",
-          "answer": "NG",
-          "why": "聽起來很合理，但原文完全沒提價錢。",
-          "evidence": null
-        },
-        {
-          "statement": "Radio was one reason why player pianos became less popular.",
-          "answer": "T",
-          "why": "原文把收音機列為原因之一。",
-          "evidence": "Radio and better record players offered more variety"
-        },
-        {
-          "statement": "Nobody repairs old player pianos any more.",
-          "answer": "F",
-          "why": "原文說收藏家還在修，正好相反。",
-          "evidence": "Collectors still repair old ones"
+          "kind": "match",
+          "lead": "Complete each sentence with the correct ending, A–H. There are more endings than sentences.",
+          "title": "Endings",
+          "options": [
+            [
+              "A",
+              "encouraged the idea that buyers wanted to avoid effort."
+            ],
+            [
+              "B",
+              "helped to cause a rapid fall in sales."
+            ],
+            [
+              "C",
+              "depended on physical effort from the user."
+            ],
+            [
+              "D",
+              "attracted famous musicians as designers."
+            ],
+            [
+              "E",
+              "won praise mainly for accuracy."
+            ],
+            [
+              "F",
+              "showed that its owners had done well financially."
+            ],
+            [
+              "G",
+              "made it easier to become a conventional pianist."
+            ],
+            [
+              "H",
+              "cost more than most families earned in a year."
+            ]
+          ],
+          "questions": [
+            {
+              "text": "The Pianola of 1896",
+              "answer": "C",
+              "why": "power came from the user，用腳踩踏板。",
+              "evidence": "The power came from the user, who worked a pair of pedals with the feet."
+            },
+            {
+              "text": "The advertisement quoted by the writer",
+              "answer": "A",
+              "why": "that view 指前面的 simple laziness，廣告等於助長了這個想法。",
+              "evidence": "the manufacturers did little to discourage that view"
+            },
+            {
+              "text": "In Taylor's view, a family's piano",
+              "answer": "F",
+              "why": "succeeded in it 的 it 是買賣的世界，意思是經濟上成功。",
+              "evidence": "it was a sign that a family had succeeded in it"
+            },
+            {
+              "text": "Better sound recording",
+              "answer": "B",
+              "why": "fell sharply 就是 rapid fall。",
+              "evidence": "then fell sharply, as electrical recording improved the gramophone"
+            },
+            {
+              "text": "The digital instruments that came later",
+              "answer": "E",
+              "why": "precision 換成 accuracy，admired 換成 won praise。",
+              "evidence": "can repeat a performance with remarkable precision, and it is chiefly for this that they are admired"
+            }
+          ]
         }
       ]
     },

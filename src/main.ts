@@ -5,9 +5,10 @@ import { type Episode, episodeCard, finaleScreen, introScreen, progress } from "
 import { lockCard, pastEpisodes } from "./next";
 import { homeScreen } from "./home";
 import { practiceScreen } from "./practice";
+import { readingList, readScreen } from "./read";
 import { recordsScreen } from "./records";
 import { type Item, type KeyboardMode, planToday, type Question, taipeiDay } from "./session";
-import { readScreen, speakScreen, writeScreen } from "./skills";
+import { speakScreen, writeScreen } from "./skills";
 import { finishedAt, lockAfter, newPlayerId, partnerRow, type Skill, taskRows } from "./tasks";
 
 declare const __BUILT__: string;
@@ -63,7 +64,7 @@ function story(today: string): HTMLElement[] {
       await store(partnerRow(number, who));
       open("home");
     } });
-  return [front, ...(past.length > 0 ? [pastEpisodes(past, ep => enter(h("div", { class: "practice" },
+  return [front, readingList(episodes, tasks, ep => openSkill(ep, "read")), ...(past.length > 0 ? [pastEpisodes(past, ep => enter(h("div", { class: "practice" },
     h("header", {}, h("button", { id: "leave", class: "quiet", type: "button", onclick: goHome }, "離開")), card(ep))))] : [])];
 }
 

@@ -1,12 +1,27 @@
 import type { StoredRow } from "./db";
 import type { Episode } from "./episode";
+import { grade } from "./grade";
 import { addDays } from "./schedule";
 import { type Attempt, type ErrorRecord, taipeiDay } from "./session";
 
-export type Answer = "T" | "F" | "NG";
-export interface Reading { title: string; paragraphs: string[]; questions: { statement: string; answer: Answer; why: string; evidence: string | null }[] }
+export interface ReadingQuestion {
+  text: string;               // "___" marks the gap
+  answer: string; why: string; evidence: string | null;
+  options?: string[];         // choice
+  also?: string[]; forms?: string[]; head?: string; // gap
+}
+export interface ReadingGroup {
+  kind: "pick" | "choice" | "match" | "gap";
+  lead: string; title?: string; scale?: string[]; options?: [string, string][]; flow?: boolean; questions: ReadingQuestion[];
+}
+export interface Reading { title: string; first: number; letters: boolean; paragraphs: string[]; groups: ReadingGroup[] }
 export interface Speaking { topic: string; points: string[]; phrases: string[]; sample: string; audio: string }
 export interface Writing { topic: string; instruction: string; min: number; tips: string[]; sample: string }
+
+export const questionsOf = (read: Reading) => read.groups.flatMap(g => g.questions);
+
+export const isRight = (group: ReadingGroup, q: ReadingQuestion, given: string): boolean => group.kind !== "gap" ? given === q.answer
+  : grade(given, { accepted: [q.answer, ...q.also ?? []], forms: q.forms ?? [], confusables: [], maxWords: 1 }) === "correct";
 
 export type Skill = "listen" | "read" | "speak" | "write";
 export const SKILLS: Skill[] = ["listen", "read", "speak", "write"];
@@ -16,7 +31,7 @@ export interface TaskRow extends StoredRow {
   milestone: "task";
   itemId: string;             // "ep1-read"
   skill: Exclude<Skill, "listen">;
-  input: string;              // reading: "T,F,NG,..."; writing: the text; speaking: ""
+  input: string;              // reading: answers joined by " | "; writing: the text; speaking: ""
   seconds: number;
   correct?: number;           // reading
   total?: number;

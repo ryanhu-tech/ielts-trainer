@@ -12,29 +12,99 @@ const shot = (page, name) => page.screenshot({ path: `${shots}/skill-${name}.png
 const fits = async page => expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(374);
 const seed = async (page, list) => { await openApp(page); await put(page, "attempt", list); await page.reload(); await expect(page.locator("#nav")).toBeVisible(); };
 
-test("reading: answers, reasons, and the proof in the text", async ({ page }) => {
+const flat = e => e.read.groups.flatMap(g => g.questions.map(q => ({ ...q, kind: g.kind })));
+async function answer(page, e, wrong = {}) {
+  const lists = page.locator(".group .answers > li"), gaps = page.locator(".fill");
+  let row = 0, gap = 0;
+  for (const [n, q] of flat(e).entries()) {
+    const value = wrong[n] ?? q.answer;
+    if (q.kind === "gap") { await gaps.nth(gap++).fill(value); continue; }
+    const li = lists.nth(row++);
+    if (q.kind === "match") await li.locator("select").selectOption(value);
+    else await li.locator(`[data-answer="${value}"]`).click();
+  }
+}
+
+test("reading: text and questions, draft, blanks, reasons, and the proof in the text", async ({ page }) => {
   await seed(page, heard(ep, ago(0)));
   await shot(page, "0-home");
   await page.locator("#open-episode").click();
   await fits(page);
   await shot(page, "1-read");
-  const lists = page.locator(".answers li");
-  for (const [n, q] of ep.read.questions.entries()) {
-    await expect(page.locator("#send")).toBeDisabled();
-    // Miss the third one: "Not Given" answered as True
-    await lists.nth(n).locator(`[data-answer="${n === 2 ? "T" : q.answer}"]`).click();
-  }
+  await expect(page.locator("#clock")).toHaveText(/^(20:00|19:5\d)$/);
+  await page.locator("#pane-text").evaluate(p => { p.scrollTop = 900; });
+  await page.locator("#to-ask").click();
+  await expect(page.locator("#pane-text")).not.toBeVisible();
+  await answer(page, ep, { 0: "TRUE", 9: "nail" });
+  await page.locator(".fill").last().fill("");
+  await expect(page.locator("#to-ask")).toContainText("12/13");
+  await fits(page);
+  await shot(page, "1-read-questions");
+  await page.locator("#to-text").click();
+  expect(await page.locator("#pane-text").evaluate(p => p.scrollTop)).toBe(900);
+
+  // Leaving half-way keeps the answers
+  await page.locator("#leave").click();
+  await expect(page.locator("#reading li").first()).toContainText("做到一半");
+  await page.reload();
+  await page.locator("#reading button").first().click();
+  await page.locator("#to-ask").click();
+  await expect(page.locator("#to-ask")).toContainText("12/13");
+  await expect(page.locator(".fill").first()).toHaveValue("felt");
+
   await page.locator("#send").click();
-  await expect(page.locator("#score")).toHaveText("5 題答對 4 題");
-  await expect(lists.nth(2)).toContainText("正確是 Not Given，你選 True");
-  await expect(page.locator(".passage mark")).toHaveCount(ep.read.questions.filter(q => q.evidence).length);
-  await lists.nth(3).locator("button").click();
+  await expect(page.locator("#send")).toContainText("還有 1 題空白");
+  await page.locator("#send").click();
+  await expect(page.locator("#score")).toHaveText("13 題答對 10 題");
+  await expect(page.locator("#q-1")).toContainText("正確是 NOT GIVEN");
+  await expect(page.locator("#q-10")).toContainText("你的答案：nail");
+  await expect(page.locator("#q-13")).toContainText("你的答案：空白");
+  await expect(page.locator(".passage mark")).toHaveCount(flat(ep).filter(q => q.evidence).length);
+  await page.locator("#q-4 button").click();
   await expect(page.locator("#proof-4")).toBeInViewport();
+  await page.locator("#proof-4").click();
+  await expect(page.locator("#q-4")).toBeInViewport();
   await fits(page);
   await shot(page, "2-read-result");
-  await page.locator("#finish").click();
+  await page.locator("#leave").click(); // must not bring the old draft back
+  await expect(page.locator("#reading li").first()).toContainText("答對 10/13");
   await expect(page.locator("#open-episode")).toHaveText("接著開口說");
-  expect((await rows(page, "attempt")).find(r => r.milestone === "task")).toMatchObject({ itemId: "ep1-read", correct: 4, total: 5 });
+  expect((await rows(page, "attempt")).find(r => r.milestone === "task")).toMatchObject({ itemId: "ep1-read", correct: 10, total: 13 });
+});
+
+test("reading: all three passages are open from the start and add up", async ({ page }) => {
+  await openApp(page);
+  // A result from the old short passage must not count towards the new total
+  await put(page, "attempt", [{ id: "old", milestone: "task", itemId: "ep1-read", skill: "read", input: "T,F,NG,F,NG", seconds: 60, correct: 5, total: 5, createdAt: ago(1) }]);
+  await page.reload();
+  await expect(page.locator("#reading li").first()).toContainText("13 題");
+  for (const [n, e] of episodes.entries()) {
+    await page.locator("#reading button").nth(n).click();
+    await shot(page, `1-read-${e.id}-text`);
+    await page.locator("#to-ask").click();
+    await fits(page);
+    await shot(page, `1-read-${e.id}-a`);
+    await answer(page, e);
+    await page.locator("#pane-ask").evaluate(p => { p.scrollTop = p.scrollHeight; });
+    await fits(page);
+    await shot(page, `1-read-${e.id}-b`);
+    await page.locator("#send").click();
+    const total = flat(e).length;
+    await expect(page.locator("#score")).toHaveText(`${total} 題答對 ${total} 題`);
+    await fits(page);
+    await page.locator("#finish").click();
+  }
+  await expect(page.locator("#reading-total")).toHaveText("最近一次合計答對 40 題。");
+});
+
+test("reading on a computer: text and questions side by side", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 760 });
+  await openApp(page);
+  await page.locator("#reading button").nth(2).click();
+  await expect(page.locator("#to-ask")).not.toBeVisible();
+  await expect(page.locator("#pane-text h1")).toBeInViewport();
+  await expect(page.locator("#pane-ask h2").first()).toBeInViewport();
+  await shot(page, "1-read-wide");
 });
 
 test("speaking: prepare, record, listen back, and try again", async ({ page, browserName }) => {

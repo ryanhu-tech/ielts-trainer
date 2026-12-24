@@ -1,7 +1,7 @@
 import { h, message, toast } from "./dom";
 import { loadAudio } from "./practice";
 import type { Attempt, Item, Kind, Question } from "./session";
-import { type Reading, type Skill, SKILLS, type Speaking, stages, type TaskRow, type Writing } from "./tasks";
+import { questionsOf, type Reading, type Skill, SKILLS, type Speaking, stages, type TaskRow, type Writing } from "./tasks";
 
 export interface Line { who: string; text: string; start: number; end: number }
 export interface Person { id: string; name: string; role: string }
@@ -63,7 +63,7 @@ export function episodeCard(ep: Episode, attempts: Attempt[], tasks: TaskRow[], 
   const done = stages(ep, attempts, tasks);
   const next = SKILLS.find(s => !done[s]);
   const label = next === "listen" && left.length < ep.items.length ? `繼續，還有 ${left.length} 段` : NEXT[next ?? "listen"];
-  const size: Record<Skill, string> = { listen: `${ep.items.length} 段`, read: `${ep.read.questions.length} 題`, speak: "2 分鐘", write: `${ep.write.min} 字` };
+  const size: Record<Skill, string> = { listen: `${ep.items.length} 段`, read: `${questionsOf(ep.read).length} 題`, speak: "2 分鐘", write: `${ep.write.min} 字` };
   return h("section", { class: "block" }, h("div", { id: "episode", class: "night card" }, house(done.listen !== null),
     h("div", { class: "words" },
       h("p", {}, `連續劇，第 ${ep.number} 集`),

@@ -5,7 +5,7 @@ import type { StoredRow } from "../../src/db";
 import type { Episode } from "../../src/episode";
 import { fluency } from "../../src/pauses";
 import type { Attempt, ErrorRecord } from "../../src/session";
-import { codeFor, finishedAt, lockAfter, newPlayerId, partnerRow, readCode, rescued, stages, taskRows } from "../../src/tasks";
+import { codeFor, finishedAt, isRight, lockAfter, newPlayerId, partnerRow, questionsOf, readCode, rescued, stages, taskRows } from "../../src/tasks";
 
 const episodes: Episode[] = JSON.parse(readFileSync("public/episodes.json", "utf8"));
 const [ep] = episodes;
@@ -16,17 +16,53 @@ const all = ["read", "speak", "write"];
 test("every episode has complete material for the four skills", () => {
   episodes.forEach((e, n) => {
     expect([e.id, e.number]).toEqual([`ep${n + 1}`, n + 1]);
-    const text = e.read.paragraphs.join("\n");
-    expect(new Set(e.read.questions.map(q => q.answer)), e.id).toEqual(new Set(["T", "F", "NG"]));
-    for (const q of e.read.questions) {
-      expect(q.evidence === null, q.statement).toBe(q.answer === "NG");
-      if (q.evidence) expect(text.split(q.evidence), q.statement).toHaveLength(2);
-    }
     expect(e.speak.points).toHaveLength(4);
     expect(countWords(e.speak.sample)).toBeGreaterThan(140);
     expect(countWords(e.write.sample)).toBeGreaterThanOrEqual(e.write.min);
     expect(slips(e.write.sample), e.id).toEqual([]);
   });
+});
+
+test("the three passages together have the shape of a real reading test", () => {
+  const reads = episodes.slice(0, 3).map(e => e.read);
+  const words = reads.reduce((n, r) => n + countWords(r.paragraphs.join(" ")), 0);
+  expect(words).toBeGreaterThanOrEqual(2150);
+  expect(words).toBeLessThanOrEqual(2750);
+  expect(reads.map(r => questionsOf(r).length)).toEqual([13, 13, 14]);
+  expect(reads.map(r => r.first)).toEqual([1, 14, 27]);
+});
+
+test("every reading question can be answered from its passage", () => {
+  for (const { id, read } of episodes) {
+    const spots: [number, number][] = [];
+    const text = read.paragraphs.join("\n");
+    for (const g of read.groups) for (const q of g.questions) {
+      const where = `${id}: ${q.text}`;
+      const allowed = { pick: g.scale, choice: ["A", "B", "C", "D"], match: g.options?.map(o => o[0]), gap: undefined }[g.kind];
+      if (allowed) expect(allowed, where).toContain(q.answer);
+      if (g.kind === "choice") expect(q.options, where).toHaveLength(4);
+      if (g.kind === "match") expect(g.questions.filter(x => x.answer === q.answer), where).toHaveLength(1);
+      if (g.kind === "gap") {
+        expect(q.text.split("___"), where).toHaveLength(2);
+        expect(text.toLowerCase(), where).toMatch(new RegExp(`\\b${q.answer}\\b`));
+      }
+      expect(isRight(g, q, q.answer), where).toBe(true);
+      expect(isRight(g, q, ""), where).toBe(false);
+      expect(q.evidence === null, where).toBe(q.answer === "NOT GIVEN");
+      if (!q.evidence) continue;
+      expect(text.split(q.evidence), where).toHaveLength(2);
+      spots.push([text.indexOf(q.evidence), text.indexOf(q.evidence) + q.evidence.length]);
+    }
+    spots.sort((a, b) => a[0] - b[0]);
+    spots.slice(1).forEach(([from], n) => expect(from, `${id}: overlapping evidence`).toBeGreaterThanOrEqual(spots[n][1]));
+    for (const g of read.groups) if (g.kind === "pick") expect(new Set(g.questions.map(q => q.answer))).toEqual(new Set(g.scale));
+  }
+});
+
+test("a reading gap wants one word, spelt right", () => {
+  const g = episodes[0].read.groups[1], nails = g.questions[2];
+  expect(["nails", " Nails ", "NAILS"].every(x => isRight(g, nails, x))).toBe(true);
+  expect(["nail", "nailes", "the nails", "stairs"].some(x => isRight(g, nails, x))).toBe(false);
 });
 
 test("an episode is finished when all four parts are, at the time of the last one", () => {

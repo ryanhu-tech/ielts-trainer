@@ -3,96 +3,25 @@ import { attempt as guarded, h, message, toast } from "./dom";
 import type { Episode } from "./episode";
 import { type Fluency, fluency } from "./pauses";
 import { loadAudio } from "./practice";
-import { type Answer, newTask, type TaskRow } from "./tasks";
+import { newTask, type TaskRow } from "./tasks";
 
-interface Options { ep: Episode; past: TaskRow[]; save: (row: TaskRow) => Promise<void>; done: () => void }
+export interface Options { ep: Episode; past: TaskRow[]; save: (row: TaskRow) => Promise<void>; done: () => void }
 
-const LABEL: Record<Answer, string> = { T: "True", F: "False", NG: "Not Given" };
-const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-const spoken = (s: number) => s < 60 ? `${s} 秒` : `${Math.floor(s / 60)} 分 ${s % 60} 秒`;
+export const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+export const spoken = (s: number) => s < 60 ? `${s} 秒` : `${Math.floor(s / 60)} 分 ${s % 60} 秒`;
 
-function frame(title: string, leave: () => void): { root: HTMLElement; body: HTMLElement; draw: (...parts: (Node | null)[]) => void } {
+export function frame(title: string, leave: () => void): { root: HTMLElement; body: HTMLElement; draw: (...parts: (Node | null)[]) => void } {
   const body = h("div", { class: "question" });
   const root = h("div", { class: "practice" },
     h("header", {}, h("button", { id: "leave", class: "quiet", type: "button", onclick: leave }, "離開"), h("span", { class: "tag" }, title)), body);
   return { root, body, draw: (...parts) => { body.replaceChildren(...parts.filter((p): p is Node => p !== null)); window.scrollTo(0, 0); } };
 }
 
-const finish = (done: () => void) => h("button", { id: "finish", class: "primary", type: "button", onclick: done }, "回首頁");
+export const finish = (done: () => void) => h("button", { id: "finish", class: "primary", type: "button", onclick: done }, "回首頁");
 
 export async function copy(text: string): Promise<void> {
   await navigator.clipboard.writeText(text);
   toast("已複製，去聊天視窗貼上就好。");
-}
-
-// --- Reading -------------------------------------------------------------
-
-// Mark the sentences that decide an answer, each with its question number
-function marked(paragraph: string, questions: Episode["read"]["questions"]): (Node | string)[] {
-  const spots = questions.flatMap((q, n) => {
-    const at = q.evidence ? paragraph.indexOf(q.evidence) : -1;
-    return at < 0 ? [] : [{ at, text: q.evidence!, n: n + 1 }];
-  }).sort((a, b) => a.at - b.at);
-  const out: (Node | string)[] = [];
-  let from = 0;
-  for (const s of spots) {
-    if (s.at < from) continue;
-    out.push(paragraph.slice(from, s.at), h("mark", { id: `proof-${s.n}` }, h("b", {}, `${s.n} `), s.text));
-    from = s.at + s.text.length;
-  }
-  return [...out, paragraph.slice(from)];
-}
-
-export function readScreen({ ep, save, done }: Options): HTMLElement {
-  const { title, paragraphs, questions } = ep.read;
-  const { root, draw } = frame(`第 ${ep.number} 集，讀`, done);
-  const chosen: (Answer | null)[] = questions.map(() => null);
-  const from = performance.now();
-
-  const send = h("button", { id: "send", class: "primary", type: "button", disabled: true, onclick: guarded("存檔", async () => {
-    send.disabled = true;
-    const correct = questions.filter((q, n) => q.answer === chosen[n]).length;
-    try {
-      await save(newTask(ep, "read", { input: chosen.join(), seconds: Math.round((performance.now() - from) / 1000), correct, total: questions.length }));
-    } catch (err) {
-      send.disabled = false;
-      throw err;
-    }
-    result(correct);
-  }) }, `還有 ${questions.length} 題沒選`);
-
-  const ask = questions.map((q, n) => {
-    const buttons = (["T", "F", "NG"] as Answer[]).map(a => h("button", { type: "button", "data-answer": a, "aria-pressed": "false", onclick: () => {
-      chosen[n] = a;
-      for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.answer === a));
-      const left = chosen.filter(c => c === null).length;
-      send.disabled = left > 0;
-      send.textContent = left > 0 ? `還有 ${left} 題沒選` : "交卷";
-    } }, LABEL[a]));
-    return h("li", {}, h("p", { lang: "en" }, `${n + 1}. ${q.statement}`), h("div", { class: "three" }, ...buttons));
-  });
-
-  const result = (correct: number) => draw(
-    h("h1", { id: "score" }, `${questions.length} 題答對 ${correct} 題`),
-    h("ol", { class: "answers" }, ...questions.map((q, n) => {
-      const ok = q.answer === chosen[n];
-      return h("li", { class: ok ? "ok" : "no" },
-        h("p", { lang: "en" }, `${n + 1}. ${q.statement}`),
-        h("p", {}, h("b", {}, ok ? `${LABEL[q.answer]}，答對了` : `正確是 ${LABEL[q.answer]}，你選 ${LABEL[chosen[n]!]}`)),
-        h("p", {}, q.why),
-        q.evidence !== null && h("button", { type: "button", onclick: () => document.getElementById(`proof-${n + 1}`)?.scrollIntoView({ block: "center", behavior: "smooth" }) }, "看原文這一句"));
-    })),
-    finish(done),
-    h("article", { class: "passage", lang: "en" }, h("h2", {}, title), ...paragraphs.map(p => h("p", {}, ...marked(p, questions)))));
-
-  draw(
-    h("article", { class: "passage", lang: "en" }, h("h1", {}, title), ...paragraphs.map(p => h("p", {}, p))),
-    h("div", { class: "notice" },
-      h("p", {}, h("b", {}, "True"), "：原文說的一樣。"),
-      h("p", {}, h("b", {}, "False"), "：原文說的相反。"),
-      h("p", {}, h("b", {}, "Not Given"), "：原文沒提，不要用常識猜。")),
-    h("ol", { class: "answers" }, ...ask), send);
-  return root;
 }
 
 // --- Speaking ------------------------------------------------------------
