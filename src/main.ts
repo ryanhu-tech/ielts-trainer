@@ -1,197 +1,91 @@
-import { allAttempts, putAttempt, type Attempt } from "./db";
-import { mountKeyboard } from "./keyboard";
-import { KeyLog } from "./keylog";
+import type { Backup } from "./backup";
+import { load, practice } from "./db";
+import { h, message, toast } from "./dom";
+import { homeScreen } from "./home";
+import { practiceScreen } from "./practice";
+import { recordsScreen } from "./records";
+import { type Item, type KeyboardMode, planToday, type Question, taipeiDay } from "./session";
 
-interface Item { id: string; audio: string; prompt: string; transcript: string }
+const KEYBOARD = "ielts-trainer-keyboard";
+const view = document.getElementById("view")!;
+const nav = document.getElementById("nav")!;
+const tabs = { home: document.getElementById("tab-home")!, records: document.getElementById("tab-records")! };
 
-const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const play = $<HTMLButtonElement>("play");
-const answer = $<HTMLInputElement>("answer");
-const submit = $<HTMLButtonElement>("submit");
-const mode = $<HTMLFieldSetElement>("mode");
+let items: Item[] = [];
+let data: Backup = { attempt: [], error: [] };
+let keyboard: KeyboardMode = localStorage.getItem(KEYBOARD) === "system" ? "system" : "builtin";
+let practising = false;
+const offline = h("dd", { id: "s-offline" }, "檢查中");
 
-let item: Item;
-let audio: HTMLAudioElement;
-let log = new KeyLog();
-let audioEndedAt: number | null = null;
-let last: Attempt | null = null;
-
-const say = (text: string) => { $("message").textContent = text; };
-const fail = (what: string) => (err: unknown) => say(`${what}失敗：${err instanceof Error ? err.message : String(err)}`);
-const keyboard = () => document.querySelector<HTMLInputElement>("input[name=kb]:checked")!.value as Attempt["keyboard"];
-
-function applyKeyboard(): void {
-  const builtin = keyboard() === "builtin";
-  answer.inputMode = builtin ? "none" : "text";
-  $("keyboard").hidden = !builtin;
+function open(tab: keyof typeof tabs): void {
+  practising = false;
+  nav.hidden = false;
+  for (const [name, el] of Object.entries(tabs)) {
+    if (name === tab) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  }
+  view.replaceChildren(tab === "home" ? home() : records());
+  window.scrollTo(0, 0);
 }
 
-function newRound(): void {
-  log = new KeyLog();
-  audioEndedAt = null;
-  answer.value = "";
-  answer.disabled = true;
-  submit.disabled = true;
-  mode.disabled = false;
-  play.disabled = false;
-  play.textContent = "播放（只有一次）";
+function home(): HTMLElement {
+  const today = taipeiDay();
+  const attempts = practice(data.attempt);
+  const plan = planToday(items, attempts, data.error, today);
+  const later = data.error.filter(e => e.due > today).map(e => e.due).sort();
+  return homeScreen({ plan, today, practised: new Set(attempts.map(a => taipeiDay(a.createdAt))), nextDue: later[0] ?? null }, start);
 }
 
-async function start(): Promise<void> {
-  play.disabled = true;
-  mode.disabled = true;
-  $("after").hidden = true;
-  say("");
-  answer.disabled = false;
-  answer.focus();
+function start(queue: Question[]): void {
+  practising = true;
+  nav.hidden = true;
   // Chrome weighs a user gesture and installation when deciding this
-  void navigator.storage?.persist?.().then(showStatus);
-  try {
-    audio.currentTime = 0;
-    await audio.play();
-    play.textContent = "播放中";
-  } catch (err) {
-    newRound(); // never started, so it does not count as the single play
-    fail("播放")(err);
-  }
+  void navigator.storage?.persist?.();
+  view.replaceChildren(practiceScreen({ queue, data, keyboard, done: () => open("home") }));
 }
 
-async function save(): Promise<void> {
-  if (audioEndedAt === null) return;
-  submit.disabled = true;
-  answer.disabled = true;
-  const attempt: Attempt = {
-    id: crypto.randomUUID(),
-    milestone: "m0",
-    itemId: item.id,
-    input: answer.value,
-    keyboard: keyboard(),
-    suggestionsSeen: null,
-    firstKeyMs: log.firstKeyMs(audioEndedAt),
-    typingMs: log.typingMs(),
-    backspaces: log.deletions,
-    maxInsert: log.maxInsert,
-    createdAt: new Date().toISOString(),
-  };
-  try {
-    await putAttempt(attempt);
-  } catch (err) {
-    submit.disabled = false;
-    answer.disabled = false;
-    throw err;
-  }
-  last = attempt;
-  $("transcript").textContent = item.transcript;
-  $("after").hidden = false;
-  newRound();
-  await showRecords();
-}
-
-async function setSeen(seen: boolean): Promise<void> {
-  if (!last) return;
-  last.suggestionsSeen = seen;
-  await putAttempt(last);
-  $("after").hidden = true;
-  await showRecords();
-  say("已存檔。換另一種鍵盤再測一次。");
-}
-
-async function showRecords(): Promise<void> {
-  const rows = await allAttempts();
-  $("count").textContent = String(rows.length);
-  $("records").replaceChildren(...rows.slice(-6).reverse().map(r => {
-    const li = document.createElement("li");
-    const seen = r.suggestionsSeen === null ? "建議字未回答" : r.suggestionsSeen ? "有建議字" : "沒有建議字";
-    li.textContent = `${r.keyboard === "system" ? "A 手機鍵盤" : "B 網頁鍵盤"}：${r.input || "（空白）"}，${seen}`;
-    return li;
-  }));
-}
-
-async function backup(ext: "json" | "txt"): Promise<File> {
-  const now = new Date();
-  const body = { app: "ielts-trainer", version: 1, exportedAt: now.toISOString(), attempt: await allAttempts() };
-  const day = now.toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
-  return new File([JSON.stringify(body, null, 2)], `ielts-backup-${day}.${ext}`,
-    { type: ext === "json" ? "application/json" : "text/plain" });
-}
-
-async function download(): Promise<void> {
-  const file = await backup("json");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(file);
-  a.download = file.name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
-  say(`已下載 ${file.name}`);
-}
-
-async function share(): Promise<void> {
-  // Some Chrome versions refuse to share .json, so fall back to .txt
-  for (const ext of ["json", "txt"] as const) {
-    const file = await backup(ext);
-    if (!navigator.canShare?.({ files: [file] })) continue;
-    try {
-      await navigator.share({ files: [file] });
-    } catch (err) {
-      if (!(err instanceof DOMException && err.name === "AbortError")) throw err;
-    }
-    return;
-  }
-  say("這個瀏覽器不能分享檔案，請用下載備份。");
-}
-
-async function showStatus(): Promise<void> {
-  const persisted = await navigator.storage?.persisted?.();
-  $("s-persist").textContent = persisted ? "是" : "尚未取得";
-  $("s-mode").textContent = matchMedia("(display-mode: standalone)").matches ? "從主畫面開啟" : "瀏覽器分頁";
+function records(): HTMLElement {
+  const persist = h("dd", { id: "s-persist" }, "檢查中");
+  void Promise.resolve(navigator.storage?.persisted?.()).then(yes => { persist.textContent = yes ? "是" : "尚未取得"; });
+  const status = h("dl", { class: "status" },
+    h("dt", {}, "離線可用"), offline,
+    h("dt", {}, "資料長期保留"), persist,
+    h("dt", {}, "開啟方式"), h("dd", {}, matchMedia("(display-mode: standalone)").matches ? "從主畫面開啟" : "瀏覽器分頁"));
+  return recordsScreen({
+    data, keyboard, status,
+    setKeyboard: mode => { keyboard = mode; localStorage.setItem(KEYBOARD, mode); },
+    reload: async () => { data = await load(); open("records"); },
+  });
 }
 
 async function setupOffline(): Promise<void> {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) {
-    $("s-offline").textContent = "否";
+    offline.textContent = "否";
     return;
   }
   try {
     await navigator.serviceWorker.register("./sw.js", { scope: "./" });
     await navigator.serviceWorker.ready;
-    $("s-offline").textContent = "是";
+    offline.textContent = "是";
   } catch (err) {
-    $("s-offline").textContent = "否";
-    if (navigator.onLine) fail("離線設定")(err);
+    offline.textContent = "否";
+    if (navigator.onLine) toast(`離線設定失敗：${message(err)}`);
   }
 }
 
-async function getOk(url: string): Promise<Response> {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${url} HTTP ${res.status}`);
-  return res;
+async function boot(): Promise<void> {
+  const res = await fetch("items.json");
+  if (!res.ok) throw new Error(`題目 HTTP ${res.status}`);
+  items = await res.json() as Item[];
+  data = await load();
+  open("home");
 }
 
-async function loadItem(): Promise<void> {
-  item = ((await (await getOk("items.json")).json()) as Item[])[0];
-  // A blob avoids Range requests, which the offline cache cannot serve
-  audio = new Audio(URL.createObjectURL(await (await getOk(item.audio)).blob()));
-  audio.addEventListener("ended", () => {
-    audioEndedAt = performance.now();
-    play.textContent = "已播放";
-    submit.disabled = false;
-  });
-  $("prompt").textContent = item.prompt;
-  newRound();
-}
-
-mountKeyboard($("keyboard"), answer);
-applyKeyboard();
-mode.addEventListener("change", applyKeyboard);
-answer.addEventListener("input", () => log.record(answer.value, performance.now()));
-play.addEventListener("click", () => void start());
-submit.addEventListener("click", () => void save().catch(fail("存檔")));
-$("seen-yes").addEventListener("click", () => void setSeen(true).catch(fail("存檔")));
-$("seen-no").addEventListener("click", () => void setSeen(false).catch(fail("存檔")));
-$("export").addEventListener("click", () => void download().catch(fail("下載")));
-$("share").addEventListener("click", () => void share().catch(fail("分享")));
-
-void loadItem().catch(fail("載入題目"));
-void showRecords().catch(fail("讀取紀錄"));
-void showStatus();
+tabs.home.addEventListener("click", () => open("home"));
+tabs.records.addEventListener("click", () => open("records"));
+// A page left open overnight must not keep yesterday's list
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && !practising && tabs.home.hasAttribute("aria-current")) open("home");
+});
+void boot().catch((err: unknown) => { view.replaceChildren(h("p", { class: "block" }, `無法開啟：${message(err)}。請重新整理。`)); });
 void setupOffline();

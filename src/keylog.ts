@@ -3,9 +3,13 @@
 export class KeyLog {
   private firstAt: number | null = null;
   private lastAt: number | null = null;
-  private length = 0;
+  private length: number;
   deletions = 0;
   maxInsert = 0; // more than 1 means a suggestion, swipe or paste was used
+
+  constructor(startLength = 0) {
+    this.length = startLength;
+  }
 
   record(text: string, now: number): void {
     const delta = text.length - this.length;

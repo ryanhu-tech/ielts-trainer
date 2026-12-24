@@ -1,16 +1,231 @@
 [
   {
-    "id": "m0-001",
+    "id": "m1-001",
     "part": 1,
     "qtype": "gap",
-    "audio": "audio/m0-001.mp3",
+    "audio": "audio/m1-001.mp3",
     "accent": "en-GB",
     "voice": "bf_emma",
     "speed": 1.0,
-    "transcript": "The new student accommodation is about fifteen minutes from the main library.",
-    "prompt": "The new student ____ is about fifteen minutes from the main library.",
-    "accepted": ["accommodation"],
-    "forms": ["accommodations"],
+    "transcript": "The full course costs £315, including all the materials.",
+    "speech": "The full course costs three hundred and fifteen pounds, including all the materials.",
+    "prompt": "The full course costs £____, including all the materials.",
+    "accepted": [
+      "315",
+      "£315"
+    ],
+    "forms": [],
+    "confusables": [
+      "350",
+      "£350"
+    ],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-002",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-002.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.0,
+    "transcript": "The new sports centre has two swimming pools and a climbing wall.",
+    "prompt": "The new sports ____ has two swimming pools and a climbing wall.",
+    "accepted": [
+      "centre"
+    ],
+    "forms": [
+      "centres"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-003",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-003.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "transcript": "I think we should interview fewer participants but ask more detailed questions.",
+    "prompt": "I think we should interview fewer ____ but ask more detailed questions.",
+    "accepted": [
+      "participants"
+    ],
+    "forms": [
+      "participant"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-004",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-004.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "Rising temperatures have reduced the amount of oxygen in the lake.",
+    "prompt": "Rising ____ have reduced the amount of oxygen in the lake.",
+    "accepted": [
+      "temperatures"
+    ],
+    "forms": [
+      "temperature"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-005",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-005.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.0,
+    "transcript": "Please keep your receipt in case you want to exchange the jacket.",
+    "prompt": "Please keep your ____ in case you want to exchange the jacket.",
+    "accepted": [
+      "receipt"
+    ],
+    "forms": [
+      "receipts"
+    ],
+    "confusables": [
+      "recipe",
+      "recipes"
+    ],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-006",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-006.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "transcript": "Your appointment is on Thursday, March 23rd, at the main clinic.",
+    "speech": "Your appointment is on Thursday, March twenty-third, at the main clinic.",
+    "prompt": "Your appointment is on Thursday, ____, at the main clinic.",
+    "accepted": [
+      "March 23rd",
+      "March 23",
+      "23 March",
+      "23rd March",
+      "23/3",
+      "3/23"
+    ],
+    "forms": [],
+    "confusables": [
+      "22 March",
+      "March 22",
+      "March 22nd",
+      "22nd March"
+    ],
+    "maxWords": 2,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-007",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-007.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.0,
+    "transcript": "The car park closes half an hour before the main entrance.",
+    "prompt": "The car park closes half an hour before the main ____.",
+    "accepted": [
+      "entrance"
+    ],
+    "forms": [
+      "entrances"
+    ],
+    "confusables": [
+      "entrants"
+    ],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-008",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-008.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.0,
+    "transcript": "My tutor said the questionnaire was too long, so I removed six questions.",
+    "prompt": "My tutor said the ____ was too long, so I removed six questions.",
+    "accepted": [
+      "questionnaire"
+    ],
+    "forms": [
+      "questionnaires"
+    ],
+    "confusables": [
+      "question"
+    ],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-009",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-009.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "The researchers found that bees were attracted to yellow flowers rather than white ones.",
+    "prompt": "The researchers found that bees were ____ to yellow flowers rather than white ones.",
+    "accepted": [
+      "attracted"
+    ],
+    "forms": [
+      "attract",
+      "attracts",
+      "attracting"
+    ],
+    "confusables": [
+      "attached",
+      "attacked"
+    ],
+    "maxWords": 1,
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-010",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-010.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "Volunteers will need to bring waterproof boots and a packed lunch.",
+    "prompt": "Volunteers will need to bring ____ boots and a packed lunch.",
+    "accepted": [
+      "waterproof"
+    ],
+    "forms": [],
     "confusables": [],
     "maxWords": 1,
     "source": "original",

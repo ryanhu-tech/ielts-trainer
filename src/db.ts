@@ -1,49 +1,48 @@
-export interface Attempt {
-  id: string;
-  milestone: "m0";
-  itemId: string;
-  input: string;
-  keyboard: "system" | "builtin";
-  suggestionsSeen: boolean | null;
-  firstKeyMs: number | null;
-  typingMs: number | null;
-  backspaces: number;
-  maxInsert: number;
-  createdAt: string;
-}
+import type { Attempt, ErrorRecord } from "./session";
+
+// Version 1 (M0) stored device-test rows in the same table; they are kept as they are
+export interface StoredRow { id: string; milestone: string; createdAt: string }
 
 const open = () => new Promise<IDBDatabase>((resolve, reject) => {
-  const req = indexedDB.open("ielts-trainer", 1);
-  req.onupgradeneeded = () => req.result.createObjectStore("attempt", { keyPath: "id" });
+  const req = indexedDB.open("ielts-trainer", 2);
+  req.onupgradeneeded = event => {
+    if (event.oldVersion < 1) req.result.createObjectStore("attempt", { keyPath: "id" });
+    if (event.oldVersion < 2) req.result.createObjectStore("error", { keyPath: "id" });
+  };
   req.onsuccess = () => resolve(req.result);
   req.onerror = () => reject(req.error);
 });
 
-export async function putAttempt(attempt: Attempt): Promise<void> {
+async function using<T>(work: (db: IDBDatabase) => Promise<T>): Promise<T> {
   const db = await open();
   try {
-    await new Promise<void>((resolve, reject) => {
-      // strict: report success only after the data has reached the disk
-      const tx = db.transaction("attempt", "readwrite", { durability: "strict" });
-      tx.objectStore("attempt").put(attempt);
-      tx.oncomplete = () => resolve();
-      tx.onabort = tx.onerror = () => reject(tx.error);
-    });
+    return await work(db);
   } finally {
     db.close();
   }
 }
 
-export async function allAttempts(): Promise<Attempt[]> {
-  const db = await open();
-  try {
-    const rows = await new Promise<Attempt[]>((resolve, reject) => {
-      const req = db.transaction("attempt").objectStore("attempt").getAll();
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-    return rows.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
-  } finally {
-    db.close();
-  }
-}
+export interface Rows { attempt?: StoredRow[]; error?: ErrorRecord[] }
+
+// One transaction, so an answer and its review date are never saved apart
+export const save = (rows: Rows): Promise<void> => using(db => new Promise((resolve, reject) => {
+  const tx = db.transaction(["attempt", "error"], "readwrite", { durability: "strict" });
+  for (const row of rows.attempt ?? []) tx.objectStore("attempt").put(row);
+  for (const row of rows.error ?? []) tx.objectStore("error").put(row);
+  tx.oncomplete = () => resolve();
+  tx.onabort = tx.onerror = () => reject(tx.error);
+}));
+
+export const load = (): Promise<{ attempt: StoredRow[]; error: ErrorRecord[] }> => using(async db => {
+  const tx = db.transaction(["attempt", "error"]);
+  const all = <T>(store: string) => new Promise<T[]>((resolve, reject) => {
+    const req = tx.objectStore(store).getAll();
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+  const [attempt, error] = await Promise.all([all<StoredRow>("attempt"), all<ErrorRecord>("error")]);
+  attempt.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  return { attempt, error };
+});
+
+export const practice = (rows: StoredRow[]): Attempt[] => rows.filter((r): r is Attempt => r.milestone === "m1");

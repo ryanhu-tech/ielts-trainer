@@ -1,0 +1,281 @@
+import type { Backup } from "./backup";
+import { save } from "./db";
+import { attempt as guarded, h, message, monthDay, toast } from "./dom";
+import { closest, compareLetters, grade, type Letter, type Result } from "./grade";
+import { mountKeyboard } from "./keyboard";
+import { KeyLog } from "./keylog";
+import { describe } from "./labels";
+import { addDays, type Confidence, errorType, nextError, outcome } from "./schedule";
+import { type Attempt, type ErrorRecord, type Item, type KeyboardMode, type Question, scored, taipeiDay, withRetry } from "./session";
+
+const ENABLED = ["dictation" as const];
+
+interface Options { queue: Question[]; data: Backup; keyboard: KeyboardMode; done: () => void }
+
+const loadAudio = async (url: string): Promise<HTMLAudioElement> => {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`音檔 HTTP ${res.status}`);
+  // A blob avoids Range requests, which the offline cache cannot serve
+  return new Audio(URL.createObjectURL(await res.blob()));
+};
+
+// Asking "did you know this word?" makes no sense for a number or a date
+const isNumber = (item: Item) => /\d/.test(item.accepted[0]);
+
+// Keep "£" and the comma on the same line as the gap
+function sentence(before: string, gap: HTMLElement, after: string): Node[] {
+  const head = before.match(/\S*$/)![0], tail = after.match(/^\S*/)![0];
+  return [
+    document.createTextNode(before.slice(0, before.length - head.length)),
+    h("span", { class: "nowrap" }, head, gap, tail),
+    document.createTextNode(after.slice(tail.length)),
+  ];
+}
+
+// Marking single letters only helps when the two words are alike
+const letters = (row: Letter[], mark: boolean) => row.map(l => l.ok || !mark ? l.ch : h("mark", {}, l.ch === " " ? "\u00a0" : l.ch));
+
+export function practiceScreen({ queue: initial, data, keyboard, done }: Options): HTMLElement {
+  let queue = initial;
+  let index = 0;
+  let audio: HTMLAudioElement | null = null;
+  const results: { attempt: Attempt; right: string }[] = [];
+  const root = h("div", { class: "practice" });
+
+  const leave = () => {
+    audio?.pause();
+    done();
+  };
+
+  function show(): void {
+    if (index >= queue.length) return summary();
+    const q = queue[index];
+    const total = queue.length;
+    const body = h("div", { class: "question" });
+    root.replaceChildren(
+      h("header", {},
+        h("button", { id: "leave", class: "quiet", type: "button", onclick: leave }, "離開"),
+        h("progress", { max: total, value: index, "aria-label": "進度" }),
+        h("span", { id: "position" }, `${index + 1} / ${total}`)),
+      body);
+    ask(q, body);
+    window.scrollTo(0, 0);
+  }
+
+  function ask(q: Question, body: HTMLElement): void {
+    const { item } = q;
+    const [before, after] = item.prompt.split("____");
+    const tag = q.kind === "retry" ? "剛才答錯的，再試一次" : q.kind === "review" ? "複習" : q.kind === "extra" ? "重練，不計分" : `聽力 Part ${item.part}`;
+    const input = h("input", {
+      id: "answer", type: "text", lang: "en", "aria-label": "答案", autocomplete: "off", autocorrect: "off",
+      autocapitalize: "none", spellcheck: "false", inputmode: keyboard === "builtin" ? "none" : "text", disabled: true,
+    });
+    const play = h("button", { id: "play", class: "primary", type: "button", disabled: true }, "音檔載入中");
+    const note = h("p", { id: "note", role: "status" }, `答案最多 ${item.maxWords} 個字。`);
+    const submit = h("div", { id: "submit", class: "submit" });
+    const keys = h("div", { id: "keyboard", hidden: keyboard !== "builtin" });
+    mountKeyboard(keys, input);
+
+    let listenNo: 1 | 2 = 1;
+    let log = new KeyLog();
+    let endedAt: number | null = null;
+    let first: Attempt | null = null;
+    let error: ErrorRecord | null = null;
+
+    body.replaceChildren(
+      h("p", { class: "tag" }, tag),
+      h("p", { class: "sentence", lang: "en" }, ...sentence(before, input, after)),
+      note, play, submit, keys);
+
+    const drawSubmit = () => {
+      if (endedAt === null) return submit.replaceChildren();
+      const send = (label: string, confidence: Confidence | null, id: string) =>
+        h("button", { id, type: "button", onclick: guarded("存檔", () => answer(confidence)) }, label);
+      if (!input.value.trim()) submit.replaceChildren(send("沒聽出來，交白卷", listenNo === 1 ? 1 : null, "send-blank"));
+      else if (listenNo === 2) submit.replaceChildren(send("再交一次", null, "send-again"));
+      else submit.replaceChildren(h("p", {}, "交卷。你有多確定？"),
+        h("div", { class: "three" }, send("用猜的", 1, "send-1"), send("不確定", 2, "send-2"), send("確定", 3, "send-3")));
+    };
+    input.addEventListener("input", () => { log.record(input.value, performance.now()); drawSubmit(); });
+
+    const ready = () => {
+      play.disabled = false;
+      play.textContent = listenNo === 1 ? "播放，只有一次" : "再聽一次";
+    };
+    play.addEventListener("click", () => void (async () => {
+      if (!audio) return prepare();
+      play.disabled = true;
+      input.disabled = false;
+      input.focus();
+      try {
+        audio.currentTime = 0;
+        await audio.play();
+        play.textContent = "播放中";
+      } catch (err) {
+        ready(); // never started, so it does not count as the single play
+        toast(`播放失敗：${message(err)}`);
+      }
+    })());
+
+    const prepare = async () => {
+      play.disabled = true;
+      play.textContent = "音檔載入中";
+      if (audio) URL.revokeObjectURL(audio.src);
+      audio = null;
+      try {
+        audio = await loadAudio(item.audio);
+      } catch (err) {
+        play.disabled = false;
+        play.textContent = "重新載入音檔";
+        toast(`載入失敗：${message(err)}`);
+        return;
+      }
+      audio.addEventListener("ended", () => {
+        if (endedAt !== null || !play.isConnected) return;
+        endedAt = performance.now();
+        play.textContent = "播完了";
+        drawSubmit();
+      });
+      ready();
+    };
+    void prepare();
+
+    const answer = async (confidence: Confidence | null): Promise<void> => {
+      if (endedAt === null) return;
+      const typed = input.value;
+      const result = grade(typed, item);
+      const now = new Date();
+      const today = taipeiDay(now);
+      const existing = data.error.find(e => e.itemId === item.id) ?? null;
+      const row: Attempt = {
+        id: crypto.randomUUID(), milestone: "m1", kind: q.kind, itemId: item.id, errorId: existing?.id ?? null,
+        form: "dictation", listenNo, input: typed, result, confidence,
+        knewWord: result !== "correct" && isNumber(item) ? true : null,
+        firstKeyMs: log.firstKeyMs(endedAt), typingMs: log.typingMs(), backspaces: log.deletions,
+        maxInsert: log.maxInsert, keyboard, createdAt: now.toISOString(),
+      };
+      // Only a scheduled first answer moves the review date
+      let changed: ErrorRecord | null = null;
+      if (scored(row)) {
+        const type = errorType(result, null);
+        if (q.kind === "review" && existing && existing.due <= today) {
+          changed = { ...nextError(existing, "dictation", outcome(result === "correct", confidence ?? 2), today, ENABLED), updatedAt: row.createdAt };
+          if (result !== "correct") changed = { ...changed, wrong: typed, highConfidence: confidence === 3 };
+        } else if (type && !existing) {
+          changed = {
+            id: crypto.randomUUID(), itemId: item.id, type, wrong: typed, right: closest(typed, item.accepted),
+            passed: [], step: -1, due: addDays(today, 1), nextForm: "dictation", repaired: false,
+            highConfidence: confidence === 3, createdAt: row.createdAt, updatedAt: row.createdAt,
+          };
+          row.errorId = changed.id;
+        }
+      }
+      submit.querySelectorAll("button").forEach(b => { b.disabled = true; });
+      try {
+        await save({ attempt: [row], error: changed ? [changed] : [] });
+      } catch (err) {
+        drawSubmit();
+        throw err;
+      }
+      data.attempt.push(row);
+      if (changed) {
+        data.error = [...data.error.filter(e => e.id !== changed.id), changed];
+        error = changed;
+      }
+      if (listenNo === 1) {
+        first = row;
+        results.push({ attempt: row, right: closest(typed, item.accepted) });
+        if (result !== "correct") queue = withRetry(queue, index);
+        if (result !== "correct" && q.kind !== "retry") {
+          listenNo = 2;
+          endedAt = null;
+          log = new KeyLog(input.value.length);
+          note.textContent = result === "over_limit" ? `超過字數。答案最多 ${item.maxWords} 個字，再聽一次。` : "還不對。再聽一次，改好再交。";
+          note.className = "wrong";
+          submit.replaceChildren();
+          input.disabled = true;
+          return ready();
+        }
+      }
+      reveal(q, body, first!, listenNo === 2 ? result : null, error);
+    };
+  }
+
+  function reveal(q: Question, body: HTMLElement, first: Attempt, second: Result | null, error: ErrorRecord | null): void {
+    const { item } = q;
+    const right = closest(first.input, item.accepted);
+    const ok = first.result === "correct";
+    const [before, after] = item.prompt.split("____");
+    const next = h("button", { id: "next", class: "primary", type: "button", onclick: () => { audio?.pause(); index += 1; show(); } },
+      index + 1 < queue.length ? "下一題" : "看結果");
+    const replay = h("button", { id: "replay", type: "button", onclick: guarded("播放", async () => {
+      if (!audio) return;
+      audio.currentTime = 0;
+      await audio.play();
+    }) }, "再聽一次這句");
+    const verdict = h("h1", { id: "verdict", class: ok ? "right" : "wrong" });
+    const due = h("p", { id: "due" });
+    const refresh = () => {
+      verdict.textContent = describe(first);
+      due.textContent = error?.repaired ? "這個錯修好了。" : error && scored(first) ? `下次複習：${monthDay(error.due)}。` : "";
+    };
+    refresh();
+
+    const parts: (Node | null)[] = [verdict];
+    if (!ok && first.input.trim()) {
+      const near = first.result === "spelling" || first.result === "inflection" || first.result === "confusable";
+      const diff = compareLetters(first.input.trim(), right);
+      parts.push(h("dl", { class: "compare", lang: "en" },
+        h("dt", { lang: "zh-Hant" }, "你寫的"), h("dd", { id: "typed", class: "typed" }, ...letters(diff.typed, near)),
+        h("dt", { lang: "zh-Hant" }, "正確"), h("dd", { id: "right", class: "right" }, ...letters(diff.right, near))));
+    }
+    const shown = item.transcript.slice(before.length, item.transcript.length - after.length);
+    parts.push(h("p", { id: "transcript", class: "sentence", lang: "en" }, ...sentence(before, h("span", { class: "gap" }, shown), after)));
+    if (second === "correct") parts.push(h("p", {}, "第二次聽就對了。"));
+
+    if (ok || !scored(first) || isNumber(item)) {
+      parts.push(due, next, replay);
+    } else {
+      next.disabled = true;
+      const know = (value: boolean, id: string, label: string) => {
+        const b = h("button", { id, type: "button", "aria-pressed": "false", onclick: guarded("存檔", async () => {
+          first.knewWord = value;
+          const type = errorType(first.result, value);
+          // Reviews keep the type the error was first filed under
+          const refiled = error && q.kind === "new" && type ? { ...error, type, updatedAt: new Date().toISOString() } : null;
+          await save({ attempt: [first], error: refiled ? [refiled] : [] });
+          if (refiled) {
+            error = refiled;
+            data.error = [...data.error.filter(e => e.id !== refiled.id), refiled];
+          }
+          for (const other of [yes, no]) other.setAttribute("aria-pressed", String(other === b));
+          refresh();
+          next.disabled = false;
+        }) }, label);
+        return b;
+      };
+      const yes = know(true, "knew", "原本就懂"), no = know(false, "unknown", "原本不懂");
+      parts.push(
+        h("p", { class: "ask" }, "看到這個字，你原本就懂意思嗎？"),
+        h("div", { class: "two" }, yes, no), due, next, replay);
+    }
+    body.replaceChildren(...parts.filter((p): p is Node => p !== null));
+    window.scrollTo(0, 0);
+  }
+
+  function summary(): void {
+    const firsts = results.filter(r => scored(r.attempt));
+    const list = firsts.length > 0 ? firsts : results.filter(r => r.attempt.kind === "extra");
+    const missed = list.filter(r => r.attempt.result !== "correct");
+    root.replaceChildren(h("div", { class: "question" },
+      h("h1", { id: "score" }, `${list.length} 題，第一次就答對 ${list.length - missed.length} 題`),
+      missed.length > 0 && h("ul", { class: "missed" }, ...missed.map(({ attempt: a, right }) =>
+        h("li", {}, h("b", { lang: "en" }, right), h("span", {}, describe(a))))),
+      missed.length > 0 && firsts.length > 0 && h("p", {}, "這些錯從明天開始複習。"),
+      h("button", { id: "finish", class: "primary", type: "button", onclick: leave }, "回首頁")));
+    window.scrollTo(0, 0);
+  }
+
+  show();
+  return root;
+}

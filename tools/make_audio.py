@@ -26,7 +26,7 @@ def main() -> None:
             continue
         start = time.time()
         samples, rate = tts.create(
-            item["transcript"], voice=item["voice"], speed=item["speed"], lang=item["accent"].lower()
+            item.get("speech", item["transcript"]), voice=item["voice"], speed=item["speed"], lang=item["accent"].lower()
         )
         out = ROOT / "public" / item["audio"]
         out.parent.mkdir(parents=True, exist_ok=True)

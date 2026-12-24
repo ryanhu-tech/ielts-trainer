@@ -1,0 +1,17 @@
+import { type Attempt, type Cause, causeOf } from "./session";
+
+export const CAUSE: Record<Cause, string> = {
+  spelling: "拼錯",
+  inflection: "字尾錯（單複數、時態）",
+  misheard: "認識，但沒聽出來",
+  vocab: "不認識這個字",
+  grammar: "文法",
+  over_limit: "超過字數",
+};
+
+export function describe(a: Attempt): string {
+  const cause = causeOf(a);
+  if (cause === null) return "答對了";
+  if (a.result === "blank" && a.knewWord === null) return "沒有作答";
+  return cause === "misheard" && a.knewWord === null ? "和答案差很多" : CAUSE[cause];
+}

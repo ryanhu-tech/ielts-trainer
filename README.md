@@ -1,6 +1,6 @@
 # 雅思聽寫
 
-給 Android 手機使用的雅思聽寫練習網頁，可加到主畫面並離線使用。目前是 M0：真機測試頁。
+給 Android 手機使用的雅思聽寫練習網頁，可加到主畫面並離線使用。目前是 M1：10 題聽寫、批改、錯題複習、備份與還原。
 
 線上版：https://ryanhu-tech.github.io/ielts-trainer/
 
@@ -25,11 +25,17 @@ WSL 缺少瀏覽器的系統函式庫又不想用 sudo 時，可用 conda-forge 
 
 題目在 `public/items.json`，全部是原創句子，不收錄官方或出版社的題目。
 
+出題時：
+
+- `accepted` 第一個是標準答案，用英式拼法。常見的美式拼法由 `src/spelling.ts` 自動接受。
+- 聽起來像但意思不同的字放 `confusables`，詞形變化放 `forms`。
+- 文字和念法不同時（金額、日期），念法寫在 `speech`。
+
 音檔由 [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M)（Apache-2.0）在 CPU 上產生：
 
 ```bash
 conda create -n ielts-tts -c conda-forge --override-channels python=3.12 ffmpeg
-conda run -n ielts-tts pip install kokoro-onnx soundfile
+conda run -n ielts-tts pip install kokoro-onnx soundfile faster-whisper
 
 # 模型放在 ~/.cache/ielts-tts
 B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
@@ -37,7 +43,8 @@ curl -fL --create-dirs -o ~/.cache/ielts-tts/kokoro-v1.0.onnx $B/kokoro-v1.0.onn
 curl -fL -o ~/.cache/ielts-tts/voices-v1.0.bin $B/voices-v1.0.bin
 
 conda run -n ielts-tts python tools/make_audio.py          # 全部
-conda run -n ielts-tts python tools/make_audio.py m0-001   # 指定題目
+conda run -n ielts-tts python tools/make_audio.py m1-001   # 指定題目
+conda run -n ielts-tts python tools/check_audio.py         # 語音辨識回聽，答案字沒聽到會標 CHECK
 ```
 
 ## 注意
