@@ -1,7 +1,7 @@
 import { h, message, toast } from "./dom";
 import { loadAudio } from "./practice";
 import type { Attempt, Item, Kind, Question } from "./session";
-import { questionsOf, type Reading, type Skill, SKILLS, type Speaking, stages, type TaskRow, type Writing } from "./tasks";
+import { nextPart, PARTS, type Reading, type Skill, SKILLS, type Speaking, stages, type TaskRow, type Writing } from "./tasks";
 
 export interface Line { who: string; text: string; start: number; end: number }
 export interface Person { id: string; name: string; role: string }
@@ -56,20 +56,23 @@ function house(someone: boolean): HTMLElement {
 }
 
 const NAMES: Record<Skill, string> = { listen: "聽", read: "讀", speak: "說", write: "寫" };
-const NEXT: Record<Skill, string> = { listen: "開始聽", read: "接著讀短文", speak: "接著開口說", write: "最後寫一段" };
 
-export function episodeCard(ep: Episode, attempts: Attempt[], tasks: TaskRow[], open: (skill: Skill) => void): HTMLElement {
+// `rested` is true once today's share is done: going on is then an extra, not the plan
+export function episodeCard(ep: Episode, attempts: Attempt[], tasks: TaskRow[], rested: boolean, open: (skill: Skill) => void): HTMLElement {
   const { left } = progress(ep, attempts);
-  const done = stages(ep, attempts, tasks);
-  const next = SKILLS.find(s => !done[s]);
-  const label = next === "listen" && left.length < ep.items.length ? `繼續，還有 ${left.length} 段` : NEXT[next ?? "listen"];
-  const size: Record<Skill, string> = { listen: `${ep.items.length} 段`, read: `${questionsOf(ep.read).length} 題`, speak: "2 分鐘", write: `${ep.write.min} 字` };
+  const done = stages(ep, attempts, tasks), next = nextPart(ep, attempts, tasks);
+  const skill = next?.split("-")[0] as Skill | undefined;
+  const size: Record<Skill, string> = {
+    listen: `${PARTS.listen.minutes} 分鐘`, read: next === "read-2" ? "剩 10 分" : "10 分 ×2",
+    speak: `${PARTS.speak.minutes} 分鐘`, write: `${PARTS.write.minutes} 分鐘`,
+  };
+  const label = next === null ? "" : next === "listen" && left.length < ep.items.length ? `繼續聽，還有 ${left.length} 段` : `${PARTS[next].name}，約 ${PARTS[next].minutes} 分鐘`;
   return h("section", { class: "block" }, h("div", { id: "episode", class: "night card" }, house(done.listen !== null),
     h("div", { class: "words" },
       h("p", {}, `連續劇，第 ${ep.number} 集`),
       h("h2", { lang: "en" }, ep.title),
-      h("p", {}, ep.intro),
-      next !== undefined && h("button", { id: "open-episode", class: "start", type: "button", onclick: () => open(next) }, label),
+      next !== null && rested ? h("p", { id: "rested" }, h("b", {}, "今天這一關做完了，"), `下次：${label}。`) : h("p", {}, ep.intro),
+      next !== null && h("button", { id: "open-episode", class: rested ? "later" : "start", type: "button", onclick: () => open(skill!) }, rested ? "還有時間，現在就做" : label),
       h("div", { class: "stages" }, ...SKILLS.map(s => h("button", {
         id: `stage-${s}`, type: "button", class: done[s] ? "done" : "", onclick: () => open(s),
       }, h("b", {}, NAMES[s]), h("small", {}, done[s] ? "完成" : size[s])))))));

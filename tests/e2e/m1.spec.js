@@ -280,7 +280,7 @@ test.describe("practice", () => {
     await expect(page.locator("#position")).toHaveText("2 / 5");
     await page.locator("#leave").click();
 
-    await expect(page.locator("#open-episode")).toHaveText("繼續，還有 4 段");
+    await expect(page.locator("#open-episode")).toHaveText("繼續聽，還有 4 段");
     await page.reload();
     await page.locator("#open-episode").click();
     await page.locator("#begin").click();
@@ -309,7 +309,7 @@ test.describe("practice", () => {
     await page.locator("#play-all").click();
     await expect(page.locator("#play-all")).toHaveText("繼續");
     await page.locator("#finish").click();
-    await expect(page.locator("#open-episode")).toHaveText("接著讀短文");
+    await expect(page.locator("#open-episode")).toHaveText("還有時間，現在就做");
     await expect(page.locator("#stage-listen")).toContainText("完成");
 
     // The missed word comes back as a review with its part of the call

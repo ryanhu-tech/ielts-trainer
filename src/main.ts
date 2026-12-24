@@ -9,7 +9,7 @@ import { readingList, readScreen } from "./read";
 import { recordsScreen } from "./records";
 import { type Item, type KeyboardMode, planToday, type Question, taipeiDay } from "./session";
 import { speakScreen, writeScreen } from "./skills";
-import { finishedAt, lockAfter, newPlayerId, partnerRow, type Skill, taskRows } from "./tasks";
+import { didShare, finishedAt, lockAfter, newPlayerId, partnerRow, type Skill, stages, taskRows } from "./tasks";
 
 declare const __BUILT__: string;
 
@@ -54,7 +54,8 @@ function home(): HTMLElement {
 // The first unfinished episode, or the door in front of it
 function story(today: string): HTMLElement[] {
   const attempts = practice(data.attempt), tasks = taskRows(data.attempt);
-  const card = (ep: Episode) => episodeCard(ep, attempts, tasks, skill => openSkill(ep, skill));
+  const rested = didShare(episodes, attempts, tasks, today);
+  const card = (ep: Episode) => episodeCard(ep, attempts, tasks, rested, skill => openSkill(ep, skill));
   const at = episodes.findIndex(ep => !finishedAt(ep, attempts, tasks));
   const past = at < 0 ? episodes : episodes.slice(0, at);
   const previous = past.at(-1), current = episodes[at] as Episode | undefined;
@@ -64,7 +65,7 @@ function story(today: string): HTMLElement[] {
       await store(partnerRow(number, who));
       open("home");
     } });
-  return [front, readingList(episodes, tasks, ep => openSkill(ep, "read")), ...(past.length > 0 ? [pastEpisodes(past, ep => enter(h("div", { class: "practice" },
+  return [front, readingList(episodes, tasks, ep => openSkill(ep, "read", true)), ...(past.length > 0 ? [pastEpisodes(past, ep => enter(h("div", { class: "practice" },
     h("header", {}, h("button", { id: "leave", class: "quiet", type: "button", onclick: goHome }, "離開")), card(ep))))] : [])];
 }
 
@@ -73,11 +74,16 @@ async function store(row: StoredRow): Promise<void> {
   data.attempt = [...data.attempt.filter(a => a.id !== row.id), row];
 }
 
-function openSkill(ep: Episode, skill: Skill): void {
+function openSkill(ep: Episode, skill: Skill, whole = false): void {
   if (skill === "listen") return openEpisode(ep);
   void navigator.storage?.persist?.();
-  const screen = { read: readScreen, speak: speakScreen, write: writeScreen }[skill];
-  enter(screen({ ep, past: taskRows(data.attempt).filter(t => t.itemId === `${ep.id}-${skill}`), save: store, done: goHome }));
+  const tasks = taskRows(data.attempt);
+  const options = { ep, past: tasks.filter(t => t.itemId === `${ep.id}-${skill}`), save: store, done: goHome };
+  if (skill !== "read") return enter((skill === "speak" ? speakScreen : writeScreen)(options));
+  const reading = !stages(ep, practice(data.attempt), tasks).read;
+  // Doing it again later is good for a timed run of the whole passage
+  const half = whole || !reading ? undefined : tasks.some(t => t.itemId === `${ep.id}-read-1`) ? 2 : 1;
+  enter(readScreen({ ...options, half }));
 }
 
 const goHome = () => open("home");

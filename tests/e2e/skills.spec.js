@@ -13,10 +13,10 @@ const fits = async page => expect(await page.evaluate(() => document.documentEle
 const seed = async (page, list) => { await openApp(page); await put(page, "attempt", list); await page.reload(); await expect(page.locator("#nav")).toBeVisible(); };
 
 const flat = e => e.read.groups.flatMap(g => g.questions.map(q => ({ ...q, kind: g.kind })));
-async function answer(page, e, wrong = {}) {
+async function answer(page, list, wrong = {}) {
   const lists = page.locator(".group .answers > li"), gaps = page.locator(".fill");
   let row = 0, gap = 0;
-  for (const [n, q] of flat(e).entries()) {
+  for (const [n, q] of list.entries()) {
     const value = wrong[n] ?? q.answer;
     if (q.kind === "gap") { await gaps.nth(gap++).fill(value); continue; }
     const li = lists.nth(row++);
@@ -28,14 +28,14 @@ async function answer(page, e, wrong = {}) {
 test("reading: text and questions, draft, blanks, reasons, and the proof in the text", async ({ page }) => {
   await seed(page, heard(ep, ago(0)));
   await shot(page, "0-home");
-  await page.locator("#open-episode").click();
+  await page.locator("#reading button").first().click();
   await fits(page);
   await shot(page, "1-read");
   await expect(page.locator("#clock")).toHaveText(/^(20:00|19:5\d)$/);
   await page.locator("#pane-text").evaluate(p => { p.scrollTop = 900; });
   await page.locator("#to-ask").click();
   await expect(page.locator("#pane-text")).not.toBeVisible();
-  await answer(page, ep, { 0: "TRUE", 9: "nail" });
+  await answer(page, flat(ep), { 0: "TRUE", 9: "nail" });
   await page.locator(".fill").last().fill("");
   await expect(page.locator("#to-ask")).toContainText("12/13");
   await fits(page);
@@ -68,8 +68,38 @@ test("reading: text and questions, draft, blanks, reasons, and the proof in the 
   await shot(page, "2-read-result");
   await page.locator("#leave").click(); // must not bring the old draft back
   await expect(page.locator("#reading li").first()).toContainText("答對 10/13");
-  await expect(page.locator("#open-episode")).toHaveText("接著開口說");
+  await expect(page.locator("#rested")).toHaveText("今天這一關做完了，下次：開口說，約 5 分鐘。");
   expect((await rows(page, "attempt")).find(r => r.milestone === "task")).toMatchObject({ itemId: "ep1-read", correct: 10, total: 13 });
+});
+
+test("one short part a day: the passage takes two sittings", async ({ page }) => {
+  await seed(page, heard(ep, ago(1)));
+  await expect(page.locator("#open-episode")).toHaveText("讀長文，前半，約 10 分鐘");
+  await shot(page, "0-share");
+  await page.locator("#open-episode").click();
+  await expect(page.locator("#clock")).toHaveText(/^(10:00|9:5\d)$/);
+  await page.locator("#to-ask").click();
+  await expect(page.locator(".group h2")).toHaveText("Questions 1–7");
+  await answer(page, flat(ep).slice(0, 7));
+  await page.locator("#send").click();
+  await expect(page.locator("#score")).toHaveText("7 題答對 7 題");
+  await expect(page.locator("#proof-8")).toHaveCount(0); // the other half stays a surprise
+  await page.locator("#finish").click();
+  await expect(page.locator("#rested")).toHaveText("今天這一關做完了，下次：讀長文，後半，約 10 分鐘。");
+  await expect(page.locator("#stage-read")).toContainText("剩 10 分");
+  await fits(page);
+  await shot(page, "0-rested");
+
+  await page.locator("#open-episode").click();
+  await page.locator("#to-ask").click();
+  await expect(page.locator(".group h2")).toHaveText("Questions 8–13");
+  await answer(page, flat(ep).slice(7), { 0: "wool" });
+  await page.locator("#send").click();
+  await expect(page.locator("#q-8")).toContainText("你的答案：wool");
+  await page.locator("#finish").click();
+  await expect(page.locator("#stage-read")).toContainText("完成");
+  await expect(page.locator("#reading li").first()).toContainText("答對 12/13");
+  expect((await rows(page, "attempt")).filter(r => r.milestone === "task").map(r => r.itemId).sort()).toEqual(["ep1-read-1", "ep1-read-2"]);
 });
 
 test("reading: all three passages are open from the start and add up", async ({ page }) => {
@@ -84,7 +114,7 @@ test("reading: all three passages are open from the start and add up", async ({ 
     await page.locator("#to-ask").click();
     await fits(page);
     await shot(page, `1-read-${e.id}-a`);
-    await answer(page, e);
+    await answer(page, flat(e));
     await page.locator("#pane-ask").evaluate(p => { p.scrollTop = p.scrollHeight; });
     await fits(page);
     await shot(page, `1-read-${e.id}-b`);
@@ -94,7 +124,7 @@ test("reading: all three passages are open from the start and add up", async ({ 
     await fits(page);
     await page.locator("#finish").click();
   }
-  await expect(page.locator("#reading-total")).toHaveText("最近一次合計答對 40 題。");
+  await expect(page.locator("#reading-total")).toHaveText("3 篇合計，40 題答對 40 題。");
 });
 
 test("reading on a computer: text and questions side by side", async ({ page }) => {

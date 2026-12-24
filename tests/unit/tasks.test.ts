@@ -5,7 +5,7 @@ import type { StoredRow } from "../../src/db";
 import type { Episode } from "../../src/episode";
 import { fluency } from "../../src/pauses";
 import type { Attempt, ErrorRecord } from "../../src/session";
-import { codeFor, finishedAt, isRight, lockAfter, newPlayerId, partnerRow, questionsOf, readCode, rescued, stages, taskRows } from "../../src/tasks";
+import { codeFor, didShare, finishedAt, halves, isRight, lockAfter, newPlayerId, nextPart, partnerRow, questionsOf, readCode, readingScore, rescued, stages, taskRows } from "../../src/tasks";
 
 const episodes: Episode[] = JSON.parse(readFileSync("public/episodes.json", "utf8"));
 const [ep] = episodes;
@@ -71,6 +71,31 @@ test("an episode is finished when all four parts are, at the time of the last on
   expect(finishedAt(ep, heard("2026-12-25T01:00:00Z"), taskRows(rows))).toBeNull();
   rows.push(task("write", "2026-12-28T01:00:00Z"), task("write", "2026-12-30T01:00:00Z"));
   expect(finishedAt(ep, heard("2026-12-25T01:00:00Z"), taskRows(rows))).toBe("2026-12-28T01:00:00Z");
+});
+
+test("the plan is one part at a time, and a passage takes two", () => {
+  const next = (...skills: string[]) => nextPart(ep, heard("2026-12-25T01:00:00Z"), taskRows(skills.map(s => task(s, "2026-12-26T01:00:00Z"))));
+  expect(nextPart(ep, [], [])).toBe("listen");
+  expect([next(), next("read-1"), next("read-1", "read-2"), next("read"), next("read", "speak"), next(...all)])
+    .toEqual(["read-1", "read-2", "speak", "speak", "write", null]);
+  for (const e of episodes) expect(halves(e.read).flat()).toEqual(e.read.groups);
+  // 20:00 UTC is already the next day in Taipei
+  const rows = taskRows([task("read-1", "2026-12-25T20:00:00Z")]);
+  expect(didShare([ep], [], rows, "2026-12-26")).toBe(true);
+  expect(didShare([ep], [], rows, "2026-12-25")).toBe(false);
+  expect(didShare([ep], heard("2026-12-25T01:00:00Z"), [], "2026-12-25")).toBe(true);
+  expect(didShare([ep], heard("2026-12-25T01:00:00Z").slice(1), [], "2026-12-25")).toBe(false);
+});
+
+test("a passage score comes from the latest full run or its two halves", () => {
+  const row = (skill: string, at: string, correct: number, total: number) => ({ ...task(skill, at), correct, total }) as StoredRow;
+  const score = (...rows: StoredRow[]) => readingScore(ep, taskRows(rows));
+  expect(score(row("read", "1", 5, 5))).toBeNull(); // the old short text
+  expect(score(row("read-1", "1", 6, 7))).toBeNull();
+  const both = [row("read-1", "2", 6, 7), row("read-2", "3", 4, 6)];
+  expect(score(...both)).toEqual({ correct: 10, total: 13 });
+  expect(score(...both, row("read", "1", 13, 13))).toEqual({ correct: 10, total: 13 });
+  expect(score(...both, row("read", "4", 13, 13))).toEqual({ correct: 13, total: 13 });
 });
 
 test("the next episode opens with a partner's code, or by itself after two days", () => {
