@@ -3,7 +3,7 @@ import { estimate, NEW_PER_DAY, type Plan, type Question, weekOf } from "./sessi
 import { WEEK_GOAL } from "./tasks";
 import { type Track, TRACK_MINUTES, type TrackPlan } from "./track";
 
-export interface HomeData { version: string; story: HTMLElement[]; track: TrackPlan; openTrack: (t: Track) => void; plan: Plan; today: string; practised: Set<string>; nextDue: string | null }
+export interface HomeData { version: string; story: HTMLElement[]; talk: HTMLElement; track: TrackPlan; openTrack: (t: Track) => void; plan: Plan; today: string; practised: Set<string>; nextDue: string | null }
 
 export function homeScreen(data: HomeData, start: (queue: Question[]) => void): HTMLElement {
   const { plan, today, practised, nextDue } = data;
@@ -42,7 +42,7 @@ export function homeScreen(data: HomeData, start: (queue: Question[]) => void): 
   const names = ["一", "二", "三", "四", "五", "六", "日"];
   const week = weekOf(today);
   const days = week.filter(d => practised.has(d)).length;
-  return h("div", {}, band, ...data.story, list,
+  return h("div", {}, band, ...data.story.slice(0, 1), data.talk, ...data.story.slice(1), list,
     iosTab && h("section", { class: "block" }, h("div", { id: "ios-tip", class: "notice" },
       h("h2", {}, "用 iPhone 的話，先加到主畫面"),
       h("p", {}, "點 Safari 的分享按鈕，選「加入主畫面」，之後都從主畫面打開。直接在 Safari 裡練，太久沒開紀錄可能會被清掉。"))),

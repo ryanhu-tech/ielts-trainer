@@ -1,5 +1,6 @@
 import type { StoredRow } from "./db";
 import type { Episode } from "./episode";
+import type { Fix } from "./gemini";
 import { grade } from "./grade";
 import { addDays } from "./schedule";
 import { type Attempt, type ErrorRecord, taipeiDay } from "./session";
@@ -32,9 +33,9 @@ export const SKILLS: Skill[] = ["listen", "read", "speak", "write"];
 // Kept in the "attempt" store beside dictation answers, so one backup holds everything
 export interface TaskRow extends StoredRow {
   milestone: "task";
-  itemId: string;             // "ep1-read", or "ep1-read-1" for the first sitting
+  itemId: string;             // "ep1-read", "ep1-read-1" for the first sitting, or "talk-home" for a conversation
   skill: Exclude<Skill, "listen">;
-  input: string;              // reading: answers joined by " | "; writing: the text; speaking: ""
+  input: string;              // reading: answers joined by " | "; writing: the text; speaking: "" or the conversation
   seconds: number;
   correct?: number;           // reading
   total?: number;
@@ -42,6 +43,7 @@ export interface TaskRow extends StoredRow {
   talkSeconds?: number;
   pauses?: number;
   longest?: number;
+  fixes?: Fix[];              // conversation
 }
 
 export const taskRows = (rows: StoredRow[]) => rows.filter((r): r is TaskRow => r.milestone === "task");
@@ -75,8 +77,11 @@ export function nextPart(ep: Episode, attempts: Attempt[], tasks: TaskRow[]): Pa
   return !done.speak ? "speak" : !done.write ? "write" : null;
 }
 
+export const talkRows = (tasks: TaskRow[]) => tasks.filter(t => t.itemId.startsWith("talk-"));
+
+// A conversation is an extra, so it does not take the place of the day's part
 export const didShare = (episodes: Episode[], attempts: Attempt[], tasks: TaskRow[], today: string): boolean =>
-  [...tasks.map(t => t.createdAt), ...episodes.map(ep => stages(ep, attempts, tasks).listen)].some(at => at !== null && taipeiDay(at) === today);
+  [...tasks.filter(t => !t.itemId.startsWith("talk-")).map(t => t.createdAt), ...episodes.map(ep => stages(ep, attempts, tasks).listen)].some(at => at !== null && taipeiDay(at) === today);
 
 // Latest score for a passage, done whole or in two sittings. Older, shorter versions do not count.
 export function readingScore(ep: Episode, tasks: TaskRow[]): { correct: number; total: number } | null {

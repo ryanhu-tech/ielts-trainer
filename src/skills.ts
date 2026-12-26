@@ -10,11 +10,11 @@ export interface Options { ep: Episode; past: TaskRow[]; save: (row: TaskRow) =>
 export const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 export const spoken = (s: number) => s < 60 ? `${s} 秒` : `${Math.floor(s / 60)} 分 ${s % 60} 秒`;
 
-export function frame(title: string, leave: () => void): { root: HTMLElement; body: HTMLElement; draw: (...parts: (Node | null)[]) => void } {
+export function frame(title: string, leave: () => void): { root: HTMLElement; body: HTMLElement; draw: (...parts: (Node | null | false | "")[]) => void } {
   const body = h("div", { class: "question" });
   const root = h("div", { class: "practice" },
     h("header", {}, h("button", { id: "leave", class: "quiet", type: "button", onclick: leave }, "離開"), h("span", { class: "tag" }, title)), body);
-  return { root, body, draw: (...parts) => { body.replaceChildren(...parts.filter((p): p is Node => p !== null)); window.scrollTo(0, 0); } };
+  return { root, body, draw: (...parts) => { body.replaceChildren(...parts.filter((p): p is Node => p instanceof Node)); window.scrollTo(0, 0); } };
 }
 
 export const finish = (done: () => void) => h("button", { id: "finish", class: "primary", type: "button", onclick: done }, "回首頁");

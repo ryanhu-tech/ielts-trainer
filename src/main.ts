@@ -9,8 +9,9 @@ import { readingList, readScreen } from "./read";
 import { recordsScreen } from "./records";
 import { type Item, type KeyboardMode, planToday, type Question, taipeiDay } from "./session";
 import { speakScreen, writeScreen } from "./skills";
+import { type Talks, talkCard, talkScreen } from "./talk";
 import { planTracks, type Track, trackScreen } from "./track";
-import { didShare, finishedAt, lockAfter, newPlayerId, partnerRow, type Skill, stages, taskRows } from "./tasks";
+import { didShare, finishedAt, lockAfter, newPlayerId, partnerRow, type Skill, stages, talkRows, taskRows } from "./tasks";
 
 declare const __BUILT__: string;
 
@@ -25,6 +26,7 @@ const tabs = { home: document.getElementById("tab-home")!, records: document.get
 let items: Item[] = [];
 let episodes: Episode[] = [];
 let tracks: Track[] = [];
+let talks: Talks;
 let data: Backup = { attempt: [], error: [] };
 let keyboard: KeyboardMode = localStorage.getItem(KEYBOARD) === "system" ? "system" : "builtin";
 const version = new Date(__BUILT__).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
@@ -50,7 +52,7 @@ function home(): HTMLElement {
   const plan = planToday(items, attempts, data.error, today);
   const later = data.error.filter(e => e.due > today).map(e => e.due).sort();
   const practised = new Set([...attempts, ...taskRows(data.attempt)].map(a => taipeiDay(a.createdAt)));
-  return homeScreen({ version, story: story(today), track: planTracks(tracks, attempts, today, openTrack), openTrack, plan, today, practised, nextDue: later[0] ?? null }, start);
+  return homeScreen({ version, story: story(today), talk: talkCard(openTalk), track: planTracks(tracks, attempts, today, openTrack), openTrack, plan, today, practised, nextDue: later[0] ?? null }, start);
 }
 
 // The first unfinished episode, or the door in front of it
@@ -94,6 +96,11 @@ const cast = () => [...episodes, ...tracks].flatMap(s => s.cast);
 function openTrack(track: Track): void {
   void navigator.storage?.persist?.();
   enter(trackScreen({ track, data, keyboard, done: goHome }));
+}
+
+function openTalk(): void {
+  void navigator.storage?.persist?.();
+  enter(talkScreen({ talks, past: talkRows(taskRows(data.attempt)), save: store, done: goHome }));
 }
 
 function enter(screen: HTMLElement): void {
@@ -166,9 +173,10 @@ async function boot(): Promise<void> {
     if (!res.ok) throw new Error(`題目 HTTP ${res.status}`);
     return res.json();
   };
-  const [single, stories, longer] = await Promise.all([json("items.json") as Promise<Item[]>, json("episodes.json") as Promise<Episode[]>, json("tracks.json") as Promise<Track[]>]);
+  const [single, stories, longer, questions] = await Promise.all([json("items.json") as Promise<Item[]>, json("episodes.json") as Promise<Episode[]>, json("tracks.json") as Promise<Track[]>, json("talks.json") as Promise<Talks>]);
   episodes = stories;
   tracks = longer;
+  talks = questions;
   items = [...single, ...[...stories, ...longer].flatMap(s => s.items)];
   data = await load();
   open("home");

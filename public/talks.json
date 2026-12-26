@@ -1,0 +1,27 @@
+{
+  "topics": [
+    { "id": "home", "name": "你住的地方", "part1": ["What do you like most about the area where you live?", "Which room in your home do you spend the most time in?", "Has your neighbourhood changed much in the last few years?", "Would you like to move somewhere else in the future?"],
+      "part3": ["Why do so many young people want to live in big cities?", "Do you think neighbours are less important now than they were in the past?"] },
+    { "id": "food", "name": "吃飯和做菜", "part1": ["What did you usually eat for breakfast when you were a child?", "How often do you cook at home?", "Do you prefer eating alone or with other people?", "Is there a dish you would like to learn to make?"],
+      "part3": ["Why do some families no longer eat dinner together?", "Should schools teach children how to cook?"] },
+    { "id": "phone", "name": "手機", "part1": ["What do you use your phone for most often?", "When did you get your first mobile phone?", "Do you ever turn your phone off?", "Do you prefer calling people or sending messages?"],
+      "part3": ["How have phones changed the way friends spend time together?", "At what age should children be allowed to have their own phone?"] },
+    { "id": "weekend", "name": "週末", "part1": ["What did you do last weekend?", "Do you usually plan your weekends or decide on the day?", "Who do you like to spend your free time with?", "Is there anything you would like to do more often at weekends?"],
+      "part3": ["Why do some people find it hard to relax, even on their days off?", "Would a four-day working week be good for society?"] },
+    { "id": "travel", "name": "出門和交通", "part1": ["How do you usually get to work or school?", "What do you like to do on a long journey?", "Have you ever got lost in a new place?", "Do you prefer travelling by train or by car?"],
+      "part3": ["How could a city persuade more people to use public transport?", "Is travelling to other countries the best way to understand them?"] },
+    { "id": "learning", "name": "學新東西", "part1": ["What is something new you have learned recently?", "Do you learn better in the morning or in the evening?", "Was there a subject you found difficult at school?", "Do you prefer learning from a book or from a video?"],
+      "part3": ["Is it harder for older people to learn new skills?", "Will computers ever replace teachers?"] },
+    { "id": "shopping", "name": "買東西", "part1": ["What was the last thing you bought for yourself?", "Do you like going to markets?", "Do you usually compare prices before you buy something?", "Is it easy for you to choose a present for a friend?"],
+      "part3": ["Why do people often buy things they do not need?", "What will happen to small shops as more people buy online?"] },
+    { "id": "weather", "name": "天氣和季節", "part1": ["Which season do you like best?", "What do you usually do when it rains all day?", "Does the weather change how you feel?", "Would you like to live in a colder place?"],
+      "part3": ["How does the weather affect the way people live in different countries?", "Should people change their habits to protect the climate?"] }
+  ],
+  "trial": {
+    "topic": "home", "voice": "bf_emma",
+    "opening": "Hello. My name is Nora. Let's talk about where you live.",
+    "bridge": "Now, two questions about life in general.",
+    "closing": "Thank you. That is the end of the speaking test.",
+    "audio": ["audio/talk-1.mp3", "audio/talk-2.mp3", "audio/talk-3.mp3", "audio/talk-4.mp3", "audio/talk-5.mp3", "audio/talk-6.mp3", "audio/talk-7.mp3"]
+  }
+}

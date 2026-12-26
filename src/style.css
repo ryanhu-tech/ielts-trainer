@@ -203,3 +203,32 @@ audio { width: 100%; }
 #nav button { border: 0; border-radius: 0; min-height: 60px; color: var(--soft); }
 #nav [aria-current] { color: var(--blue); font-weight: 800; box-shadow: inset 0 3px var(--blue); }
 #toast { position: fixed; inset: auto 1rem 80px; max-width: 32rem; margin: 0 auto; padding: .8rem 1rem; border-radius: 10px; background: var(--ink); color: #fff; }
+
+/* Conversation with Nora: a dark stage; yellow shows that it is the learner's turn */
+.face svg { display: block; width: 100%; height: 100%; }
+.nora { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: end; }
+.nora .face { height: 150px; }
+.nora .words { padding-left: .25rem; }
+.hello .face { height: 190px; padding-top: .75rem; }
+.talking > header { display: none; }
+.talking .question { max-width: none; padding: 0; display: block; }
+.stage { display: flex; flex-direction: column; height: 100vh; height: 100dvh; padding: .5rem max(1.25rem, calc(50% - 15.75rem)) max(1rem, env(safe-area-inset-bottom)); }
+.stage .top { display: flex; justify-content: space-between; align-items: center; color: #cdd2e8; }
+.stage .top button { border: 0; padding: 0 .5rem 0 0; background: none; color: #cdd2e8; }
+.stage .face { flex: 1; min-height: 120px; }
+.says { display: grid; justify-items: center; gap: .5rem; padding: .75rem 0; text-align: center; }
+.says #status { font-size: 1.35rem; font-weight: 800; color: #fff; }
+.says #caption { min-height: 4.8em; max-height: 6.4em; overflow-y: auto; color: #fff; font-size: 1.1rem; }
+.meter { width: 60%; height: 8px; border-radius: 4px; background: #343b5e; overflow: hidden; }
+.meter i { display: block; width: 0; height: 100%; background: var(--marker); transition: width .1s linear; }
+.yours #status { color: var(--marker); }
+.keys { display: grid; gap: .6rem; }
+.keys small { color: #cdd2e8; text-align: center; }
+.keys button:disabled { background: #343b5e; border-color: #343b5e; color: #8d95b8; }
+.keys .later[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.advice { display: grid; gap: .8rem; }
+.fixes { display: grid; gap: .8rem; }
+.fixes li { display: grid; gap: .5rem; padding: .9rem 1rem; border: 2px solid var(--ink); border-radius: 10px; }
+.fixes small { display: block; color: var(--soft); }
+.fixes .better b { background: var(--marker); padding: .1em .2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.file input#key { padding: 0 .75rem; border: 2px solid var(--ink); border-radius: 10px; }
