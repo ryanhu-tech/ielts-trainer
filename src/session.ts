@@ -65,9 +65,9 @@ export function planToday(items: Item[], attempts: Attempt[], errors: ErrorRecor
     .map(e => ask(byId.get(e.itemId)!, "review"));
   const firsts = attempts.filter(a => a.kind === "new" && a.listenNo === 1);
   const done = new Set(firsts.map(a => a.itemId));
-  const doneToday = firsts.filter(a => taipeiDay(a.createdAt) === today).length;
-  // Story questions are only asked inside their episode, or as a review
-  const single = items.filter(i => !i.lines);
+  // Questions of a story or a longer recording are only asked there, or as a review
+  const single = items.filter(i => !i.lines), daily = new Set(single.map(i => i.id));
+  const doneToday = firsts.filter(a => daily.has(a.itemId) && taipeiDay(a.createdAt) === today).length;
   const unseen = single.filter(i => !done.has(i.id)).map(i => ask(i, "new"));
   const seen = single.filter(i => done.has(i.id)).map(i => ask(i, "extra"));
   const fresh = unseen.slice(0, Math.max(0, NEW_PER_DAY - doneToday));

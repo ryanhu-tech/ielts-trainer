@@ -91,15 +91,16 @@ export function introScreen(ep: Episode, begin: () => void, leave: () => void): 
       h("button", { id: "begin", class: "start", type: "button", onclick: begin }, "開始")));
 }
 
-export function finaleScreen(ep: Episode, attempts: Attempt[], done: () => void): HTMLElement {
-  const lines = ep.items.flatMap(i => i.lines);
-  let audio: HTMLAudioElement | null = null;
+// Plays a whole clip and follows it in the script; a tap on a line starts there
+export function scriptPlayer(url: string, lines: Line[], cast: Person[], first: string): { play: HTMLButtonElement; list: HTMLElement; rate: (r: number) => void; stop: () => void } {
+  let audio: HTMLAudioElement | null = null, speed = 1, stopped = false;
   const play = h("button", { id: "play-all", class: "start", type: "button", disabled: true, onclick: () => { void toggle(); } }, "音檔載入中");
-  const list = h("ol", { id: "script", class: "talk" }, ...lines.map(l => say(l, ep.cast, () => { void from(l.start); })));
+  const list = h("ol", { id: "script", class: "talk" }, ...lines.map(l => say(l, cast, () => { void from(l.start); })));
 
-  const label = () => { play.textContent = audio && !audio.paused ? "暫停" : audio && audio.currentTime > 0 && !audio.ended ? "繼續" : "從頭聽完整集"; };
+  const label = () => { play.textContent = audio && !audio.paused ? "暫停" : audio && audio.currentTime > 0 && !audio.ended ? "繼續" : first; };
   const start = async () => {
     try {
+      audio!.playbackRate = speed;
       await audio?.play();
     } catch (err) {
       if (!(err instanceof DOMException && err.name === "AbortError")) toast(`播放失敗：${message(err)}`);
@@ -125,7 +126,9 @@ export function finaleScreen(ep: Episode, attempts: Attempt[], done: () => void)
   const prepare = async () => {
     play.disabled = true;
     try {
-      audio = await loadAudio(ep.audio);
+      const got = await loadAudio(url);
+      if (stopped) return;
+      audio = got;
       for (const type of ["play", "pause", "ended"]) audio.addEventListener(type, label);
       for (const type of ["timeupdate", "ended"]) audio.addEventListener(type, follow);
       label();
@@ -136,7 +139,15 @@ export function finaleScreen(ep: Episode, attempts: Attempt[], done: () => void)
     play.disabled = false;
   };
   void prepare();
+  return {
+    play, list,
+    rate: r => { speed = r; if (audio) audio.playbackRate = r; },
+    stop: () => { stopped = true; audio?.pause(); },
+  };
+}
 
+export function finaleScreen(ep: Episode, attempts: Attempt[], done: () => void): HTMLElement {
+  const { play, list, stop } = scriptPlayer(ep.audio, ep.items.flatMap(i => i.lines), ep.cast, "從頭聽完整集");
   return h("div", { class: "practice finale" },
     h("section", { class: "night" }, house(true),
       h("div", { class: "words" },
@@ -146,5 +157,5 @@ export function finaleScreen(ep: Episode, attempts: Attempt[], done: () => void)
     h("div", { class: "player" }, play),
     h("section", { class: "block" }, list),
     h("section", { class: "block" }, h("div", { id: "next-episode", class: "notice" }, h("h2", {}, "下集預告"), h("p", {}, ep.next)),
-      h("button", { id: "finish", class: "primary", type: "button", onclick: () => { audio?.pause(); done(); } }, "回首頁")));
+      h("button", { id: "finish", class: "primary", type: "button", onclick: () => { stop(); done(); } }, "回首頁")));
 }

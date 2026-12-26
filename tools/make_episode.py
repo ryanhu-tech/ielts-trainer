@@ -1,7 +1,7 @@
-"""Render the episodes in public/episodes.json: one clip per question, one full clip
-and the spoken sample answer.
+"""Render public/episodes.json and public/tracks.json: one clip per question, one full
+clip and, for episodes, the spoken sample answer.
 
-Usage: python tools/make_episode.py [episode_id ...]
+Usage: python tools/make_episode.py [episode_or_track_id ...]
 Writes the start and end second of each line in the full clip back to the JSON.
 All sound effects are synthesised here, so there is nothing to license.
 """
@@ -18,7 +18,6 @@ from make_audio import CACHE, FFMPEG, ROOT
 
 RATE = 24000
 PAUSE = 0.35  # default silence between two lines
-EPISODES = ROOT / "public/episodes.json"
 
 
 def silence(seconds: float) -> np.ndarray:
@@ -159,26 +158,35 @@ def sample(tts: Kokoro, speak: dict) -> None:
     print(f"{speak['audio']}: {len(x) / RATE:.1f}s")
 
 
+def clips(tts: Kokoro, series: dict) -> None:
+    cast, full = {c["id"]: c for c in series["cast"]}, silence(0)
+    for item in series["items"]:
+        x, times = render(tts, item, cast, series.get("overPhone", False))
+        x = np.concatenate([x, silence(series.get("rest", 0))])
+        offset = len(full) / RATE
+        for line, (start, end) in zip(item["lines"], times, strict=True):
+            line["start"], line["end"] = round(offset + start, 2), round(offset + end, 2)
+        write(ROOT / "public" / item["audio"], x)
+        full = np.concatenate([full, x])
+        print(f"{item['id']}: {len(x) / RATE:.1f}s, peak {np.abs(x).max():.2f}")
+    write(ROOT / "public" / series["audio"], full)
+    words = sum(len(line["text"].split()) for item in series["items"] for line in item["lines"])
+    print(f"{series['id']}: {len(full) / RATE:.1f}s, {words / len(full) * RATE * 60:.0f} words a minute", flush=True)
+
+
 def main() -> None:
-    episodes = json.loads(EPISODES.read_text(encoding="utf-8"))
     tts = Kokoro(str(CACHE / "kokoro-v1.0.onnx"), str(CACHE / "voices-v1.0.bin"))
     wanted = set(sys.argv[1:])
-    for episode in episodes:
-        if wanted and episode["id"] not in wanted:
-            continue
-        cast, full = {c["id"]: c for c in episode["cast"]}, silence(0)
-        for item in episode["items"]:
-            x, times = render(tts, item, cast, episode["overPhone"])
-            offset = len(full) / RATE
-            for line, (start, end) in zip(item["lines"], times, strict=True):
-                line["start"], line["end"] = round(offset + start, 2), round(offset + end, 2)
-            write(ROOT / "public" / item["audio"], x)
-            full = np.concatenate([full, x])
-            print(f"{item['id']}: {len(x) / RATE:.1f}s, peak {np.abs(x).max():.2f}")
-        write(ROOT / "public" / episode["audio"], full)
-        print(f"{episode['id']}: {len(full) / RATE:.1f}s")
-        sample(tts, episode["speak"])
-    EPISODES.write_text(json.dumps(episodes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for file in ("episodes.json", "tracks.json"):
+        path = ROOT / "public" / file
+        everything = json.loads(path.read_text(encoding="utf-8"))
+        chosen = [s for s in everything if not wanted or s["id"] in wanted]
+        for series in chosen:
+            clips(tts, series)
+            if "speak" in series:
+                sample(tts, series["speak"])
+        if chosen:
+            path.write_text(json.dumps(everything, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

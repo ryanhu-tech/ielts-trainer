@@ -6,7 +6,7 @@ import { dialogue, type Person } from "./episode";
 import { mountKeyboard } from "./keyboard";
 import { KeyLog } from "./keylog";
 import { describe } from "./labels";
-import { addDays, type Confidence, errorType, nextError, outcome } from "./schedule";
+import { addDays, type Confidence, type ErrorType, errorType, nextError, outcome } from "./schedule";
 import { type Attempt, type ErrorRecord, type Item, type KeyboardMode, type Question, scored, taipeiDay, withRetry } from "./session";
 
 const ENABLED = ["dictation" as const];
@@ -20,13 +20,20 @@ export const loadAudio = async (url: string): Promise<HTMLAudioElement> => {
   return new Audio(URL.createObjectURL(await res.blob()));
 };
 
+// A first mistake comes back tomorrow
+export const firstError = (row: Attempt, item: Item, type: ErrorType): ErrorRecord => ({
+  id: crypto.randomUUID(), itemId: item.id, type, wrong: row.input, right: closest(row.input, item.accepted),
+  passed: [], step: -1, due: addDays(taipeiDay(row.createdAt), 1), nextForm: "dictation", repaired: false,
+  highConfidence: row.confidence === 3, createdAt: row.createdAt, updatedAt: row.createdAt,
+});
+
 function hint(item: Item): string {
   if (!isNumber(item)) return item.maxWords === 1 ? "填 1 個英文單字。" : `最多填 ${item.maxWords} 個英文單字。`;
   return /[a-z]/i.test(item.accepted[0]) ? "填日期，例如 5 May。" : "填數字，例如 48。";
 }
 
 // Keep "£" and the comma on the same line as the gap
-function sentence(before: string, gap: HTMLElement, after: string): Node[] {
+export function sentence(before: string, gap: HTMLElement, after: string): Node[] {
   const head = before.match(/\S*$/)![0], tail = after.match(/^\S*/)![0];
   return [
     document.createTextNode(before.slice(0, before.length - head.length)),
@@ -36,7 +43,7 @@ function sentence(before: string, gap: HTMLElement, after: string): Node[] {
 }
 
 // Marking single letters only helps when the two words are alike
-const letters = (row: Letter[], mark: boolean) => row.map(l => l.ok || !mark ? l.ch : h("mark", {}, l.ch === " " ? "\u00a0" : l.ch));
+export const letters = (row: Letter[], mark: boolean) => row.map(l => l.ok || !mark ? l.ch : h("mark", {}, l.ch === " " ? "\u00a0" : l.ch));
 
 export function practiceScreen({ queue: initial, data, keyboard, done, cast, story }: Options): HTMLElement {
   let queue = initial;
@@ -77,7 +84,7 @@ export function practiceScreen({ queue: initial, data, keyboard, done, cast, sto
     const note = h("p", { id: "note", role: "status" }, hint(item));
     const submit = h("div", { id: "submit", class: "submit" });
     const keys = h("div", { id: "keyboard", hidden: keyboard !== "builtin" });
-    mountKeyboard(keys, input);
+    mountKeyboard(keys, () => input);
 
     let listenNo: 1 | 2 = 1;
     let played = false;
@@ -187,11 +194,7 @@ export function practiceScreen({ queue: initial, data, keyboard, done, cast, sto
           changed = { ...nextError(existing, "dictation", outcome(result === "correct", confidence ?? 2), today, ENABLED), updatedAt: row.createdAt };
           if (result !== "correct") changed = { ...changed, wrong: typed, highConfidence: confidence === 3 };
         } else if (type && !existing) {
-          changed = {
-            id: crypto.randomUUID(), itemId: item.id, type, wrong: typed, right: closest(typed, item.accepted),
-            passed: [], step: -1, due: addDays(today, 1), nextForm: "dictation", repaired: false,
-            highConfidence: confidence === 3, createdAt: row.createdAt, updatedAt: row.createdAt,
-          };
+          changed = firstError(row, item, type);
           row.errorId = changed.id;
         }
       }

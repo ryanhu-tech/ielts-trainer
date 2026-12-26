@@ -1,0 +1,1595 @@
+[
+  {
+    "id": "t1",
+    "number": 1,
+    "part": 1,
+    "title": "Swimming lessons",
+    "scene": "Ben 打電話到運動中心，想報名游泳課。",
+    "cast": [
+      {
+        "id": "ben",
+        "name": "Ben",
+        "role": "",
+        "voice": "bm_lewis",
+        "accent": "en-GB",
+        "speed": 0.8,
+        "phone": false
+      },
+      {
+        "id": "staff",
+        "name": "Receptionist",
+        "role": "",
+        "voice": "bf_emma",
+        "accent": "en-GB",
+        "speed": 0.8,
+        "phone": false
+      }
+    ],
+    "audio": "audio/t1.mp3",
+    "items": [
+      {
+        "id": "t1-1",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/t1-1.mp3",
+        "prompt": "Ben will join the class for ____.",
+        "transcript": "Ben will join the class for beginners.",
+        "accepted": [
+          "beginners"
+        ],
+        "forms": [
+          "beginner"
+        ],
+        "confusables": [
+          "improvers"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "staff",
+            "text": "Good morning, Riverside Sports Centre. How can I help?",
+            "start": 0.25,
+            "end": 4.13
+          },
+          {
+            "who": "ben",
+            "text": "Hello. I'd like to join a swimming class, please. I saw that you have one for improvers.",
+            "start": 4.48,
+            "end": 11.63
+          },
+          {
+            "who": "staff",
+            "text": "We do, but that one is full, I'm afraid. How well can you swim?",
+            "start": 11.98,
+            "end": 16.27
+          },
+          {
+            "who": "ben",
+            "text": "To be honest, not at all.",
+            "start": 16.62,
+            "end": 18.84
+          },
+          {
+            "who": "staff",
+            "text": "Then the class for {beginners} would suit you better.",
+            "start": 19.19,
+            "end": 22.13
+          }
+        ]
+      },
+      {
+        "id": "t1-2",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/t1-2.mp3",
+        "prompt": "The class is on ____ evenings.",
+        "transcript": "The class is on Thursday evenings.",
+        "accepted": [
+          "Thursday"
+        ],
+        "forms": [
+          "Thursdays"
+        ],
+        "confusables": [
+          "Tuesday"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "ben",
+            "text": "That sounds right. When is it?",
+            "start": 25.28,
+            "end": 28.01
+          },
+          {
+            "who": "staff",
+            "text": "It used to be on Tuesday evenings, but the teacher has changed her timetable, so now it's on {Thursday}, at seven.",
+            "start": 28.36,
+            "end": 36.21
+          },
+          {
+            "who": "ben",
+            "text": "That's fine. I work late on Tuesdays anyway.",
+            "start": 36.56,
+            "end": 40.55
+          }
+        ]
+      },
+      {
+        "id": "t1-3",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/t1-3.mp3",
+        "prompt": "This course lasts ____ weeks.",
+        "transcript": "This course lasts 8 weeks.",
+        "accepted": [
+          "8"
+        ],
+        "forms": [],
+        "confusables": [
+          "10"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "ben",
+            "text": "And how many lessons are there?",
+            "start": 43.7,
+            "end": 46.05
+          },
+          {
+            "who": "staff",
+            "text": "There are normally ten in a course, but because of the holiday, this one lasts {eight} weeks.",
+            "start": 46.4,
+            "end": 51.9
+          }
+        ]
+      },
+      {
+        "id": "t1-4",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/t1-4.mp3",
+        "prompt": "Apart from swimming things, Ben must bring a ____.",
+        "transcript": "Apart from swimming things, Ben must bring a towel.",
+        "accepted": [
+          "towel"
+        ],
+        "forms": [
+          "towels"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "ben",
+            "text": "Right. What should I bring with me?",
+            "start": 55.05,
+            "end": 57.46
+          },
+          {
+            "who": "staff",
+            "text": "We can lend you a hat and goggles. You just need your swimming things and a {towel}.",
+            "start": 57.81,
+            "end": 63.08
+          },
+          {
+            "who": "ben",
+            "text": "OK, I'll write that down.",
+            "start": 63.43,
+            "end": 65.71
+          }
+        ]
+      },
+      {
+        "id": "t1-5",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/t1-5.mp3",
+        "prompt": "Students who show a card get a ____.",
+        "transcript": "Students who show a card get a discount.",
+        "accepted": [
+          "discount"
+        ],
+        "forms": [
+          "discounts"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "ben",
+            "text": "How much does it cost?",
+            "start": 68.86,
+            "end": 70.74
+          },
+          {
+            "who": "staff",
+            "text": "It's sixty-four pounds. Are you a student, by any chance?",
+            "start": 71.09,
+            "end": 75.21
+          },
+          {
+            "who": "ben",
+            "text": "Yes, I am. I'm at the college.",
+            "start": 75.56,
+            "end": 78.4
+          },
+          {
+            "who": "staff",
+            "text": "Good. Show us your card, and you'll get a ten per cent {discount}.",
+            "start": 78.75,
+            "end": 82.74
+          }
+        ]
+      },
+      {
+        "id": "t1-6",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/t1-6.mp3",
+        "prompt": "On the first evening, everybody meets in the ____ next to reception.",
+        "transcript": "On the first evening, everybody meets in the corridor next to reception.",
+        "accepted": [
+          "corridor"
+        ],
+        "forms": [
+          "corridors"
+        ],
+        "confusables": [
+          "cafe"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "ben",
+            "text": "Great. And where do I go on the first evening?",
+            "start": 85.89,
+            "end": 89.15
+          },
+          {
+            "who": "staff",
+            "text": "Well, don't go straight to the pool. Everybody meets in the café. Oh, sorry, no, they're painting the café. It's in the {corridor}, next to reception.",
+            "start": 89.5,
+            "end": 99.36
+          },
+          {
+            "who": "ben",
+            "text": "Lovely. Thank you very much.",
+            "start": 99.71,
+            "end": 102.05
+          }
+        ]
+      }
+    ],
+    "rest": 2.6
+  },
+  {
+    "id": "t2",
+    "number": 2,
+    "part": 1,
+    "title": "A lost bag",
+    "scene": "Laura 把包包忘在車站，到失物招領處詢問。",
+    "cast": [
+      {
+        "id": "laura",
+        "name": "Laura",
+        "role": "",
+        "voice": "af_heart",
+        "accent": "en-US",
+        "speed": 0.84,
+        "phone": false
+      },
+      {
+        "id": "staff",
+        "name": "Clerk",
+        "role": "",
+        "voice": "bm_george",
+        "accent": "en-GB",
+        "speed": 0.84,
+        "phone": false
+      }
+    ],
+    "audio": "audio/t2.mp3",
+    "items": [
+      {
+        "id": "t2-1",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/t2-1.mp3",
+        "prompt": "Laura probably left her bag on the ____.",
+        "transcript": "Laura probably left her bag on the platform.",
+        "accepted": [
+          "platform"
+        ],
+        "forms": [
+          "platforms"
+        ],
+        "confusables": [
+          "train"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "staff",
+            "text": "Lost property. Can I help you?",
+            "start": 0.25,
+            "end": 2.77
+          },
+          {
+            "who": "laura",
+            "text": "Hello. I lost my bag yesterday. I came in on the quarter past six train from Oxford.",
+            "start": 3.12,
+            "end": 9.15
+          },
+          {
+            "who": "staff",
+            "text": "And do you think you left it on the train?",
+            "start": 9.5,
+            "end": 12.3
+          },
+          {
+            "who": "laura",
+            "text": "No, because I took my ticket out of it when I got off. So it must have been on the {platform}.",
+            "start": 12.65,
+            "end": 18.09
+          }
+        ]
+      },
+      {
+        "id": "t2-2",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/t2-2.mp3",
+        "prompt": "The bag is made of ____.",
+        "transcript": "The bag is made of leather.",
+        "accepted": [
+          "leather"
+        ],
+        "forms": [],
+        "confusables": [
+          "cloth"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "staff",
+            "text": "I see. What does it look like?",
+            "start": 20.64,
+            "end": 22.82
+          },
+          {
+            "who": "laura",
+            "text": "It's dark brown. Almost black, really.",
+            "start": 23.17,
+            "end": 25.92
+          },
+          {
+            "who": "staff",
+            "text": "And is it cloth?",
+            "start": 26.27,
+            "end": 27.87
+          },
+          {
+            "who": "laura",
+            "text": "No, it's {leather}. It was a birthday present, so I'm quite upset about it.",
+            "start": 28.22,
+            "end": 32.65
+          }
+        ]
+      },
+      {
+        "id": "t2-3",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/t2-3.mp3",
+        "prompt": "The most valuable thing in the bag was some ____.",
+        "transcript": "The most valuable thing in the bag was some jewellery.",
+        "accepted": [
+          "jewellery"
+        ],
+        "forms": [],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "staff",
+            "text": "I'm sorry to hear that. What was inside?",
+            "start": 35.2,
+            "end": 38.49
+          },
+          {
+            "who": "laura",
+            "text": "Luckily, my phone and my keys were in my coat. There was a book, and an umbrella. But I'm really worried about my grandmother's {jewellery}. It's worth quite a lot.",
+            "start": 38.84,
+            "end": 49.49
+          }
+        ]
+      },
+      {
+        "id": "t2-4",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/t2-4.mp3",
+        "prompt": "The label shows her old phone number and her email ____.",
+        "transcript": "The label shows her old phone number and her email address.",
+        "accepted": [
+          "address"
+        ],
+        "forms": [
+          "addresses"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "staff",
+            "text": "Oh dear. Is your name on the bag anywhere?",
+            "start": 52.04,
+            "end": 55.43
+          },
+          {
+            "who": "laura",
+            "text": "Not my name. There's a small label with a phone number, but I changed that last month. It has my email {address} on it as well, though, and that still works.",
+            "start": 55.78,
+            "end": 66.17
+          }
+        ]
+      },
+      {
+        "id": "t2-5",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/t2-5.mp3",
+        "prompt": "After thirty days, ordinary items are given to a ____.",
+        "transcript": "After thirty days, ordinary items are given to a charity.",
+        "accepted": [
+          "charity"
+        ],
+        "forms": [
+          "charities"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "staff",
+            "text": "Good, that helps. Now, we keep everything here for thirty days. After that, the expensive things are sold, and the rest goes to a local {charity}.",
+            "start": 68.72,
+            "end": 79.68
+          },
+          {
+            "who": "laura",
+            "text": "Thirty days. OK.",
+            "start": 80.03,
+            "end": 81.74
+          }
+        ]
+      },
+      {
+        "id": "t2-6",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/t2-6.mp3",
+        "prompt": "When she collects the bag, Laura must show some ____.",
+        "transcript": "When she collects the bag, Laura must show some identification.",
+        "accepted": [
+          "identification"
+        ],
+        "forms": [
+          "identity",
+          "identify"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "laura",
+            "text": "And if you find it, do I have to pay?",
+            "start": 84.29,
+            "end": 86.66
+          },
+          {
+            "who": "staff",
+            "text": "There's a fee of twelve pounds fifty. And please bring some {identification} with you. A driving licence is fine.",
+            "start": 87.01,
+            "end": 95.39
+          },
+          {
+            "who": "laura",
+            "text": "I will. Thanks for your help.",
+            "start": 95.74,
+            "end": 97.64
+          }
+        ]
+      }
+    ],
+    "rest": 2.0
+  },
+  {
+    "id": "t3",
+    "number": 3,
+    "part": 2,
+    "title": "A walk in the nature reserve",
+    "scene": "導覽員向遊客介紹自然保護區和今天的路線。",
+    "cast": [
+      {
+        "id": "guide",
+        "name": "Guide",
+        "role": "",
+        "voice": "bf_isabella",
+        "accent": "en-GB",
+        "speed": 0.82,
+        "phone": false
+      }
+    ],
+    "audio": "audio/t3.mp3",
+    "items": [
+      {
+        "id": "t3-1",
+        "part": 2,
+        "qtype": "gap",
+        "audio": "audio/t3-1.mp3",
+        "prompt": "The land was bought by a group of local ____.",
+        "transcript": "The land was bought by a group of local neighbours.",
+        "accepted": [
+          "neighbours"
+        ],
+        "forms": [
+          "neighbour"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "guide",
+            "text": "Good morning, everybody, and welcome to Marsh Lane Nature Reserve.",
+            "start": 0.25,
+            "end": 4.79
+          },
+          {
+            "who": "guide",
+            "text": "Before we set off, let me tell you a little about the place.",
+            "start": 5.14,
+            "end": 8.45
+          },
+          {
+            "who": "guide",
+            "text": "Forty years ago, there was a brick factory here. When it closed, the council wanted to build a car park.",
+            "start": 8.8,
+            "end": 15.26
+          },
+          {
+            "who": "guide",
+            "text": "Luckily, a group of {neighbours} got together and bought the land instead.",
+            "start": 15.61,
+            "end": 20.14
+          }
+        ]
+      },
+      {
+        "id": "t3-2",
+        "part": 2,
+        "qtype": "gap",
+        "audio": "audio/t3-2.mp3",
+        "prompt": "The guide thinks the best season to visit is ____.",
+        "transcript": "The guide thinks the best season to visit is autumn.",
+        "accepted": [
+          "autumn"
+        ],
+        "forms": [],
+        "confusables": [
+          "spring"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "guide",
+            "text": "These days, about nine thousand people come here every year.",
+            "start": 22.19,
+            "end": 26.13
+          },
+          {
+            "who": "guide",
+            "text": "Most of them visit in spring, for the flowers.",
+            "start": 26.48,
+            "end": 29.81
+          },
+          {
+            "who": "guide",
+            "text": "Personally, I'd recommend {autumn}, when thousands of birds stop here on their way south.",
+            "start": 30.16,
+            "end": 35.67
+          }
+        ]
+      },
+      {
+        "id": "t3-3",
+        "part": 2,
+        "qtype": "gap",
+        "audio": "audio/t3-3.mp3",
+        "prompt": "After the storm, the path in the woods is covered with ____.",
+        "transcript": "After the storm, the path in the woods is covered with branches.",
+        "accepted": [
+          "branches"
+        ],
+        "forms": [
+          "branch"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "guide",
+            "text": "Now, our walk this morning. We'll follow the blue path, which is about three kilometres long.",
+            "start": 37.72,
+            "end": 43.28
+          },
+          {
+            "who": "guide",
+            "text": "The first part goes through the woods.",
+            "start": 43.63,
+            "end": 46.15
+          },
+          {
+            "who": "guide",
+            "text": "Please be careful there. After last week's storm, the ground is still covered with {branches}.",
+            "start": 46.5,
+            "end": 52.2
+          }
+        ]
+      },
+      {
+        "id": "t3-4",
+        "part": 2,
+        "qtype": "gap",
+        "audio": "audio/t3-4.mp3",
+        "prompt": "The birds build their nests on an ____ in the lake.",
+        "transcript": "The birds build their nests on an island in the lake.",
+        "accepted": [
+          "island"
+        ],
+        "forms": [
+          "islands"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "guide",
+            "text": "When we come out of the trees, you'll see the lake.",
+            "start": 54.25,
+            "end": 56.98
+          },
+          {
+            "who": "guide",
+            "text": "In the middle there's a small {island}, and that's where the birds build their nests.",
+            "start": 57.33,
+            "end": 62.11
+          },
+          {
+            "who": "guide",
+            "text": "We can't go there, I'm afraid, but you'll get a good view from the wooden hut.",
+            "start": 62.46,
+            "end": 66.85
+          }
+        ]
+      },
+      {
+        "id": "t3-5",
+        "part": 2,
+        "qtype": "gap",
+        "audio": "audio/t3-5.mp3",
+        "prompt": "Visitors can borrow ____ from the guide.",
+        "transcript": "Visitors can borrow binoculars from the guide.",
+        "accepted": [
+          "binoculars"
+        ],
+        "forms": [
+          "binocular"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "guide",
+            "text": "There are seats in the hut, and there's plenty of information on the walls.",
+            "start": 68.9,
+            "end": 73.47
+          },
+          {
+            "who": "guide",
+            "text": "What you won't find is anything to look through.",
+            "start": 73.82,
+            "end": 76.91
+          },
+          {
+            "who": "guide",
+            "text": "So if you haven't brought your own {binoculars}, come and borrow a pair from me now.",
+            "start": 77.26,
+            "end": 82.06
+          }
+        ]
+      },
+      {
+        "id": "t3-6",
+        "part": 2,
+        "qtype": "gap",
+        "audio": "audio/t3-6.mp3",
+        "prompt": "This year, the café paid for a new ____.",
+        "transcript": "This year, the café paid for a new bridge.",
+        "accepted": [
+          "bridge"
+        ],
+        "forms": [
+          "bridges"
+        ],
+        "confusables": [
+          "signs"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "guide",
+            "text": "One last thing. We'll finish at about half past twelve, and the café will be open.",
+            "start": 84.11,
+            "end": 89.4
+          },
+          {
+            "who": "guide",
+            "text": "All the money it makes is spent on the reserve. Last year that meant new signs, and this year it paid for the {bridge} over the river.",
+            "start": 89.75,
+            "end": 97.69
+          },
+          {
+            "who": "guide",
+            "text": "So please, have a second piece of cake.",
+            "start": 98.04,
+            "end": 100.79
+          }
+        ]
+      }
+    ],
+    "rest": 1.5
+  },
+  {
+    "id": "t4",
+    "number": 4,
+    "part": 3,
+    "title": "Planning a presentation",
+    "scene": "兩個大學生討論食物浪費的口頭報告。",
+    "cast": [
+      {
+        "id": "priya",
+        "name": "Priya",
+        "role": "",
+        "voice": "bf_emma",
+        "accent": "en-GB",
+        "speed": 0.97,
+        "phone": false
+      },
+      {
+        "id": "tom",
+        "name": "Tom",
+        "role": "",
+        "voice": "bm_lewis",
+        "accent": "en-GB",
+        "speed": 0.97,
+        "phone": false
+      }
+    ],
+    "audio": "audio/t4.mp3",
+    "items": [
+      {
+        "id": "t4-1",
+        "part": 3,
+        "qtype": "gap",
+        "audio": "audio/t4-1.mp3",
+        "prompt": "The students want to look at waste from ____.",
+        "transcript": "The students want to look at waste from households.",
+        "accepted": [
+          "households"
+        ],
+        "forms": [
+          "household"
+        ],
+        "confusables": [
+          "supermarkets"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "priya",
+            "text": "So, Tom, our presentation on food waste is next Monday. How far have you got?",
+            "start": 0.25,
+            "end": 5.14
+          },
+          {
+            "who": "tom",
+            "text": "I've read most of the articles. The problem is, nearly all of them are about supermarkets.",
+            "start": 5.49,
+            "end": 10.93
+          },
+          {
+            "who": "priya",
+            "text": "But we agreed to look at {households}, didn't we? Ordinary people at home.",
+            "start": 11.28,
+            "end": 15.12
+          },
+          {
+            "who": "tom",
+            "text": "Exactly. So I still need two or three more.",
+            "start": 15.47,
+            "end": 18.28
+          }
+        ]
+      },
+      {
+        "id": "t4-2",
+        "part": 3,
+        "qtype": "gap",
+        "audio": "audio/t4-2.mp3",
+        "prompt": "Dr Lane may say that their ____ is too narrow.",
+        "transcript": "Dr Lane may say that their sample is too narrow.",
+        "accepted": [
+          "sample"
+        ],
+        "forms": [
+          "samples"
+        ],
+        "confusables": [
+          "example",
+          "simple"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "tom",
+            "text": "How about our own survey?",
+            "start": 19.83,
+            "end": 21.43
+          },
+          {
+            "who": "priya",
+            "text": "Well, thirty-two people answered. The number's fine, but nearly all of them are students.",
+            "start": 21.78,
+            "end": 26.5
+          },
+          {
+            "who": "tom",
+            "text": "Hmm. So Doctor Lane will say our {sample} is too narrow.",
+            "start": 26.85,
+            "end": 30.26
+          },
+          {
+            "who": "priya",
+            "text": "I think so. We need some older people as well.",
+            "start": 30.61,
+            "end": 33.17
+          }
+        ]
+      },
+      {
+        "id": "t4-3",
+        "part": 3,
+        "qtype": "gap",
+        "audio": "audio/t4-3.mp3",
+        "prompt": "Many people forget the food at the back of the ____.",
+        "transcript": "Many people forget the food at the back of the refrigerator.",
+        "accepted": [
+          "refrigerator"
+        ],
+        "forms": [
+          "refrigerators"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "tom",
+            "text": "I could ask my parents and their friends by Friday.",
+            "start": 34.72,
+            "end": 37.98
+          },
+          {
+            "who": "priya",
+            "text": "Perfect. What did you think of the answers so far?",
+            "start": 38.33,
+            "end": 40.87
+          },
+          {
+            "who": "tom",
+            "text": "I expected people to blame the price, or a lack of time. But most of them just forget what's at the back of the {refrigerator}.",
+            "start": 41.22,
+            "end": 48.94
+          }
+        ]
+      },
+      {
+        "id": "t4-4",
+        "part": 3,
+        "qtype": "gap",
+        "audio": "audio/t4-4.mp3",
+        "prompt": "Priya wants to take out the ____.",
+        "transcript": "Priya wants to take out the definitions.",
+        "accepted": [
+          "definitions"
+        ],
+        "forms": [
+          "definition"
+        ],
+        "confusables": [
+          "introduction"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "priya",
+            "text": "Yes, that surprised me too. Now, your slides. They look good, but there's too much text.",
+            "start": 50.49,
+            "end": 55.02
+          },
+          {
+            "who": "tom",
+            "text": "I know. I was going to cut the introduction.",
+            "start": 55.37,
+            "end": 58.1
+          },
+          {
+            "who": "priya",
+            "text": "No, keep that. I'd take out the {definitions}. Everybody knows what waste means.",
+            "start": 58.45,
+            "end": 63.1
+          }
+        ]
+      },
+      {
+        "id": "t4-5",
+        "part": 3,
+        "qtype": "gap",
+        "audio": "audio/t4-5.mp3",
+        "prompt": "They will finish the presentation with a ____.",
+        "transcript": "They will finish the presentation with a recipe.",
+        "accepted": [
+          "recipe"
+        ],
+        "forms": [
+          "recipes"
+        ],
+        "confusables": [
+          "receipt"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "tom",
+            "text": "Fair enough. And how do we finish? With some advice?",
+            "start": 64.65,
+            "end": 68.04
+          },
+          {
+            "who": "priya",
+            "text": "Advice can sound a bit like a lesson. Why don't we show them a {recipe} that uses up old vegetables?",
+            "start": 68.39,
+            "end": 74.02
+          },
+          {
+            "who": "tom",
+            "text": "I love that. Something they can actually do.",
+            "start": 74.37,
+            "end": 77.17
+          }
+        ]
+      },
+      {
+        "id": "t4-6",
+        "part": 3,
+        "qtype": "gap",
+        "audio": "audio/t4-6.mp3",
+        "prompt": "Last time, they lost marks because of their ____.",
+        "transcript": "Last time, they lost marks because of their references.",
+        "accepted": [
+          "references"
+        ],
+        "forms": [
+          "reference"
+        ],
+        "confusables": [
+          "timing"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "priya",
+            "text": "One more thing. Remember why we lost marks last time?",
+            "start": 78.72,
+            "end": 81.68
+          },
+          {
+            "who": "tom",
+            "text": "Because we talked for too long?",
+            "start": 82.03,
+            "end": 83.68
+          },
+          {
+            "who": "priya",
+            "text": "No, the timing was fine. It was the {references}. Half of them had no dates.",
+            "start": 84.03,
+            "end": 88.59
+          },
+          {
+            "who": "tom",
+            "text": "Right. I'll check every single one tonight.",
+            "start": 88.94,
+            "end": 91.67
+          }
+        ]
+      }
+    ],
+    "rest": 1.0
+  },
+  {
+    "id": "t5",
+    "number": 5,
+    "part": 4,
+    "title": "Why cities are hot",
+    "scene": "地理課，教授講城市為什麼比鄉下熱。",
+    "cast": [
+      {
+        "id": "speaker",
+        "name": "Lecturer",
+        "role": "",
+        "voice": "bm_george",
+        "accent": "en-GB",
+        "speed": 1.13,
+        "phone": false
+      }
+    ],
+    "audio": "audio/t5.mp3",
+    "items": [
+      {
+        "id": "t5-1",
+        "part": 4,
+        "qtype": "gap",
+        "audio": "audio/t5-1.mp3",
+        "prompt": "Asphalt and ____ store the sun's heat during the day.",
+        "transcript": "Asphalt and concrete store the sun's heat during the day.",
+        "accepted": [
+          "concrete"
+        ],
+        "forms": [],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "speaker",
+            "text": "If you travel from the countryside into a large city on a summer evening, you'll probably notice that the air gets warmer.",
+            "start": 0.25,
+            "end": 7.33
+          },
+          {
+            "who": "speaker",
+            "text": "Many people assume that the main reason is traffic.",
+            "start": 7.68,
+            "end": 10.99
+          },
+          {
+            "who": "speaker",
+            "text": "Vehicles do give off heat, of course, but the materials we build with matter more.",
+            "start": 11.34,
+            "end": 15.82
+          },
+          {
+            "who": "speaker",
+            "text": "Asphalt and {concrete} take in the sun's energy all day, and they let it go slowly after dark.",
+            "start": 16.17,
+            "end": 21.89
+          }
+        ]
+      },
+      {
+        "id": "t5-2",
+        "part": 4,
+        "qtype": "gap",
+        "audio": "audio/t5-2.mp3",
+        "prompt": "The difference is usually greatest a few hours after ____.",
+        "transcript": "The difference is usually greatest a few hours after sunset.",
+        "accepted": [
+          "sunset"
+        ],
+        "forms": [],
+        "confusables": [
+          "sunrise",
+          "midday"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "speaker",
+            "text": "That explains something which surprises a lot of students.",
+            "start": 23.04,
+            "end": 26.36
+          },
+          {
+            "who": "speaker",
+            "text": "The difference between the city and the countryside isn't usually greatest at midday, when the sun is strongest.",
+            "start": 26.71,
+            "end": 32.86
+          },
+          {
+            "who": "speaker",
+            "text": "It's greatest a few hours after {sunset}, when the fields have cooled down and the streets haven't.",
+            "start": 33.21,
+            "end": 38.67
+          }
+        ]
+      },
+      {
+        "id": "t5-3",
+        "part": 4,
+        "qtype": "gap",
+        "audio": "audio/t5-3.mp3",
+        "prompt": "Trees cool the air by releasing water through their ____.",
+        "transcript": "Trees cool the air by releasing water through their leaves.",
+        "accepted": [
+          "leaves"
+        ],
+        "forms": [
+          "leaf"
+        ],
+        "confusables": [
+          "lives"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "speaker",
+            "text": "The second reason is a lack of plants.",
+            "start": 39.82,
+            "end": 42.19
+          },
+          {
+            "who": "speaker",
+            "text": "Trees give us shade, but they do something else as well.",
+            "start": 42.54,
+            "end": 45.78
+          },
+          {
+            "who": "speaker",
+            "text": "They release water through their {leaves}, and as that water evaporates, it cools the air around them.",
+            "start": 46.13,
+            "end": 51.78
+          }
+        ]
+      },
+      {
+        "id": "t5-4",
+        "part": 4,
+        "qtype": "gap",
+        "audio": "audio/t5-4.mp3",
+        "prompt": "Tall buildings block the ____ that would carry heat away.",
+        "transcript": "Tall buildings block the breeze that would carry heat away.",
+        "accepted": [
+          "breeze"
+        ],
+        "forms": [
+          "breezes"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "speaker",
+            "text": "The shape of a city plays a part, too.",
+            "start": 52.93,
+            "end": 55.3
+          },
+          {
+            "who": "speaker",
+            "text": "Where tall buildings stand close together, heat is trapped between them, and the {breeze} that would normally carry it away is blocked.",
+            "start": 55.65,
+            "end": 62.71
+          }
+        ]
+      },
+      {
+        "id": "t5-5",
+        "part": 4,
+        "qtype": "gap",
+        "audio": "audio/t5-5.mp3",
+        "prompt": "In hot weather, cities use more ____.",
+        "transcript": "In hot weather, cities use more electricity.",
+        "accepted": [
+          "electricity"
+        ],
+        "forms": [
+          "electric",
+          "electrical"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "speaker",
+            "text": "Does any of this matter? It does.",
+            "start": 63.86,
+            "end": 65.87
+          },
+          {
+            "who": "speaker",
+            "text": "Hot nights are hard on older people, because the body needs cooler hours to recover.",
+            "start": 66.22,
+            "end": 71.0
+          },
+          {
+            "who": "speaker",
+            "text": "Cities also use more {electricity}, since everyone turns on the air conditioning, and that sends even more warm air into the street.",
+            "start": 71.35,
+            "end": 79.3
+          }
+        ]
+      },
+      {
+        "id": "t5-6",
+        "part": 4,
+        "qtype": "gap",
+        "audio": "audio/t5-6.mp3",
+        "prompt": "A quick solution is to change the ____ of roofs.",
+        "transcript": "A quick solution is to change the colour of roofs.",
+        "accepted": [
+          "colour"
+        ],
+        "forms": [
+          "colours"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "speaker",
+            "text": "So, what can be done? Planting trees helps, but trees need years to grow.",
+            "start": 80.45,
+            "end": 84.83
+          },
+          {
+            "who": "speaker",
+            "text": "A much quicker step is to change the {colour} of our roofs.",
+            "start": 85.18,
+            "end": 88.59
+          },
+          {
+            "who": "speaker",
+            "text": "A white roof reflects far more sunlight than a dark one. Next week, we'll compare the costs.",
+            "start": 88.94,
+            "end": 94.51
+          }
+        ]
+      }
+    ],
+    "rest": 0.6
+  },
+  {
+    "id": "t6",
+    "number": 6,
+    "part": 4,
+    "title": "How we forget",
+    "scene": "心理系的課，講人怎麼忘記，以及怎麼複習比較好。",
+    "cast": [
+      {
+        "id": "speaker",
+        "name": "Lecturer",
+        "role": "",
+        "voice": "bf_emma",
+        "accent": "en-GB",
+        "speed": 1.06,
+        "phone": false
+      }
+    ],
+    "audio": "audio/t6.mp3",
+    "items": [
+      {
+        "id": "t6-1",
+        "part": 4,
+        "qtype": "gap",
+        "audio": "audio/t6-1.mp3",
+        "prompt": "In his experiments, Ebbinghaus was the only ____.",
+        "transcript": "In his experiments, Ebbinghaus was the only volunteer.",
+        "accepted": [
+          "volunteer"
+        ],
+        "forms": [
+          "volunteers",
+          "voluntary"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "speaker",
+            "text": "This morning we're going to talk about forgetting.",
+            "start": 0.25,
+            "end": 2.55
+          },
+          {
+            "who": "speaker",
+            "text": "Much of what we know about it began with one man, Hermann Ebbinghaus, a German psychologist who published his work in eighteen eighty-five.",
+            "start": 2.9,
+            "end": 10.07
+          },
+          {
+            "who": "speaker",
+            "text": "He had no team and very little equipment.",
+            "start": 10.42,
+            "end": 12.66
+          },
+          {
+            "who": "speaker",
+            "text": "In fact, he had only one {volunteer}, and that was himself.",
+            "start": 13.01,
+            "end": 16.11
+          }
+        ]
+      },
+      {
+        "id": "t6-2",
+        "part": 4,
+        "qtype": "gap",
+        "audio": "audio/t6-2.mp3",
+        "prompt": "He did not use real words because they have ____.",
+        "transcript": "He did not use real words because they have meanings.",
+        "accepted": [
+          "meanings",
+          "meaning"
+        ],
+        "forms": [
+          "mean",
+          "means"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "speaker",
+            "text": "To test his memory fairly, he couldn't use ordinary words.",
+            "start": 16.86,
+            "end": 19.97
+          },
+          {
+            "who": "speaker",
+            "text": "Words have {meanings}, and anything that means something to you is easier to remember.",
+            "start": 20.32,
+            "end": 24.37
+          },
+          {
+            "who": "speaker",
+            "text": "So he made up more than two thousand short syllables that meant nothing at all.",
+            "start": 24.72,
+            "end": 28.65
+          }
+        ]
+      },
+      {
+        "id": "t6-3",
+        "part": 4,
+        "qtype": "gap",
+        "audio": "audio/t6-3.mp3",
+        "prompt": "After a fast start, forgetting becomes more ____.",
+        "transcript": "After a fast start, forgetting becomes more gradual.",
+        "accepted": [
+          "gradual"
+        ],
+        "forms": [
+          "gradually"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "speaker",
+            "text": "He learned lists of these syllables, waited, and then checked how much was left.",
+            "start": 29.4,
+            "end": 33.39
+          },
+          {
+            "who": "speaker",
+            "text": "What he found was that we forget very quickly at first. More than half was gone within an hour.",
+            "start": 33.74,
+            "end": 38.56
+          },
+          {
+            "who": "speaker",
+            "text": "After that, though, the loss became much more {gradual}.",
+            "start": 38.91,
+            "end": 41.49
+          }
+        ]
+      },
+      {
+        "id": "t6-4",
+        "part": 4,
+        "qtype": "gap",
+        "audio": "audio/t6-4.mp3",
+        "prompt": "The spacing effect is found in subjects from vocabulary to ____.",
+        "transcript": "The spacing effect is found in subjects from vocabulary to mathematics.",
+        "accepted": [
+          "mathematics"
+        ],
+        "forms": [
+          "mathematical",
+          "maths",
+          "math"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "speaker",
+            "text": "Now, here's the useful part.",
+            "start": 42.24,
+            "end": 43.97
+          },
+          {
+            "who": "speaker",
+            "text": "If you have an hour to study something, it's better to divide that hour over several days than to use it all at once.",
+            "start": 44.32,
+            "end": 50.08
+          },
+          {
+            "who": "speaker",
+            "text": "We call this the spacing effect, and it's been found in subjects from vocabulary to {mathematics}.",
+            "start": 50.43,
+            "end": 55.53
+          }
+        ]
+      },
+      {
+        "id": "t6-5",
+        "part": 4,
+        "qtype": "gap",
+        "audio": "audio/t6-5.mp3",
+        "prompt": "Many students avoid spacing because it does not feel ____.",
+        "transcript": "Many students avoid spacing because it does not feel effective.",
+        "accepted": [
+          "effective"
+        ],
+        "forms": [
+          "effect",
+          "effectively"
+        ],
+        "confusables": [
+          "affective"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "speaker",
+            "text": "So why doesn't everybody study like this?",
+            "start": 56.28,
+            "end": 58.47
+          },
+          {
+            "who": "speaker",
+            "text": "One reason is that it doesn't feel {effective}.",
+            "start": 58.82,
+            "end": 61.09
+          },
+          {
+            "who": "speaker",
+            "text": "When you read the same page five times in one evening, it becomes easy, and you mistake that easy feeling for learning.",
+            "start": 61.44,
+            "end": 67.69
+          }
+        ]
+      },
+      {
+        "id": "t6-6",
+        "part": 4,
+        "qtype": "gap",
+        "audio": "audio/t6-6.mp3",
+        "prompt": "When you test yourself, your ____ show you what to practise.",
+        "transcript": "When you test yourself, your mistakes show you what to practise.",
+        "accepted": [
+          "mistakes"
+        ],
+        "forms": [
+          "mistake"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "speaker",
+            "text": "What should you do, then?",
+            "start": 68.44,
+            "end": 69.67
+          },
+          {
+            "who": "speaker",
+            "text": "Come back to the material just as you're beginning to forget it, and don't only read it again. Close the book and test yourself.",
+            "start": 70.02,
+            "end": 76.49
+          },
+          {
+            "who": "speaker",
+            "text": "It's harder, and you'll make {mistakes}, but each one shows you what to practise next.",
+            "start": 76.84,
+            "end": 80.91
+          }
+        ]
+      }
+    ],
+    "rest": 0.2
+  }
+]

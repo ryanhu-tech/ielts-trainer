@@ -5,6 +5,7 @@
 - **每天一小份**：首頁一次只排一關，5 到 15 分鐘（自行估計）；一集分 5 天做完。
 - **連續劇 3 集，每集四關**：聽（5 段填空）、讀（一篇長文分前後兩次）、說（準備 1 分鐘、說 2 分鐘）、寫（一段 80 字）。
 - **閱讀測驗 3 篇，共 40 題**：約 2,300 字，由簡單到難，題型有是非、配對標題、選擇、填空和配對句尾。平常分兩次做，各 10 分鐘；也可以整篇計時 20 分鐘。做到一半會保存。難度是自行估計，不換算級分。
+- **連續聽 6 段**：一段錄音填 6 格，只播一次，逐段加快。答案多是容易拼錯的字；對完可以看字重聽，並調快慢。
 - **單句聽寫 30 題**：錯的會排進複習。
 - 口說只分析停頓，寫作只抓固定規則的小錯；文法和內容要另外請人或 AI 批改。
 - 四關都做完後，貼上同伴的代碼就能開下一集，沒有同伴則 2 天後自動開。
@@ -28,11 +29,13 @@ npm run e2e          # 先 build；需要 npx playwright install chromium-headle
 
 `ENGINE=webkit npm run e2e` 用 Safari 引擎模擬 iPhone 跑同一套測試；`BROWSER_PATH` 可指定瀏覽器執行檔。
 
+iPhone 引擎在 WSL 需要一個啟動檔補上函式庫路徑，這台放在 `~/.cache/ielts-webkit/webkit.sh`。
+
 WSL 缺少瀏覽器的系統函式庫又不想用 sudo 時，可用 conda-forge 裝在獨立環境，再設定 `LD_LIBRARY_PATH` 執行 `npm run e2e`。
 
 ## 題目與音檔
 
-題目在 `public/items.json`，全部是原創句子，不收錄官方或出版社的題目。
+題目在 `public/items.json`、`public/episodes.json` 和 `public/tracks.json`，全部是原創句子，不收錄官方或出版社的題目。
 
 出題時：
 
@@ -53,7 +56,7 @@ curl -fL -o ~/.cache/ielts-tts/voices-v1.0.bin $B/voices-v1.0.bin
 
 conda run -n ielts-tts python tools/make_audio.py          # 全部
 conda run -n ielts-tts python tools/make_audio.py m1-001   # 指定題目
-conda run -n ielts-tts python tools/make_episode.py ep2    # 指定集數的故事與口說示範，音效也在這裡合成；不寫就全部重做
+conda run -n ielts-tts python tools/make_episode.py ep2 t1 # 指定集數（故事與口說示範）或連續聽的段落，音效也在這裡合成；不寫就全部重做
 conda run -n ielts-tts python tools/check_audio.py         # 語音辨識回聽，答案字沒聽到會標 CHECK
 ```
 

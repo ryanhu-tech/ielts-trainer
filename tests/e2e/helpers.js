@@ -3,6 +3,7 @@ import { expect } from "@playwright/test";
 
 export const items = JSON.parse(readFileSync("public/items.json", "utf8"));
 export const episodes = JSON.parse(readFileSync("public/episodes.json", "utf8"));
+export const tracks = JSON.parse(readFileSync("public/tracks.json", "utf8"));
 export const shots = "test-results/shots";
 
 // 0.15 s of silence, so tests do not wait for real speech

@@ -30,8 +30,9 @@ def words(text: str) -> str:
 
 def main() -> None:
     items = json.loads((ROOT / "public/items.json").read_text(encoding="utf-8"))
-    for episode in json.loads((ROOT / "public/episodes.json").read_text(encoding="utf-8")):
-        items += episode["items"]
+    for file in ("episodes.json", "tracks.json"):
+        for series in json.loads((ROOT / "public" / file).read_text(encoding="utf-8")):
+            items += series["items"]
     model = WhisperModel("small.en", device="cpu", compute_type="int8")
     wanted = set(sys.argv[1:])
     for item in items:

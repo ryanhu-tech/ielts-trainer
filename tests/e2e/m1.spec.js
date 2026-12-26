@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
 import { chromium, devices, expect, test } from "@playwright/test";
-import { episodes, fill, items, listen, openApp, put, right, rows, shots } from "./helpers.js";
+import { episodes, fill, items, listen, openApp, put, right, rows, shots, tracks } from "./helpers.js";
 
 const [episode] = episodes;
 test.describe("practice", () => {
@@ -77,7 +77,7 @@ test.describe("practice", () => {
     await expect(page.locator("#score")).toHaveText("5 題，第一次就答對 2 題");
     await expect(page.locator(".missed li")).toHaveCount(3);
     await page.locator("#finish").click();
-    await expect(page.getByRole("heading", { name: "今天做完了" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "單句做完了" })).toBeVisible();
     await expect(page.locator("#more")).toContainText("5 題新的");
 
     const errors = await rows(page, "error");
@@ -449,7 +449,7 @@ test("every clip is served and decodes", async ({ page }) => {
     const res = await fetch(u);
     const ctx = new OfflineAudioContext(1, 1, 24000);
     return res.ok ? (await ctx.decodeAudioData(await res.arrayBuffer())).duration : 0;
-  })), [...items, ...episodes.flatMap(e => [...e.items, e.speak, e])].map(i => i.audio));
+  })), [...items, ...tracks.flatMap(t => [...t.items, t]), ...episodes.flatMap(e => [...e.items, e.speak, e])].map(i => i.audio));
   for (const s of seconds) expect(s).toBeGreaterThan(2);
   expect(seconds.at(-1)).toBeGreaterThan(episodes.at(-1).items.at(-1).lines.at(-1).end);
 });

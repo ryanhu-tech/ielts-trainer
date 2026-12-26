@@ -1,8 +1,12 @@
 const ROWS = ["1234567890", "qwertyuiop", "asdfghjkl", "zxcvbnm'-"];
 
 // On-page keyboard: the system keyboard and its suggestion bar never open
-export function mountKeyboard(root: HTMLElement, input: HTMLInputElement): void {
+// `current` is asked on every key, so one keyboard can serve many gaps.
+// `next` adds a key that moves on to the next gap.
+export function mountKeyboard(root: HTMLElement, current: () => HTMLInputElement, next?: () => void): void {
   const press = (key: string) => {
+    const input = current();
+    if (key === "next") return next!();
     if (input.disabled) return;
     const start = input.selectionStart ?? input.value.length;
     const end = input.selectionEnd ?? start;
@@ -30,6 +34,7 @@ export function mountKeyboard(root: HTMLElement, input: HTMLInputElement): void 
     root.append(row);
   }
   const last = document.createElement("div");
-  last.append(key("."), key("/"), key(":"), key(" ", "空格", true), key("back", "刪除", true));
+  if (next) last.append(key(" ", "空格", true), key("back", "刪除", true), key("next", "下一格", true));
+  else last.append(key("."), key("/"), key(":"), key(" ", "空格", true), key("back", "刪除", true));
   root.append(last);
 }
