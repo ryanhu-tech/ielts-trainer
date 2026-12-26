@@ -2,6 +2,7 @@ import { connectParts } from "./connect";
 import { message as reason, h, toast } from "./dom";
 import { type Face, face, type Mood } from "./face";
 import { type Advice, advise, type Events, type Fix, forgetKey, gemini, type Partner, savedKey, type Topic } from "./gemini";
+import { LOOKS, nextLook, savedLook, useLook } from "./looks";
 import { type Fluency, fluency } from "./pauses";
 import { finish, frame, spoken } from "./skills";
 import { endOfTurn, HEAR_RATE, join, loudness, resampler, toWav } from "./sound";
@@ -75,6 +76,7 @@ export function talkScreen({ talks, past, save, done }: Options): HTMLElement {
         h("ul", { class: "points", lang: "en" }, ...before.map(f => h("li", {}, f.better)))),
       key ? h("button", { id: "begin", class: "primary", type: "button", onclick: () => void begin(topic, key) }, "開始對話")
         : h("button", { id: "trial", class: "primary", type: "button", onclick: () => void begin(trialTopic(), null) }, "開始試玩，不用設定"),
+      h("button", { id: "other-look", type: "button", onclick: () => { useLook(nextLook(savedLook())); start(); } }, `換角色（現在是${LOOKS[savedLook()].name}）`),
       key && h("button", { id: "other-topic", type: "button", onclick: () => { at = (at + 1) % talks.topics.length; start(); } }, "換一個話題"),
       !key && h("p", {}, "試玩時她照順序問，聽不懂你說什麼。接上 Gemini 以後，她會聽懂並回應你，最後告訴你最該改的兩個地方。"),
       !key && h("button", { id: "connect", type: "button", onclick: connect }, "接上 Gemini"),

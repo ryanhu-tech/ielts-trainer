@@ -32,6 +32,12 @@ test("trial: six recorded questions, no key and no Google", async ({ page }) => 
   await page.locator("#open-talk").click();
   await fits(page);
   await shot(page, "1-start");
+  await expect(page.locator(".face")).toHaveAttribute("data-look", "elf");
+  for (const look of ["cat", "human", "elf", "cat"]) {
+    await page.locator("#other-look").click();
+    await expect(page.locator(".face")).toHaveAttribute("data-look", look);
+    await shot(page, `1-${look}`);
+  }
   await page.locator("#trial").click();
   await page.locator("#captions").click();
   await expect(page.locator("#caption")).toContainText("What do you like most about the area");
