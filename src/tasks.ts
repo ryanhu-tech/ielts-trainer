@@ -1,6 +1,6 @@
 import type { StoredRow } from "./db";
 import type { Episode } from "./episode";
-import type { Fix } from "./gemini";
+import type { Fix, Review } from "./gemini";
 import { grade } from "./grade";
 import { addDays } from "./schedule";
 import { type Attempt, type ErrorRecord, taipeiDay } from "./session";
@@ -44,6 +44,7 @@ export interface TaskRow extends StoredRow {
   pauses?: number;
   longest?: number;
   fixes?: Fix[];              // conversation
+  review?: Review;            // writing
 }
 
 export const taskRows = (rows: StoredRow[]) => rows.filter((r): r is TaskRow => r.milestone === "task");

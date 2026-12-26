@@ -1,3 +1,4 @@
+import { band } from "./gemini";
 import { type Backup, merge, readBackup, toBackup } from "./backup";
 import { practice, save } from "./db";
 import { attempt as guarded, h, monthDay, toast } from "./dom";
@@ -86,7 +87,7 @@ export function recordsScreen({ data, keyboard, setKeyboard, reload, status }: O
         h("dt", {}, "說"), h("dd", {}, `${of("speak").length} 次，共 ${Math.round(sum(of("speak"), "seconds") / 60)} 分鐘`),
         h("dt", {}, "寫"), h("dd", {}, `${essays.length} 篇，共 ${essays.reduce((n, t) => n + countWords(t.input), 0)} 字`)),
       ...essays.slice(-10).reverse().map(t => h("details", {},
-        h("summary", {}, `${monthDay(taipeiDay(t.createdAt))}寫的，${countWords(t.input)} 字`), h("p", { class: "essay", lang: "en" }, t.input)))),
+        h("summary", {}, `${monthDay(taipeiDay(t.createdAt))}寫的，${countWords(t.input)} 字${t.review ? `，約 ${band(t.review.scores).toFixed(1)} 分` : ""}`), h("p", { class: "essay", lang: "en" }, t.input)))),
     data.error.length > 0 && h("section", { class: "block" },
       h("h2", {}, `還沒修好的錯 ${open.length} 個${fixed > 0 ? `，已修好 ${fixed} 個` : ""}`),
       h("ul", { id: "errors", class: "missed" }, ...open.map(e => h("li", {},

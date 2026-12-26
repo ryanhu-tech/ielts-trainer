@@ -232,3 +232,5 @@ audio { width: 100%; }
 .fixes small { display: block; color: var(--soft); }
 .fixes .better b { background: var(--marker); padding: .1em .2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .file input#key { padding: 0 .75rem; border: 2px solid var(--ink); border-radius: 10px; }
+.estimate { font-size: 1.35rem; font-weight: 800; }
+.estimate b { font-size: 2.6rem; line-height: 1; }

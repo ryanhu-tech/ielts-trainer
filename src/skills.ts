@@ -1,6 +1,8 @@
 import { countWords, slips } from "./checks";
+import { connectParts } from "./connect";
 import { attempt as guarded, h, message, toast } from "./dom";
 import type { Episode } from "./episode";
+import { band, CRITERIA, type Criterion, mark, type Review, savedKey } from "./gemini";
 import { type Fluency, fluency } from "./pauses";
 import { loadAudio } from "./practice";
 import { newTask, type TaskRow } from "./tasks";
@@ -196,6 +198,8 @@ export function writeScreen({ ep, past, save, done }: Options): HTMLElement {
   const { root, draw } = frame(`第 ${ep.number} 集，寫`, done);
   const DRAFT = `ielts-trainer-draft-${ep.id}`;
   let text = localStorage.getItem(DRAFT) ?? past.at(-1)?.input ?? "";
+  // The latest version that was marked; what to compare the next one with
+  let marked = [...past].reverse().find(p => p.review)?.review ?? null;
   const task = () => h("div", { class: "notice", lang: "en" }, h("p", {}, h("b", {}, topic)), h("p", {}, instruction));
 
   function edit(): void {
@@ -205,14 +209,15 @@ export function writeScreen({ ep, past, save, done }: Options): HTMLElement {
     box.value = text;
     const send = h("button", { id: "send", class: "primary", type: "button", onclick: guarded("存檔", async () => {
       send.disabled = true;
+      const row = newTask(ep, "write", { input: text, seconds: Math.round((performance.now() - from) / 1000) });
       try {
-        await save(newTask(ep, "write", { input: text, seconds: Math.round((performance.now() - from) / 1000) }));
+        await save(row);
       } catch (err) {
         send.disabled = false;
         throw err;
       }
       localStorage.removeItem(DRAFT);
-      result();
+      result(row);
     }) }, "寫好了");
     const update = () => {
       const n = countWords(text);
@@ -222,22 +227,59 @@ export function writeScreen({ ep, past, save, done }: Options): HTMLElement {
     box.addEventListener("input", () => { text = box.value; localStorage.setItem(DRAFT, text); update(); });
     update();
     draw(h("h1", {}, `寫一段 ${min} 字`), task(),
+      marked && h("details", { id: "last-review", open: true }, h("summary", {}, `上一版約 ${band(marked.scores).toFixed(1)} 分，這次要改`),
+        h("ul", { class: "points" }, h("li", {}, marked.idea), ...marked.fixes.map(f => h("li", {}, h("b", { lang: "en" }, f.said), h("br"), f.why)))),
       h("details", {}, h("summary", {}, "不知道怎麼開始"), h("ol", { class: "points" }, ...tips.map(t => h("li", {}, t)))),
       box, count, send, h("p", {}, `草稿會自動保存，隨時可以離開。滿 ${ENOUGH} 字就能交。用電腦打字更接近考試。`));
   }
 
-  function result(): void {
-    const found = slips(text), n = countWords(text);
+  function result(row: TaskRow): void {
+    const found = slips(row.input), n = countWords(row.input), key = savedKey(), before = marked;
+    const report = h("section", { id: "review", class: "advice", role: "status" });
+    const ask = async () => {
+      report.replaceChildren(h("p", {}, "Gemini 正在看你的文章，請等一下。"));
+      try {
+        const got = await mark(key!, ep.write, row.input);
+        row.review = marked = got;
+        // Kept even when the learner has left this page while waiting
+        try { await save(row); } catch (err) { toast(`存檔失敗：${message(err)}`); }
+        report.replaceChildren(...reviewParts(got, before));
+      } catch (err) {
+        report.replaceChildren(h("p", {}, message(err)), h("button", { id: "retry-review", class: "primary", type: "button", onclick: () => void ask() }, "再試一次"));
+      }
+    };
+    if (key) report.append(h("button", { id: "mark", class: "primary", type: "button", onclick: () => void ask() }, "請 Gemini 批改"),
+      h("p", {}, "會給估計分數、最該改的兩句，和內容怎麼寫更好。文章會傳給 Google。"));
     draw(h("h1", { id: "score" }, `寫了 ${n} 字`),
       found.length > 0 ? h("h2", {}, `先改這 ${found.length} 個小地方`) : h("p", {}, "沒抓到大小寫、標點這類小錯。"),
       found.length > 0 ? h("ul", { id: "slips", class: "missed" }, ...found.map(s => h("li", {}, h("b", { lang: "en" }, s.found), h("span", {}, s.fix)))) : null,
-      h("p", {}, "這裡只能抓固定規則的錯，看不出文法和內容好不好。複製下面的文字，貼給 Duet 或其他 AI 批改。"),
-      h("button", { id: "copy", class: "primary", type: "button", onclick: guarded("複製", () => copy(review(ep, text))) }, "複製，拿去批改"),
+      key ? report : h("div", { class: "notice" }, h("h2", {}, "想知道大概幾分嗎？"),
+        h("p", {}, "上面只抓得到固定規則的小錯。接上 Gemini 後，這裡會直接給估計分數和修改建議。"),
+        h("button", { id: "connect", class: "primary", type: "button", onclick: () => draw(...connectParts(() => result(row), () => result(row))) }, "接上 Gemini")),
       h("button", { id: "edit", type: "button", onclick: edit }, "改一改再交一次"),
+      h("button", { id: "copy", type: "button", onclick: guarded("複製", () => copy(review(ep, row.input))) }, "複製，拿去別的地方批改"),
       h("details", { id: "sample" }, h("summary", {}, "看示範"), h("p", { class: "passage", lang: "en" }, sample)),
       finish(done));
   }
 
   edit();
   return root;
+}
+
+function reviewParts({ scores, good, idea, fixes, small }: Review, before: Review | null): (Node | string)[] {
+  const now = band(scores), then = before && band(before.scores);
+  return [
+    h("p", { id: "band", class: "estimate" }, "約 ", h("b", {}, now.toFixed(1)), " 分"),
+    ...(then === null ? [] : [h("p", { id: "change" }, then === now ? `和上一版一樣，都是約 ${now.toFixed(1)} 分。` : `上一版約 ${then.toFixed(1)} 分。`)]),
+    h("dl", { class: "status" }, ...(Object.keys(CRITERIA) as Criterion[]).flatMap(c => [h("dt", {}, CRITERIA[c]), h("dd", {}, scores[c].toFixed(1))])),
+    h("p", { class: "tag" }, "這是 AI 的估計，不是正式分數。只看一段文字，同一篇重批也可能差一些，拿來看哪一項最弱就好。"),
+    ...(good ? [h("p", {}, h("b", {}, "做得好："), good)] : []),
+    h("h2", {}, "內容怎麼寫更好"), h("p", { id: "idea" }, idea),
+    ...(fixes.length === 0 ? [] : [h("h2", {}, fixes.length === 1 ? "最該改的一句" : "最該改的兩句"),
+      h("ol", { class: "fixes" }, ...fixes.map(f => h("li", {},
+        h("p", {}, h("small", {}, "你寫的"), h("span", { lang: "en" }, f.said)), h("p", {}, f.why),
+        h("details", {}, h("summary", {}, "先自己改，再看改法"), h("p", { class: "better" }, h("b", { lang: "en" }, f.better))))))]),
+    ...(small.length === 0 ? [] : [h("h2", {}, "其他小錯"),
+      h("ul", { id: "small", class: "missed", lang: "en" }, ...small.map(f => h("li", {}, h("s", {}, f.said), h("b", {}, f.better))))]),
+  ];
 }
