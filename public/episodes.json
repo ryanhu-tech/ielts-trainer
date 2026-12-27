@@ -1598,9 +1598,7 @@
         "forms": [
           "envelopes"
         ],
-        "confusables": [
-          "envelop"
-        ],
+        "confusables": [],
         "maxWords": 1,
         "source": "original",
         "contentVersion": 1,
