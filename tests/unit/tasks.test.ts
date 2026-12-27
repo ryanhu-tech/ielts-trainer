@@ -23,13 +23,15 @@ test("every episode has complete material for the four skills", () => {
   });
 });
 
-test("the three passages together have the shape of a real reading test", () => {
-  const reads = episodes.slice(0, 3).map(e => e.read);
-  const words = reads.reduce((n, r) => n + countWords(r.paragraphs.join(" ")), 0);
-  expect(words).toBeGreaterThanOrEqual(2150);
-  expect(words).toBeLessThanOrEqual(2750);
-  expect(reads.map(r => questionsOf(r).length)).toEqual([13, 13, 14]);
-  expect(reads.map(r => r.first)).toEqual([1, 14, 27]);
+test("each set of three passages has the shape of a real reading test", () => {
+  for (let n = 0; n + 3 <= episodes.length; n += 3) {
+    const reads = episodes.slice(n, n + 3).map(e => e.read);
+    const words = reads.reduce((sum, r) => sum + countWords(r.paragraphs.join(" ")), 0);
+    expect(words).toBeGreaterThanOrEqual(2150);
+    expect(words).toBeLessThanOrEqual(2750);
+    expect(reads.map(r => questionsOf(r).length)).toEqual([13, 13, 14]);
+    expect(reads.map(r => r.first)).toEqual([1, 14, 27]);
+  }
 });
 
 test("every reading question can be answered from its passage", () => {

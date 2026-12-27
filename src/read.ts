@@ -123,7 +123,7 @@ export function readScreen({ ep, save, done, half }: Options & { half?: 1 | 2 })
       if (g.kind === "pick") return [label, buttons(n, g.scale!, g.scale!, "three")];
       if (g.kind === "choice") return [label, buttons(n, q.options!.map((_, i) => letter(i)), q.options!.map((o, i) => `${letter(i)}. ${o}`), "four")];
       const pick = h("select", { "aria-label": `第 ${first + n} 題` }, h("option", { value: "" }, "選一個"),
-        ...g.options!.map(([key, text]) => h("option", { value: key, selected: given[n] === key }, `${key}. ${text}`)));
+        ...g.options!.map(option => h("option", { value: option[0], selected: given[n] === option[0] }, named(option))));
       pick.addEventListener("change", () => change(n, pick.value));
       return [label, pick];
     };
@@ -139,8 +139,8 @@ export function readScreen({ ep, save, done, half }: Options & { half?: 1 | 2 })
       h("h2", {}, `Questions ${first + start}–${first + start + g.questions.length - 1}`), h("p", {}, g.lead),
       g.kind === "pick" && h("details", { lang: "zh-Hant" }, h("summary", {}, "三個選項怎麼分"),
         h("p", {}, `${g.scale![0]}：和原文意思相同。`), h("p", {}, `${g.scale![1]}：和原文意思相反。`), h("p", {}, "NOT GIVEN：原文沒說，不要用常識猜。")),
-      g.title ? h("h3", {}, g.title) : null,
-      g.options ? h("ul", { class: "choices" }, ...g.options.map(([key, text]) => h("li", {}, h("b", {}, key), text))) : null,
+      g.title && !g.options?.every(isParagraph) ? h("h3", {}, g.title) : null,
+      g.options && !g.options.every(isParagraph) ? h("ul", { class: "choices" }, ...g.options.map(([key, text]) => h("li", {}, h("b", {}, key), text))) : null,
       list);
   }
 
@@ -158,7 +158,7 @@ export function readScreen({ ep, save, done, half }: Options & { half?: 1 | 2 })
   const shown = (g: ReadingGroup, value: string) => {
     if (!value.trim()) return "空白";
     const option = g.options?.find(([key]) => key === value);
-    return option ? option.join(". ") : value;
+    return option ? named(option) : value;
   };
   const result = (correct: number) => {
     root.classList.remove("exam");
@@ -186,6 +186,10 @@ export function readScreen({ ep, save, done, half }: Options & { half?: 1 | 2 })
   body.append(h("div", { class: "swap" }, toText, toAsk), h("div", { class: "panes" }, textPane, askPane));
   return root;
 }
+
+// "Paragraph A" already says its letter, so it is not listed or lettered again
+const isParagraph = ([key, text]: [string, string]) => text === `Paragraph ${key}`;
+const named = (option: [string, string]) => isParagraph(option) ? option[1] : option.join(". ");
 
 const LEVEL = ["較簡單", "中等", "較難"]; // passages come in sets of three
 

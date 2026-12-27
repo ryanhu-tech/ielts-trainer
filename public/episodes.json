@@ -1959,5 +1959,1068 @@
       ],
       "sample": "In my view, people are short of time mainly because they waste their free hours. It is true that some jobs involve very long days. However, many people with ordinary working hours have the same complaint. The real problem is that small habits take more time than we notice. For example, I used to check my phone for a few minutes after dinner. When I measured this for a week, I discovered that it took almost two hours every evening. I now leave my phone in another room, and I have time to read again. Therefore, we should look at our habits before we blame our jobs."
     }
+  },
+  {
+    "id": "ep5",
+    "number": 5,
+    "series": "The Quiet House",
+    "title": "The Empty Chair",
+    "intro": "Maya 帶著那封信去醫院，Ruth 陪她一起去。她要問 Mr Pemberton 兩件事：電話裡的琴聲，還有 Whitby。",
+    "next": "星期二午夜，Mr Pemberton 要坐在鋼琴旁邊等。這一次，他聽得到嗎？",
+    "overPhone": false,
+    "cast": [
+      {
+        "id": "maya",
+        "name": "Maya",
+        "role": "找房子的學生",
+        "voice": "af_heart",
+        "accent": "en-US",
+        "speed": 1.0,
+        "phone": false
+      },
+      {
+        "id": "ruth",
+        "name": "Ruth",
+        "role": "每週來打掃的人",
+        "voice": "bf_emma",
+        "accent": "en-GB",
+        "speed": 0.96,
+        "phone": false
+      },
+      {
+        "id": "pemberton",
+        "name": "Mr Pemberton",
+        "role": "房東",
+        "voice": "bm_george",
+        "accent": "en-GB",
+        "speed": 0.94,
+        "phone": false
+      }
+    ],
+    "audio": "audio/ep5.mp3",
+    "items": [
+      {
+        "id": "ep5-1",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep5-1.mp3",
+        "prompt": "Mr Pemberton is now in ward ____.",
+        "transcript": "Mr Pemberton is now in ward 19.",
+        "accepted": [
+          "19"
+        ],
+        "forms": [],
+        "confusables": [
+          "90",
+          "12"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "ruth",
+            "text": "Here we are. He was in ward twelve at the weekend.",
+            "start": 0.25,
+            "end": 2.9
+          },
+          {
+            "who": "maya",
+            "text": "But there's nobody in that bed, Ruth.",
+            "start": 3.25,
+            "end": 5.17
+          },
+          {
+            "who": "ruth",
+            "text": "Oh, of course. They've moved him. It's ward {nineteen} now, next to the lift.",
+            "pause": 0.6,
+            "start": 5.77,
+            "end": 9.86
+          },
+          {
+            "who": "maya",
+            "text": "Before we go in, does he have a phone in there?",
+            "start": 10.21,
+            "end": 12.54
+          },
+          {
+            "who": "ruth",
+            "text": "There's one beside every bed. Why do you ask?",
+            "pause": 0.7,
+            "after": "note",
+            "start": 13.24,
+            "end": 15.78
+          }
+        ]
+      },
+      {
+        "id": "ep5-2",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep5-2.mp3",
+        "prompt": "Mr Pemberton was too ____ to tell Maya about the piano.",
+        "transcript": "Mr Pemberton was too embarrassed to tell Maya about the piano.",
+        "accepted": [
+          "embarrassed"
+        ],
+        "forms": [
+          "embarrass",
+          "embarrassing",
+          "embarrassment"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "Mr Pemberton? It's Maya. When I called about the room, you were already here, weren't you?",
+            "sound": "knock",
+            "start": 21.11,
+            "end": 25.93
+          },
+          {
+            "who": "pemberton",
+            "text": "I answered from this bed, my dear. I didn't want to lose a new student.",
+            "start": 26.28,
+            "end": 30.93
+          },
+          {
+            "who": "maya",
+            "text": "But I heard a piano on the phone. And you told me you didn't have one.",
+            "start": 31.28,
+            "end": 34.84
+          },
+          {
+            "who": "pemberton",
+            "text": "Everybody who lives there hears it. Everybody except me.",
+            "pause": 0.8,
+            "start": 35.64,
+            "end": 39.5
+          },
+          {
+            "who": "pemberton",
+            "text": "She was my wife, and I've never heard one note. I was too {embarrassed} to say so.",
+            "pause": 0.6,
+            "start": 40.1,
+            "end": 45.41
+          }
+        ]
+      },
+      {
+        "id": "ep5-3",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep5-3.mp3",
+        "prompt": "Eleanor gave her only concert in ____ 1974.",
+        "transcript": "Eleanor gave her only concert in August 1974.",
+        "accepted": [
+          "August"
+        ],
+        "forms": [],
+        "confusables": [
+          "April",
+          "autumn"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "Eleanor gave me a letter. It says, ask Edwin about Whitby.",
+            "start": 45.96,
+            "end": 49.55
+          },
+          {
+            "who": "pemberton",
+            "text": "Nobody has said that name to me for years. She gave a concert there. Just one, in her whole life.",
+            "pause": 1.2,
+            "start": 50.75,
+            "end": 57.36
+          },
+          {
+            "who": "maya",
+            "text": "When was that?",
+            "start": 57.71,
+            "end": 58.69
+          },
+          {
+            "who": "pemberton",
+            "text": "April, nineteen seventy-four. No, that's when she began to practise. The concert was in {August}.",
+            "start": 59.04,
+            "end": 65.7
+          },
+          {
+            "who": "maya",
+            "text": "Did she play well?",
+            "start": 66.05,
+            "end": 67.18
+          },
+          {
+            "who": "pemberton",
+            "text": "I don't know. I wasn't there.",
+            "pause": 0.9,
+            "after": "note",
+            "start": 68.08,
+            "end": 70.21
+          }
+        ]
+      },
+      {
+        "id": "ep5-4",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep5-4.mp3",
+        "prompt": "He missed the concert because a ____ was ill.",
+        "transcript": "He missed the concert because a colleague was ill.",
+        "accepted": [
+          "colleague"
+        ],
+        "forms": [
+          "colleagues"
+        ],
+        "confusables": [
+          "college"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "Why didn't you go?",
+            "start": 73.86,
+            "end": 74.95
+          },
+          {
+            "who": "pemberton",
+            "text": "I told her it was the trains. That wasn't true. A {colleague} was ill, and I stayed in the office to do his work.",
+            "pause": 0.7,
+            "start": 75.65,
+            "end": 82.97
+          },
+          {
+            "who": "maya",
+            "text": "And what did Eleanor do?",
+            "start": 83.32,
+            "end": 84.7
+          },
+          {
+            "who": "pemberton",
+            "text": "She kept a chair for me in the front row. She played for an hour and a half, and it was empty the whole time.",
+            "start": 85.05,
+            "end": 91.99
+          },
+          {
+            "who": "pemberton",
+            "text": "After that, she taught at home. She never played in public again.",
+            "pause": 0.8,
+            "start": 92.79,
+            "end": 96.88
+          }
+        ]
+      },
+      {
+        "id": "ep5-5",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep5-5.mp3",
+        "prompt": "The old ticket is in a box of ____.",
+        "transcript": "The old ticket is in a box of photographs.",
+        "accepted": [
+          "photographs"
+        ],
+        "forms": [
+          "photograph"
+        ],
+        "confusables": [
+          "photographers"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "pemberton",
+            "text": "Take me home next Tuesday, Maya. I want to be beside that piano at midnight.",
+            "sound": "clock",
+            "start": 99.53,
+            "end": 104.67
+          },
+          {
+            "who": "maya",
+            "text": "But what if you still can't hear her?",
+            "start": 105.02,
+            "end": 106.69
+          },
+          {
+            "who": "pemberton",
+            "text": "Then I'll sit and wait, as she did. Now, open that drawer. My ticket's in the box, with all the {photographs}.",
+            "pause": 0.7,
+            "start": 107.39,
+            "end": 114.81
+          },
+          {
+            "who": "maya",
+            "text": "Here it is. Whitby, nineteen seventy-four. And there's something on the back. It says, Tuesday. Don't be late, Edwin.",
+            "pause": 0.9,
+            "start": 115.71,
+            "end": 122.43
+          },
+          {
+            "who": "pemberton",
+            "text": "That's her writing. But I've looked at that ticket every day for fifty years.",
+            "pause": 1.0,
+            "start": 123.43,
+            "end": 128.17
+          },
+          {
+            "who": "pemberton",
+            "text": "There has never been anything on the back.",
+            "pause": 0.8,
+            "after": "note",
+            "start": 128.97,
+            "end": 131.7
+          }
+        ]
+      }
+    ],
+    "read": {
+      "title": "Going to the Theatre by Telephone",
+      "first": 14,
+      "letters": true,
+      "paragraphs": [
+        "When people cannot get to a concert, they can often watch it on a screen instead. The idea of attending from a distance is much older than television, however, and older even than radio. In 1881, visitors to an exhibition of electricity in Paris were invited to hold a pair of telephone receivers to their ears. What they heard was the voices of singers who were performing at the Opera, about two kilometres away. The engineer Clément Ader had placed a row of microphones along the front of the stage. Those on the left were connected to the left ear and those on the right to the right ear, so that each ear received a slightly different sound. Today we would call this stereo. Thousands of people waited for a turn.",
+        "In 1890, a company turned the experiment into a permanent service. The Théâtrophone, as it was called, sent plays and operas along telephone lines to private homes in Paris. People who did not want a regular contract could look for a machine in a hotel or café, where a coin of fifty centimes bought five minutes of whatever was happening on stage. The company also thought carefully about the intervals. If one theatre stopped for a break, listeners could be moved to another. If all of them had stopped at once, a pianist played for the customers instead, so that nobody had to pay for silence.",
+        "Five years later, a similar service opened in London. It was called the Electrophone. A subscriber telephoned an operator in Gerrard Street, asked for a particular theatre and put on a headset, which was held up by a handle. The microphones stood near the lights at the front of the stage. On Sundays there were church services to choose from, and here the equipment had to be more discreet, so the microphone in front of the speaker was made to look like a Bible. A subscription cost several pounds a year, and most customers were therefore wealthy. Queen Victoria tried it at Windsor Castle in 1899, when she listened to boys who were singing for her in a London theatre.",
+        "It would be natural to expect theatre managers to object. Why would anybody buy a ticket if the show could be heard from an armchair? In fact, listening seems to have made some people keener to go out. In 1891, The Times reported from Paris that the theatres had gained more than they had lost. Many foreigners, it said, listened to a play in advance so that they could follow the words when they saw it. A Londoner who had used the Electrophone as a teenager in the 1920s remembered that it had made the family want to go to the theatre even more. The London theatres had a second reason to be content, because the Electrophone Company paid each of them ten shillings a year for every subscriber.",
+        "For some listeners, going out was not possible at all. A book about London published in 1903 described hospital patients who were cheered up by songs and stories that arrived by wire. In Paris, the novelist Marcel Proust, who was often ill, became a subscriber in 1911. One afternoon in February he lay in bed and listened to part of an opera by Wagner, although he complained in his letters that the sound was poor. During the First World War, the Electrophone was installed in London hospitals for wounded soldiers. An American magazine reported in 1917 that a hundred patients could listen without getting up, and that they were not asked to pay. Men who could not yet walk were able to laugh at the same joke, at the same moment, as an audience on the other side of the city.",
+        "The end came through the air. The BBC was created in 1922, and a radio needed neither an operator nor a telephone line. At first, the managers of the Electrophone stayed calm. The service had grown from fewer than a thousand subscribers in 1908 to about two thousand at the beginning of 1923, and one of its directors told The Times that it would be a long time before radio could offer the same quality. He may have been right about the sound, but that was not what mattered. Customers left for radio in large numbers, and by the end of 1924 only about half of them remained. The London service closed the following June. The Théâtrophone survived until 1932.",
+        "Not everybody left. In Bournemouth, a town on the south coast, a much smaller service had opened in 1903, and it was still working long after the London one had disappeared. In 1937 it had just two subscribers, and it ended a year later. Why did they stay? Habit is the obvious answer, but I can imagine another. A radio programme from a studio was made for people at home. The Electrophone carried the sound of a real room, full of people who had bought tickets and sat down together. For somebody who could not be there, it was perhaps the nearest thing to an empty chair in the front row."
+      ],
+      "groups": [
+        {
+          "kind": "match",
+          "lead": "The passage has seven paragraphs, A–G. Which paragraph contains the following information? There are more paragraphs than questions.",
+          "title": "Paragraphs",
+          "options": [
+            [
+              "A",
+              "Paragraph A"
+            ],
+            [
+              "B",
+              "Paragraph B"
+            ],
+            [
+              "C",
+              "Paragraph C"
+            ],
+            [
+              "D",
+              "Paragraph D"
+            ],
+            [
+              "E",
+              "Paragraph E"
+            ],
+            [
+              "F",
+              "Paragraph F"
+            ],
+            [
+              "G",
+              "Paragraph G"
+            ]
+          ],
+          "questions": [
+            {
+              "text": "a description of equipment that was disguised as something else",
+              "answer": "C",
+              "why": "was made to look like 換成 disguised as。教堂裡的麥克風做成聖經的樣子。其他段也提到麥克風，但沒有偽裝。",
+              "evidence": "the microphone in front of the speaker was made to look like a Bible"
+            },
+            {
+              "text": "the reason why many users gave up a service",
+              "answer": "F",
+              "why": "left 換成 gave up，in large numbers 換成 many。原因是有了收音機。G 段也談到用戶，但問的是他們為什麼留下來。",
+              "evidence": "Customers left for radio in large numbers"
+            },
+            {
+              "text": "a way of filling the time when there was nothing to hear",
+              "answer": "B",
+              "why": "所有劇院同時休息時，改由鋼琴師演奏，對應 filling the time。nothing to hear 就是 silence。",
+              "evidence": "a pianist played for the customers instead, so that nobody had to pay for silence"
+            },
+            {
+              "text": "evidence that a new service did not damage an older business",
+              "answer": "D",
+              "why": "older business 指劇院。gained more than they had lost 就是沒有受害，The Times 的報導是證據。",
+              "evidence": "the theatres had gained more than they had lost"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lead": "Choose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "text": "What was special about the sound at the exhibition of 1881?",
+              "answer": "C",
+              "options": [
+                "It was loud enough to fill a large room.",
+                "It had been recorded earlier at the Opera.",
+                "It was not exactly the same in both ears.",
+                "It came from several theatres at once."
+              ],
+              "why": "slightly different 換成 not exactly the same。A 不對，因為要把聽筒放在耳邊；B 不對，因為歌手當時正在演出。",
+              "evidence": "each ear received a slightly different sound"
+            },
+            {
+              "text": "What does the writer say about Marcel Proust?",
+              "answer": "A",
+              "options": [
+                "He was not satisfied with what he heard.",
+                "He gave up his subscription because of illness.",
+                "He listened only when he could not get a ticket.",
+                "He persuaded his friends to become subscribers."
+              ],
+              "why": "complained 換成 was not satisfied。他確實常生病，也寫信給朋友，但原文沒說他因此退訂，也沒說他勸朋友加入。",
+              "evidence": "he complained in his letters that the sound was poor"
+            },
+            {
+              "text": "What do we learn about the service for wounded soldiers?",
+              "answer": "D",
+              "options": [
+                "It was organised by the army.",
+                "It was available only on Sundays.",
+                "It was limited to serious plays.",
+                "It was free for the people who used it."
+              ],
+              "why": "not asked to pay 換成 free。C 不對，因為後面說他們跟著觀眾一起笑。",
+              "evidence": "they were not asked to pay"
+            },
+            {
+              "text": "Why does the writer mention Bournemouth?",
+              "answer": "B",
+              "options": [
+                "To explain why the London service had to close",
+                "To show that a few customers remained loyal",
+                "To prove that the service was cheaper outside London",
+                "To suggest that radio was unknown in small towns"
+              ],
+              "why": "這段第一句是 Not everybody left，Bournemouth 就是例子：到 1937 年還剩兩個用戶。",
+              "evidence": "In 1937 it had just two subscribers"
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "scale": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "lead": "Do the following statements agree with the information in the passage?",
+          "questions": [
+            {
+              "text": "In Paris, it was possible to use the Théâtrophone without becoming a subscriber.",
+              "answer": "TRUE",
+              "why": "without becoming a subscriber 對應前半句的 did not want a regular contract。旅館和咖啡館有投幣的機器。",
+              "evidence": "a coin of fifty centimes bought five minutes of whatever was happening on stage"
+            },
+            {
+              "text": "The Electrophone opened before the permanent service in Paris.",
+              "answer": "FALSE",
+              "why": "順序相反。巴黎是 1890 年，倫敦是五年後。",
+              "evidence": "Five years later, a similar service opened in London."
+            },
+            {
+              "text": "Church services attracted more listeners than plays did.",
+              "answer": "NOT GIVEN",
+              "why": "原文只說星期日可以選教堂禮拜，沒有比較哪一種比較多人聽。",
+              "evidence": null
+            },
+            {
+              "text": "London theatres received money for allowing people to listen at home.",
+              "answer": "TRUE",
+              "why": "paid each of them 換成 received money，them 指倫敦的劇院。",
+              "evidence": "the Electrophone Company paid each of them ten shillings a year for every subscriber"
+            },
+            {
+              "text": "The number of Electrophone subscribers in London fell steadily after 1908.",
+              "answer": "FALSE",
+              "why": "1908 年到 1923 年是增加的，之後才大量流失，所以不是一路下降。",
+              "evidence": "The service had grown from fewer than a thousand subscribers in 1908 to about two thousand at the beginning of 1923"
+            }
+          ]
+        }
+      ]
+    },
+    "speak": {
+      "topic": "Describe an event that you wanted to go to but missed.",
+      "points": [
+        "what the event was",
+        "why you wanted to go",
+        "why you missed it",
+        "and explain how you felt about it afterwards"
+      ],
+      "phrases": [
+        "I'd been looking forward to it for ...",
+        "The problem was that ...",
+        "Looking back, I ..."
+      ],
+      "voice": "bf_emma",
+      "accent": "en-GB",
+      "audio": "audio/ep5-speak.mp3",
+      "sample": "I'd like to talk about my best friend's graduation concert, which I missed about three years ago. She plays the violin, and I'd been looking forward to it for months, because I'd heard her practise the same piece again and again through the wall of our flat. I'd even bought flowers. The problem was that I'd agreed to work that afternoon, and I was sure I'd have plenty of time. Then a customer came in five minutes before we closed, and after that my bus got stuck in traffic. When I finally ran into the building, people were already coming out. She was standing at the door in her long black dress, and she just said, you missed the good part. I felt terrible, and I couldn't stop apologising. A week later, though, she played the whole thing again in our kitchen, only for me. Looking back, I probably enjoyed that more than a real concert. But I've never been late for anything of hers since then."
+    },
+    "write": {
+      "topic": "Today, people can watch concerts and sports events live on a screen at home. Some people say that this is just as good as being there. Do you agree or disagree?",
+      "instruction": "Give one main reason and one example.",
+      "min": 80,
+      "tips": [
+        "第一句就說同意或不同意",
+        "可以先承認在家看的好處，再說少了什麼",
+        "例子寫一場你看過的活動，說出現場和螢幕差在哪裡",
+        "最後用一句話收尾"
+      ],
+      "sample": "I disagree with the idea that watching an event on a screen is as good as being there. It is true that staying at home is cheaper and more comfortable. However, a live event is something that people share, and a screen cannot give us that feeling. For example, I once watched a basketball final at home, and I forgot most of it within a week. The following year I went to the final with my cousin. We were far from the players, but I still remember the noise when our team won. For this reason, I believe that some events are worth the journey."
+    }
+  },
+  {
+    "id": "ep6",
+    "number": 6,
+    "series": "The Quiet House",
+    "title": "The Front Row",
+    "intro": "星期二快到午夜了，Mr Pemberton 帶著那張舊票回到家。Maya、Ruth 和 Daniel 陪他一起等。",
+    "next": "信封上的名字，屋子裡沒有人認識。這個人是誰，又為什麼會需要一封信？",
+    "overPhone": false,
+    "cast": [
+      {
+        "id": "maya",
+        "name": "Maya",
+        "role": "找房子的學生",
+        "voice": "af_heart",
+        "accent": "en-US",
+        "speed": 1.0,
+        "phone": false
+      },
+      {
+        "id": "daniel",
+        "name": "Daniel",
+        "role": "上一個房客",
+        "voice": "bm_lewis",
+        "accent": "en-GB",
+        "speed": 1.0,
+        "phone": false
+      },
+      {
+        "id": "ruth",
+        "name": "Ruth",
+        "role": "每週來打掃的人",
+        "voice": "bf_emma",
+        "accent": "en-GB",
+        "speed": 0.96,
+        "phone": false
+      },
+      {
+        "id": "pemberton",
+        "name": "Mr Pemberton",
+        "role": "房東",
+        "voice": "bm_george",
+        "accent": "en-GB",
+        "speed": 0.94,
+        "phone": false
+      },
+      {
+        "id": "eleanor",
+        "name": "Eleanor",
+        "role": "鋼琴老師",
+        "voice": "bf_isabella",
+        "accent": "en-GB",
+        "speed": 0.88,
+        "phone": false
+      }
+    ],
+    "audio": "audio/ep6.mp3",
+    "items": [
+      {
+        "id": "ep6-1",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep6-1.mp3",
+        "prompt": "Mr Pemberton's old ticket is for row A, seat ____.",
+        "transcript": "Mr Pemberton's old ticket is for row A, seat 27.",
+        "accepted": [
+          "27"
+        ],
+        "forms": [],
+        "confusables": [
+          "21"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "daniel",
+            "text": "Hello, Maya. It's me, Daniel. Last time, I ran away. Tonight I'm staying.",
+            "sound": "knock",
+            "start": 1.93,
+            "end": 6.88
+          },
+          {
+            "who": "maya",
+            "text": "I'm so glad you came. Can you move that chair? We want to put it exactly where his seat was.",
+            "start": 7.23,
+            "end": 12.2
+          },
+          {
+            "who": "ruth",
+            "text": "I've got the ticket here. Row A, seat twenty-one.",
+            "start": 12.55,
+            "end": 15.37
+          },
+          {
+            "who": "pemberton",
+            "text": "You need your glasses, Ruth. It's {twenty-seven}. At the front, on the left, where I could have seen her face.",
+            "pause": 0.6,
+            "start": 15.97,
+            "end": 22.92
+          }
+        ]
+      },
+      {
+        "id": "ep6-2",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep6-2.mp3",
+        "prompt": "Mr Pemberton is wearing a suit because it is his wedding ____.",
+        "transcript": "Mr Pemberton is wearing a suit because it is his wedding anniversary.",
+        "accepted": [
+          "anniversary"
+        ],
+        "forms": [
+          "anniversaries"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "It's five to twelve. You look very smart, Mr Pemberton.",
+            "sound": "clock",
+            "start": 25.57,
+            "end": 29.05
+          },
+          {
+            "who": "pemberton",
+            "text": "I was married in this suit. Do you know what day it is?",
+            "start": 29.4,
+            "end": 32.92
+          },
+          {
+            "who": "daniel",
+            "text": "Tuesday. Oh, is it her birthday?",
+            "start": 33.27,
+            "end": 35.59
+          },
+          {
+            "who": "pemberton",
+            "text": "No, her birthday's in the spring. It's our wedding {anniversary}. I forgot it nearly every year, and she never said a word.",
+            "pause": 0.6,
+            "start": 36.19,
+            "end": 44.17
+          },
+          {
+            "who": "ruth",
+            "text": "Well, you've remembered it tonight.",
+            "start": 44.52,
+            "end": 46.4
+          }
+        ]
+      },
+      {
+        "id": "ep6-3",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep6-3.mp3",
+        "prompt": "He would like to hear the whole concert, even the ____.",
+        "transcript": "He would like to hear the whole concert, even the pauses.",
+        "accepted": [
+          "pauses"
+        ],
+        "forms": [
+          "pause",
+          "paused"
+        ],
+        "confusables": [
+          "causes"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "daniel",
+            "text": "There it is. Midnight, exactly.",
+            "sound": "music",
+            "start": 49.95,
+            "end": 52.3
+          },
+          {
+            "who": "pemberton",
+            "text": "There what is? I can't hear anything.",
+            "start": 52.65,
+            "end": 55.18
+          },
+          {
+            "who": "eleanor",
+            "text": "You're late, Edwin.",
+            "sound": "silence",
+            "pause": 1.6,
+            "start": 56.93,
+            "end": 58.45
+          },
+          {
+            "who": "pemberton",
+            "text": "I know, my love. More than fifty years late.",
+            "pause": 1.0,
+            "start": 59.45,
+            "end": 62.69
+          },
+          {
+            "who": "eleanor",
+            "text": "Then you must answer my question, like everybody else. Which hour would you live again?",
+            "pause": 0.8,
+            "start": 63.49,
+            "end": 68.48
+          },
+          {
+            "who": "pemberton",
+            "text": "The one I missed. I'd sit in that chair, and I'd listen to all of it. Every note. Even the {pauses}.",
+            "pause": 0.9,
+            "after": "note",
+            "start": 69.38,
+            "end": 76.1
+          }
+        ]
+      },
+      {
+        "id": "ep6-4",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep6-4.mp3",
+        "prompt": "When the piano stopped, they could all hear ____.",
+        "transcript": "When the piano stopped, they could all hear applause.",
+        "accepted": [
+          "applause"
+        ],
+        "forms": [
+          "applaud",
+          "applauded",
+          "applauding"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "pemberton",
+            "text": "Wait. Is that her? Is that the piano?",
+            "sound": "music",
+            "start": 82.75,
+            "end": 85.46
+          },
+          {
+            "who": "daniel",
+            "text": "You can hear it? Mr Pemberton, can you really hear it?",
+            "start": 85.81,
+            "end": 89.42
+          },
+          {
+            "who": "pemberton",
+            "text": "Quiet, please. I don't want to miss any more.",
+            "start": 89.77,
+            "end": 92.58
+          },
+          {
+            "who": "maya",
+            "text": "That was an hour and a half. She's finished. And now it's started to rain.",
+            "sound": "silence",
+            "pause": 1.8,
+            "start": 94.53,
+            "end": 98.63
+          },
+          {
+            "who": "ruth",
+            "text": "That isn't rain, love. Listen. It's {applause}.",
+            "pause": 0.9,
+            "after": "note",
+            "start": 99.53,
+            "end": 102.18
+          }
+        ]
+      },
+      {
+        "id": "ep6-5",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep6-5.mp3",
+        "prompt": "The new letter is for somebody called Leo ____.",
+        "transcript": "The new letter is for somebody called Leo Cavanagh.",
+        "accepted": [
+          "Cavanagh"
+        ],
+        "forms": [],
+        "confusables": [
+          "Kavanagh"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "ruth",
+            "text": "It's very quiet this morning. And look, there's dust on the piano keys.",
+            "start": 105.83,
+            "end": 109.92
+          },
+          {
+            "who": "maya",
+            "text": "I've just opened the cupboard. There's a new letter in there, and the ink's still wet.",
+            "start": 110.27,
+            "end": 114.35
+          },
+          {
+            "who": "pemberton",
+            "text": "Is it for me?",
+            "pause": 0.7,
+            "start": 115.05,
+            "end": 116.37
+          },
+          {
+            "who": "maya",
+            "text": "No, I'm sorry. It's for somebody called Leo {Cavanagh}. That's with a C, not a K. C, A, V, A, N, A, G, H.",
+            "pause": 0.6,
+            "start": 116.97,
+            "end": 124.37
+          },
+          {
+            "who": "daniel",
+            "text": "I don't know that name. When did he live here?",
+            "start": 124.72,
+            "end": 127.43
+          },
+          {
+            "who": "pemberton",
+            "text": "He didn't. Not yet.",
+            "pause": 1.0,
+            "after": "note",
+            "start": 128.43,
+            "end": 130.12
+          }
+        ]
+      }
+    ],
+    "read": {
+      "title": "A Letter to the Year 6939",
+      "first": 27,
+      "letters": true,
+      "paragraphs": [
+        "On 23 September 1938, a slim metal tube was lowered into the ground in New York, on the site of the following year's World's Fair. It had been built by the Westinghouse company, and it was to stay there for five thousand years. Inside were everyday objects, among them a toothbrush, a razor and a baseball, together with thousands of pages of text on microfilm and messages from famous scientists, including Albert Einstein. The man in charge of the project gave it a name that is still in use: the time capsule. Similar boxes had been sealed since the nineteenth century, but few had been asked to wait so long, or for a reader about whom so little could be known.",
+        "The planners took that distant reader seriously. They accepted that English might disappear, and that the position of the tube might be forgotten. A linguist at the Smithsonian Institution therefore prepared a key to the language, and about three thousand copies of a book describing the capsule were sent to libraries, museums and monasteries around the world. The reasoning was sound: one object is easily lost, but three thousand books in different places are not. Thornwell Jacobs, the president of Oglethorpe University in Georgia, had similar worries. In 1940 he sealed an entire room, which is not to be opened until the year 8113, and near its entrance he placed a machine designed to teach visitors English.",
+        "Such care is unusual. We imagine that time capsules are threatened by wars and earthquakes, yet a great many fail for a much less dramatic reason: people simply forget them. The city of Corona, in California, has managed to lose seventeen. At the Massachusetts Institute of Technology, a capsule was put away in 1939 and was supposed to be opened fifty years later. When the date came, nobody remembered it, and by the time somebody did, there was a further difficulty, since it lay beneath a magnet weighing eighteen tons. A capsule has to be hidden from one generation and mentioned to the next, and it is the second task that we tend to neglect.",
+        "Being remembered, however, is no guarantee of success. In June 1957 the city of Tulsa, in Oklahoma, celebrated the state's fiftieth birthday by burying a new Plymouth car beneath the lawn of its courthouse. The concrete vault was said to be strong enough to survive a nuclear attack. In 2007 thousands of people gathered to see the car again, and what they saw was a wreck. At some point water had entered the vault, and the bodywork was covered in rust. Yet a sealed steel container that had been buried beside the car was still dry, and the documents inside it were in good condition. The modest part of the plan had worked; it was the spectacular part that had failed.",
+        "There is a more serious objection, and it concerns what people choose to put in. William Jarvis, the author of a history of time capsules, argues that their makers always save the wrong things. They select objects that are new and perfect, although it is used ones that tell us most, and he has claimed that nothing has ever been learned from opening a capsule. This seems to me too harsh, because a choice is itself a kind of evidence. As another historian, Nick Yablon, points out, the contents reflect the values of those who had the power to choose them. A sealed box may tell us little about how people lived, but it says a good deal about how they wished to be seen.",
+        "Compare this with messages that were never meant to last. At Vindolanda, a Roman fort near Hadrian's Wall in the north of England, archaeologists have been finding thin wooden tablets since 1973. Many had been thrown out as rubbish, and they survived only because the ground was wet and contained almost no oxygen. One mentions a gift of socks and underpants. Another, from about AD 100, was sent by one officer's wife to another. It invites her to a birthday party, and the sender has added a few warm words in her own hand. Nobody selected these letters for our benefit. Their authors were thinking of a friend, not of posterity, and that is precisely why I trust them.",
+        "Should we therefore stop writing to the future? I do not think so, but we might ask something different of it. In 2014 the artist Katie Paterson had a thousand trees planted outside Oslo. Every year for a century, one author is invited to contribute a text, and nobody will read any of them until 2114, when the trees are to be cut down to make the paper. The first author, Margaret Atwood, will never meet her readers. It would be a mistake to judge such a project by the information it delivers. Its value lies in what it demands of the people in between, who must look after something from which they themselves will gain nothing. A letter to a stranger may teach that stranger very little. What it does is remind the rest of us that somebody is coming."
+      ],
+      "groups": [
+        {
+          "kind": "match",
+          "lead": "The passage has seven paragraphs, A–G. Choose the correct heading for paragraphs B–F. There are more headings than paragraphs.",
+          "title": "List of headings",
+          "options": [
+            [
+              "i",
+              "An impressive plan with a disappointing result"
+            ],
+            [
+              "ii",
+              "Why ordinary objects are difficult to preserve"
+            ],
+            [
+              "iii",
+              "What a selection reveals about those who made it"
+            ],
+            [
+              "iv",
+              "Precautions against being lost or misunderstood"
+            ],
+            [
+              "v",
+              "Ancient writers who hoped to be remembered"
+            ],
+            [
+              "vi",
+              "A simple but frequent reason for failure"
+            ],
+            [
+              "vii",
+              "A successful search for a missing object"
+            ],
+            [
+              "viii",
+              "The accidental survival of private messages"
+            ]
+          ],
+          "questions": [
+            {
+              "text": "Paragraph B",
+              "answer": "iv",
+              "why": "lost 對應位置被忘記，misunderstood 對應英文消失。後面的語言說明、三千本書和教英文的機器，都是預防措施。",
+              "evidence": "They accepted that English might disappear, and that the position of the tube might be forgotten."
+            },
+            {
+              "text": "Paragraph C",
+              "answer": "vi",
+              "why": "a great many 換成 frequent，much less dramatic 換成 simple。原因很平凡，就是被忘記。vii 是陷阱：段落裡的東西不是弄丟，就是拿不出來，沒有「找到了」的例子。",
+              "evidence": "a great many fail for a much less dramatic reason: people simply forget them"
+            },
+            {
+              "text": "Paragraph D",
+              "answer": "i",
+              "why": "spectacular 換成 impressive。大家來看車，看到的卻是一堆廢鐵。文件雖然保存得好，但整段的重點是最風光的部分失敗了。",
+              "evidence": "it was the spectacular part that had failed"
+            },
+            {
+              "text": "Paragraph E",
+              "answer": "iii",
+              "why": "the contents 是被挑選的東西，對應 selection；the values of those who had the power to choose 對應 those who made it。ii 只抓到 used objects 這個細節，而且原文沒談保存難不難。",
+              "evidence": "the contents reflect the values of those who had the power to choose them"
+            },
+            {
+              "text": "Paragraph F",
+              "answer": "viii",
+              "why": "never meant to last 就是 accidental survival。v 剛好相反：寫信的人根本沒想到後代。",
+              "evidence": "messages that were never meant to last"
+            }
+          ]
+        },
+        {
+          "kind": "gap",
+          "flow": true,
+          "title": "What survives, and why",
+          "lead": "Complete the summary. Choose ONE WORD ONLY from the passage for each answer.",
+          "questions": [
+            {
+              "text": "In Tulsa, a new car was badly damaged because ___ had got into the place where it was stored.",
+              "answer": "water",
+              "why": "entered 換成 got into，vault 換成 the place where it was stored。rust 是結果，不是跑進去的東西。",
+              "evidence": "water had entered the vault"
+            },
+            {
+              "text": "However, some ___ in a separate container had not been harmed.",
+              "answer": "documents",
+              "why": "in good condition 換成 had not been harmed，separate 對應埋在車旁邊的另一個鋼製容器。",
+              "evidence": "the documents inside it were in good condition",
+              "forms": [
+                "document"
+              ]
+            },
+            {
+              "text": "At Vindolanda, letters that the Romans had treated as ___ were found in the soil.",
+              "answer": "rubbish",
+              "why": "thrown out as 換成 treated as。",
+              "evidence": "Many had been thrown out as rubbish"
+            },
+            {
+              "text": "They had lasted because the earth there was damp and held hardly any ___.",
+              "answer": "oxygen",
+              "why": "wet 換成 damp，contained almost no 換成 held hardly any。",
+              "evidence": "the ground was wet and contained almost no oxygen"
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "scale": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ],
+          "lead": "Do the following statements agree with the views of the writer?",
+          "questions": [
+            {
+              "text": "It was sensible to send copies of the book to a large number of places.",
+              "answer": "YES",
+              "why": "sound 在這裡是「合理」，換成 sensible。後半句說明為什麼：放在很多地方，就不容易全部不見。",
+              "evidence": "The reasoning was sound: one object is easily lost, but three thousand books in different places are not."
+            },
+            {
+              "text": "The sealed room in Georgia will probably be opened earlier than planned.",
+              "answer": "NOT GIVEN",
+              "why": "原文只說預定 8113 年打開，沒有預測會不會提早。",
+              "evidence": null
+            },
+            {
+              "text": "Jarvis is right about how little can be learned from time capsules.",
+              "answer": "NO",
+              "why": "too harsh 表示作者覺得他說得太過分。作者認為「選了什麼」本身就是線索。",
+              "evidence": "This seems to me too harsh, because a choice is itself a kind of evidence."
+            },
+            {
+              "text": "The Vindolanda letters are more believable because they were not written for later generations.",
+              "answer": "YES",
+              "why": "posterity 就是 later generations，trust 換成 believable。that 指前半句：他們寫信時想的是朋友。",
+              "evidence": "Their authors were thinking of a friend, not of posterity, and that is precisely why I trust them."
+            },
+            {
+              "text": "The success of the project near Oslo will depend on how much its texts teach people.",
+              "answer": "NO",
+              "why": "作者說用傳達多少資訊來評斷它是錯的，價值在於中間的人願意照顧它。",
+              "evidence": "It would be a mistake to judge such a project by the information it delivers."
+            }
+          ]
+        }
+      ]
+    },
+    "speak": {
+      "topic": "Describe a letter or message that you have kept for a long time.",
+      "points": [
+        "who it was from",
+        "when you received it",
+        "what it said",
+        "and explain why you have kept it"
+      ],
+      "phrases": [
+        "I've still got ...",
+        "It only says ..., but ...",
+        "Every time I see it, I ..."
+      ],
+      "voice": "bf_emma",
+      "accent": "en-GB",
+      "audio": "audio/ep6-speak.mp3",
+      "sample": "I've still got a note that my mum wrote to me about eight years ago. It's only a small yellow piece of paper, and I keep it in the back of my wallet. She wrote it on the morning I left home to start university. I was nervous, so I'd hardly said a word at breakfast, and I was a bit rude to her, to be honest. Then I opened my bag on the train, and there it was, on top of my sandwiches. It only says, you'll be fine, and if you're not, come home, but I had to look out of the window for a while after that. We send each other messages every day now, and I couldn't tell you what most of them said. This one's different, because she wrote it when I wasn't being very nice. You can hardly read it any more, and every time I see it, I think I should put it somewhere safer. But I like knowing that it's with me."
+    },
+    "write": {
+      "topic": "Some people keep old letters, photographs and other personal objects for many years. Others prefer to throw such things away. Which do you think is better?",
+      "instruction": "Give one main reason and one example.",
+      "min": 80,
+      "tips": [
+        "第一句就說你選哪一邊",
+        "可以先承認另一邊的好處，例如家裡比較整齊",
+        "例子寫一樣具體的東西，以及它讓你知道了什麼",
+        "最後用一句話收尾"
+      ],
+      "sample": "In my opinion, it is better to keep some personal objects than to throw everything away. It is true that old things take up space, and most of them are rarely looked at. However, a few of them can tell a family story that nobody has ever mentioned. For example, my aunt kept a small box of letters and train tickets in her bedroom. When we opened it last year, we discovered that she had worked in Italy for two years before she was married. Without that box, we would never have asked her about it. For this reason, I believe that every family should save at least one box."
+    }
   }
 ]
