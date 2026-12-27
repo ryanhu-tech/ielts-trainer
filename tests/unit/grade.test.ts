@@ -66,3 +66,10 @@ test("every item grades its own answers correctly and fits its sentence", () => 
     expect(grade(item.transcript.slice(before.length, item.transcript.length - after.length), item)).toBe("correct");
   }
 });
+
+test("a long number may be broken up anywhere, but its digits must match", () => {
+  const phone = key("07700 900418");
+  for (const x of ["07700900418", "0770 090 0418", "077 009 004 18"]) expect(grade(x, phone), x).toBe("correct");
+  for (const x of ["07700 900481", "7700 900418", "07700 90041"]) expect(grade(x, phone), x).toBe("misheard");
+  expect(grade("1 4", key("14"))).toBe("misheard");
+});

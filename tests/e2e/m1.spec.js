@@ -494,6 +494,6 @@ test("every clip is served and decodes", async ({ page }) => {
     const ctx = new OfflineAudioContext(1, 1, 24000);
     return res.ok ? (await ctx.decodeAudioData(await res.arrayBuffer())).duration : 0;
   })), [...items, ...tracks.flatMap(t => [...t.items, t]), ...episodes.flatMap(e => [...e.items, e.speak, e])].map(i => i.audio));
-  for (const s of seconds) expect(s).toBeGreaterThan(2);
+  for (const s of seconds) expect(s).toBeGreaterThan(1); // the shortest sentence takes 1.5 s
   expect(seconds.at(-1)).toBeGreaterThan(episodes.at(-1).items.at(-1).lines.at(-1).end);
 });

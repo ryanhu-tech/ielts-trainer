@@ -40,13 +40,19 @@ export const isNumber = (key: Pick<Key, "accepted">) => /\d/.test(key.accepted[0
 const plainNumber = (x: string) =>
   wordsToDigits(x).replace(/\b(?:the|of)\b/g, " ").replace(/(\d)(?:st|nd|rd|th)\b/g, "$1").replace(/\s+/g, " ").trim();
 
+// Where a long number is broken up does not matter: "0770 090 0418" is "07700 900418"
+const sameNumber = (x: string) => {
+  const plain = plainNumber(x);
+  return /^(?:\d ?){6,}$/.test(plain) ? plain.replace(/ /g, "") : plain;
+};
+
 export function grade(input: string, key: Key): Result {
   const x = norm(input), gold = both(key.accepted);
   if (!x) return "blank";
   if (isNumber(key)) {
     // A number is one answer however many words it takes to write out
-    if (gold.map(plainNumber).includes(plainNumber(x))) return "correct";
-    return both(key.confusables).map(plainNumber).includes(plainNumber(x)) ? "confusable" : "misheard";
+    if (gold.map(sameNumber).includes(sameNumber(x))) return "correct";
+    return both(key.confusables).map(sameNumber).includes(sameNumber(x)) ? "confusable" : "misheard";
   }
   if (x.split(" ").length > key.maxWords) return "over_limit";
   if (gold.includes(x)) return "correct";

@@ -712,5 +712,2989 @@
     "maxWords": 1,
     "source": "original",
     "contentVersion": 1
+  },
+  {
+    "id": "m1-031",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-031.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.0,
+    "transcript": "I'm calling about the furnished flat on your website.",
+    "prompt": "I'm calling about the ____ flat on your website.",
+    "accepted": [
+      "furnished"
+    ],
+    "forms": [
+      "furnish",
+      "furnishing"
+    ],
+    "confusables": [
+      "finished"
+    ],
+    "maxWords": 1,
+    "zh": "我打來是想問你們網站上那間附家具的公寓。",
+    "wordZh": "附家具的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-032",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-032.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.0,
+    "transcript": "You'll find the lockers on the left, just past the ticket desk.",
+    "prompt": "You'll find the ____ on the left, just past the ticket desk.",
+    "accepted": [
+      "lockers"
+    ],
+    "forms": [
+      "locker"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "置物櫃在左手邊，過了售票櫃檯就是。",
+    "wordZh": "置物櫃（複數）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-033",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-033.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "transcript": "I still haven't had any feedback from Doctor Hughes.",
+    "prompt": "I still haven't had any ____ from Doctor Hughes.",
+    "accepted": [
+      "feedback"
+    ],
+    "forms": [],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我還沒收到休斯博士的任何意見回饋。",
+    "wordZh": "意見回饋",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-034",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-034.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "The bark of this tree is used to make a kind of medicine.",
+    "prompt": "The bark of this tree is used to make a kind of ____.",
+    "accepted": [
+      "medicine"
+    ],
+    "forms": [
+      "medicines",
+      "medical"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "這種樹的樹皮可以用來製作一種藥。",
+    "wordZh": "藥",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-035",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-035.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.0,
+    "transcript": "The total comes to £17.50, and you can pay on the day.",
+    "speech": "The total comes to seventeen pounds fifty, and you can pay on the day.",
+    "prompt": "The total comes to £____, and you can pay on the day.",
+    "accepted": [
+      "17.50",
+      "£17.50",
+      "17.5",
+      "£17.5"
+    ],
+    "forms": [],
+    "confusables": [
+      "70.50",
+      "£70.50",
+      "17.15",
+      "£17.15"
+    ],
+    "maxWords": 1,
+    "zh": "總共是 17.5 英鎊，當天付款就可以。",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-036",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-036.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "transcript": "We'd like somewhere with a balcony, if possible.",
+    "prompt": "We'd like somewhere with a ____, if possible.",
+    "accepted": [
+      "balcony"
+    ],
+    "forms": [
+      "balconies"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "可以的話，我們想找有陽台的地方。",
+    "wordZh": "陽台",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-037",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-037.mp3",
+    "accent": "en-GB",
+    "voice": "bm_lewis",
+    "speed": 1.0,
+    "transcript": "The woman by the gate sells souvenirs made by local children.",
+    "prompt": "The woman by the gate sells ____ made by local children.",
+    "accepted": [
+      "souvenirs"
+    ],
+    "forms": [
+      "souvenir"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "大門旁的女士在賣當地孩子做的紀念品。",
+    "wordZh": "紀念品（複數）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-038",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-038.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.0,
+    "transcript": "The second chapter needs a stronger argument.",
+    "prompt": "The second chapter needs a stronger ____.",
+    "accepted": [
+      "argument"
+    ],
+    "forms": [
+      "arguments",
+      "argue"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "第二章需要更有力的論點。",
+    "wordZh": "論點",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-039",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-039.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "The plants growing here contain very few nutrients.",
+    "prompt": "The plants growing here contain very few ____.",
+    "accepted": [
+      "nutrients"
+    ],
+    "forms": [
+      "nutrient",
+      "nutrition",
+      "nutritious"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "長在這裡的植物，所含的養分非常少。",
+    "wordZh": "養分（複數）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-040",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-040.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.0,
+    "transcript": "The last boat back leaves at 6:45.",
+    "speech": "The last boat back leaves at quarter to seven.",
+    "prompt": "The last boat back leaves at ____.",
+    "accepted": [
+      "6:45",
+      "6.45",
+      "6 45",
+      "quarter to seven",
+      "a quarter to seven",
+      "18:45",
+      "18.45",
+      "06:45",
+      "1845",
+      "6:45 pm",
+      "6.45 pm",
+      "6:45pm",
+      "6.45pm"
+    ],
+    "forms": [],
+    "confusables": [
+      "7:15",
+      "7.15",
+      "7:45",
+      "7.45"
+    ],
+    "maxWords": 1,
+    "zh": "最後一班回程的船 6 點 45 分開。",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-041",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-041.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "Is the deposit included in that price?",
+    "prompt": "Is the ____ included in that price?",
+    "accepted": [
+      "deposit"
+    ],
+    "forms": [
+      "deposits"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "那個價錢包含押金嗎？",
+    "wordZh": "押金",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-042",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-042.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.0,
+    "transcript": "Please don't lean on the railings, as they've just been painted.",
+    "prompt": "Please don't lean on the ____, as they've just been painted.",
+    "accepted": [
+      "railings"
+    ],
+    "forms": [
+      "railing",
+      "rail",
+      "rails"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "請不要靠在欄杆上，剛上過油漆。",
+    "wordZh": "欄杆（複數）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-043",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-043.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "transcript": "Let's leave the statistics until we've agreed on the title.",
+    "prompt": "Let's leave the ____ until we've agreed on the title.",
+    "accepted": [
+      "statistics"
+    ],
+    "forms": [
+      "statistic",
+      "statistical",
+      "statistically"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "統計數據先放著，等我們決定好題目再說。",
+    "wordZh": "統計數據",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-044",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-044.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.0,
+    "transcript": "What surprised researchers was the intelligence of these birds.",
+    "prompt": "What surprised researchers was the ____ of these birds.",
+    "accepted": [
+      "intelligence"
+    ],
+    "forms": [
+      "intelligent",
+      "intelligently"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "讓研究人員驚訝的，是這些鳥的智力。",
+    "wordZh": "智力",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-045",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-045.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.0,
+    "transcript": "The flat is in Brierley Road, near the station.",
+    "speech": "The flat is in Brierley Road, that's B, R, I, E, R, L, E, Y, near the station.",
+    "prompt": "The flat is in ____ Road, near the station.",
+    "accepted": [
+      "Brierley"
+    ],
+    "forms": [],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "那間公寓在布萊爾利路，靠近車站。",
+    "wordZh": "布萊爾利（路名）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-046",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-046.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "transcript": "I need to postpone my driving lesson on Friday.",
+    "prompt": "I need to ____ my driving lesson on Friday.",
+    "accepted": [
+      "postpone"
+    ],
+    "forms": [
+      "postponed",
+      "postpones",
+      "postponing"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我星期五的駕訓課需要延期。",
+    "wordZh": "延期",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-047",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-047.mp3",
+    "accent": "en-GB",
+    "voice": "bm_lewis",
+    "speed": 1.0,
+    "transcript": "We closed the lower path because it was too slippery.",
+    "prompt": "We closed the lower path because it was too ____.",
+    "accepted": [
+      "slippery"
+    ],
+    "forms": [
+      "slip",
+      "slips",
+      "slipping"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我們封閉了下面那條小路，因為太滑了。",
+    "wordZh": "滑的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-048",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-048.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "I found the lecture on pronunciation harder than I expected.",
+    "prompt": "I found the lecture on ____ harder than I expected.",
+    "accepted": [
+      "pronunciation"
+    ],
+    "forms": [
+      "pronounce",
+      "pronounced",
+      "pronunciations"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我覺得那堂講發音的課比我想的還難。",
+    "wordZh": "發音",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-049",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-049.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.0,
+    "transcript": "In cold climates, the same insects live for much longer.",
+    "prompt": "In cold ____, the same insects live for much longer.",
+    "accepted": [
+      "climates"
+    ],
+    "forms": [
+      "climate",
+      "climatic"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "在寒冷的氣候裡，同樣的昆蟲活得久得多。",
+    "wordZh": "氣候（複數）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-050",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-050.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.0,
+    "transcript": "The first bridge here was completed in 1874.",
+    "speech": "The first bridge here was completed in eighteen seventy-four.",
+    "prompt": "The first bridge here was completed in ____.",
+    "accepted": [
+      "1874"
+    ],
+    "forms": [],
+    "confusables": [
+      "1847",
+      "1870",
+      "1884"
+    ],
+    "maxWords": 1,
+    "zh": "這裡的第一座橋在 1874 年完工。",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-051",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-051.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "The landlord will meet you outside at ten.",
+    "prompt": "The ____ will meet you outside at ten.",
+    "accepted": [
+      "landlord"
+    ],
+    "forms": [
+      "landlords"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "房東十點會在外面等你。",
+    "wordZh": "房東",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-052",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-052.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.0,
+    "transcript": "After lunch there's a short talk about pottery in the upstairs gallery.",
+    "prompt": "After lunch there's a short talk about ____ in the upstairs gallery.",
+    "accepted": [
+      "pottery"
+    ],
+    "forms": [
+      "potter",
+      "pots",
+      "pot"
+    ],
+    "confusables": [
+      "poetry"
+    ],
+    "maxWords": 1,
+    "zh": "午餐後，樓上的展覽室有一場關於陶器的短講。",
+    "wordZh": "陶器",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-053",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-053.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "transcript": "My group is looking at rural schools in three countries.",
+    "prompt": "My group is looking at ____ schools in three countries.",
+    "accepted": [
+      "rural"
+    ],
+    "forms": [],
+    "confusables": [
+      "royal",
+      "oral"
+    ],
+    "maxWords": 1,
+    "zh": "我們這組在研究三個國家的鄉村學校。",
+    "wordZh": "鄉村的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-054",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-054.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.0,
+    "transcript": "The drought lasted for almost three years.",
+    "prompt": "The ____ lasted for almost three years.",
+    "accepted": [
+      "drought"
+    ],
+    "forms": [
+      "droughts"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "那場乾旱持續了將近三年。",
+    "wordZh": "乾旱",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-055",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-055.mp3",
+    "accent": "en-GB",
+    "voice": "bm_lewis",
+    "speed": 1.0,
+    "transcript": "There are 60 steps to the top of the tower.",
+    "speech": "There are sixty steps to the top of the tower.",
+    "prompt": "There are ____ steps to the top of the tower.",
+    "accepted": [
+      "60"
+    ],
+    "forms": [],
+    "confusables": [
+      "16"
+    ],
+    "maxWords": 1,
+    "zh": "到塔頂要爬 60 階。",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-056",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-056.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "transcript": "There's a space on the form for any allergies.",
+    "prompt": "There's a space on the form for any ____.",
+    "accepted": [
+      "allergies"
+    ],
+    "forms": [
+      "allergy",
+      "allergic"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "表格上有一格可以填寫任何過敏情形。",
+    "wordZh": "過敏情形（複數）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-057",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-057.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "The aquarium is closed for repairs until the spring.",
+    "prompt": "The ____ is closed for repairs until the spring.",
+    "accepted": [
+      "aquarium"
+    ],
+    "forms": [
+      "aquariums"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "水族館關閉整修，到春天才開放。",
+    "wordZh": "水族館",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-058",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-058.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.0,
+    "transcript": "I haven't checked your bibliography yet.",
+    "prompt": "I haven't checked your ____ yet.",
+    "accepted": [
+      "bibliography"
+    ],
+    "forms": [
+      "bibliographies"
+    ],
+    "confusables": [
+      "biography"
+    ],
+    "maxWords": 1,
+    "zh": "我還沒檢查你的參考書目。",
+    "wordZh": "參考書目",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-059",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-059.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.0,
+    "transcript": "Some of these fossils are smaller than a grain of rice.",
+    "prompt": "Some of these ____ are smaller than a grain of rice.",
+    "accepted": [
+      "fossils"
+    ],
+    "forms": [
+      "fossil"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "這些化石有些比一粒米還小。",
+    "wordZh": "化石（複數）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-060",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-060.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.0,
+    "transcript": "I'd rather do a case study than another essay.",
+    "prompt": "I'd rather do a ____ than another essay.",
+    "accepted": [
+      "case study",
+      "case-study"
+    ],
+    "forms": [
+      "case studies"
+    ],
+    "confusables": [],
+    "maxWords": 2,
+    "zh": "我寧願做個案研究，也不想再寫一篇小論文。",
+    "wordZh": "個案研究",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-061",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-061.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "You'll need to speak to the receptionist about parking.",
+    "prompt": "You'll need to speak to the ____ about parking.",
+    "accepted": [
+      "receptionist"
+    ],
+    "forms": [
+      "receptionists",
+      "reception"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "停車的事，你要去問櫃檯人員。",
+    "wordZh": "櫃檯人員",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-062",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-062.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "transcript": "Each of you will be given a helmet and a flashlight.",
+    "prompt": "Each of you will be given a ____ and a flashlight.",
+    "accepted": [
+      "helmet"
+    ],
+    "forms": [
+      "helmets"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "你們每個人都會拿到一頂安全帽和一支手電筒。",
+    "wordZh": "安全帽",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-063",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-063.mp3",
+    "accent": "en-GB",
+    "voice": "bm_lewis",
+    "speed": 1.0,
+    "transcript": "Nobody told the students that they were being assessed.",
+    "prompt": "Nobody told the students that they were being ____.",
+    "accepted": [
+      "assessed"
+    ],
+    "forms": [
+      "assess",
+      "assesses",
+      "assessing",
+      "assessment"
+    ],
+    "confusables": [
+      "accessed"
+    ],
+    "maxWords": 1,
+    "zh": "沒有人告訴那些學生，他們正在接受評量。",
+    "wordZh": "（被）評量",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-064",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-064.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.0,
+    "transcript": "Early settlers built their homes close to the harbour.",
+    "prompt": "Early settlers built their homes close to the ____.",
+    "accepted": [
+      "harbour"
+    ],
+    "forms": [
+      "harbours"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "早期移民把房子蓋在港口附近。",
+    "wordZh": "港口（美式拼法 harbor）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-065",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-065.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.0,
+    "transcript": "My mobile number is 07700 900418.",
+    "speech": "My mobile number is oh double seven double oh, nine double oh, four one eight.",
+    "prompt": "My mobile number is ____.",
+    "accepted": [
+      "07700 900418",
+      "07700900418",
+      "07700 900 418"
+    ],
+    "forms": [],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我的手機號碼是 07700 900418。",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-066",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-066.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "transcript": "Could you mail me the brochure?",
+    "prompt": "Could you mail me the ____?",
+    "accepted": [
+      "brochure"
+    ],
+    "forms": [
+      "brochures"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "可以請你把簡介手冊郵寄給我嗎？",
+    "wordZh": "簡介手冊",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-067",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-067.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.0,
+    "transcript": "The cottage garden is famous for its herbs.",
+    "prompt": "The cottage garden is famous for its ____.",
+    "accepted": [
+      "herbs"
+    ],
+    "forms": [
+      "herb",
+      "herbal"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "這座農舍花園以香草聞名。",
+    "wordZh": "香草（複數）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-068",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-068.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "transcript": "The main disadvantage is that we'd need a bigger budget.",
+    "prompt": "The main ____ is that we'd need a bigger budget.",
+    "accepted": [
+      "disadvantage"
+    ],
+    "forms": [
+      "disadvantages"
+    ],
+    "confusables": [
+      "advantage"
+    ],
+    "maxWords": 1,
+    "zh": "主要的缺點是，我們需要更多預算。",
+    "wordZh": "缺點",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-069",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-069.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "transcript": "The new material is both light and flexible.",
+    "prompt": "The new material is both light and ____.",
+    "accepted": [
+      "flexible"
+    ],
+    "forms": [
+      "flexibly",
+      "flexibility"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "這種新材料又輕又柔韌。",
+    "wordZh": "柔韌的、可彎曲的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-070",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-070.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.0,
+    "transcript": "Around 15% of patients slept better.",
+    "speech": "Around fifteen per cent of patients slept better.",
+    "prompt": "Around ____% of patients slept better.",
+    "accepted": [
+      "15",
+      "15%",
+      "15 per cent",
+      "15 percent"
+    ],
+    "forms": [],
+    "confusables": [
+      "50",
+      "50%"
+    ],
+    "maxWords": 1,
+    "zh": "大約 15% 的病人睡得比較好。",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-071",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-071.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.05,
+    "transcript": "There's a launderette two doors down from the flat.",
+    "prompt": "There's a ____ two doors down from the flat.",
+    "accepted": [
+      "launderette",
+      "laundrette"
+    ],
+    "forms": [
+      "launderettes",
+      "laundrettes"
+    ],
+    "confusables": [
+      "laundry"
+    ],
+    "maxWords": 1,
+    "zh": "從公寓走過去第二家就是自助洗衣店。",
+    "wordZh": "自助洗衣店",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-072",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-072.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.05,
+    "transcript": "The chapel is surprisingly warm, even in winter.",
+    "prompt": "The chapel is ____ warm, even in winter.",
+    "accepted": [
+      "surprisingly"
+    ],
+    "forms": [
+      "surprising",
+      "surprised",
+      "surprise"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "就算是冬天，這座小教堂也出乎意料地溫暖。",
+    "wordZh": "出乎意料地",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-073",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-073.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.05,
+    "transcript": "Who's going to write the summary?",
+    "prompt": "Who's going to write the ____?",
+    "accepted": [
+      "summary"
+    ],
+    "forms": [
+      "summaries",
+      "summarise"
+    ],
+    "confusables": [
+      "summery"
+    ],
+    "maxWords": 1,
+    "zh": "誰要來寫摘要？",
+    "wordZh": "摘要",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-074",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-074.mp3",
+    "accent": "en-GB",
+    "voice": "bm_lewis",
+    "speed": 1.05,
+    "transcript": "Copper bowls were often exchanged at weddings.",
+    "prompt": "Copper bowls were often ____ at weddings.",
+    "accepted": [
+      "exchanged"
+    ],
+    "forms": [
+      "exchange",
+      "exchanges",
+      "exchanging"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "人們常在婚禮上互相交換銅碗。",
+    "wordZh": "（被）交換",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-075",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-075.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.05,
+    "transcript": "We'll need at least 40 people for the second survey.",
+    "speech": "We'll need at least forty people for the second survey.",
+    "prompt": "We'll need at least ____ people for the second survey.",
+    "accepted": [
+      "40"
+    ],
+    "forms": [],
+    "confusables": [
+      "14"
+    ],
+    "maxWords": 1,
+    "zh": "第二次調查我們至少需要 40 個人。",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-076",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-076.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.05,
+    "transcript": "I think I left my briefcase on the bus.",
+    "prompt": "I think I left my ____ on the bus.",
+    "accepted": [
+      "briefcase"
+    ],
+    "forms": [
+      "briefcases"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我想我把公事包忘在公車上了。",
+    "wordZh": "公事包",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-077",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-077.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.05,
+    "transcript": "There's no photography inside the temple, I'm afraid.",
+    "prompt": "There's no ____ inside the temple, I'm afraid.",
+    "accepted": [
+      "photography"
+    ],
+    "forms": [
+      "photograph",
+      "photographs",
+      "photographic",
+      "photographer"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "不好意思，寺廟裡面不能拍照。",
+    "wordZh": "拍照、攝影",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-078",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-078.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.05,
+    "transcript": "He wants us to simplify the opening paragraph.",
+    "prompt": "He wants us to ____ the opening paragraph.",
+    "accepted": [
+      "simplify"
+    ],
+    "forms": [
+      "simplifies",
+      "simplified",
+      "simplifying",
+      "simple",
+      "simply"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "他要我們簡化開頭那一段。",
+    "wordZh": "簡化",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-079",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-079.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.05,
+    "transcript": "The colour of the leaves changed rapidly under the lamp.",
+    "prompt": "The colour of the leaves changed ____ under the lamp.",
+    "accepted": [
+      "rapidly"
+    ],
+    "forms": [
+      "rapid"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "在燈光下，葉子的顏色迅速改變。",
+    "wordZh": "迅速地",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-080",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-080.mp3",
+    "accent": "en-GB",
+    "voice": "bm_lewis",
+    "speed": 1.05,
+    "transcript": "We're moving in on 14 June.",
+    "speech": "We're moving in on the fourteenth of June.",
+    "prompt": "We're moving in on ____.",
+    "accepted": [
+      "14 June",
+      "14th June",
+      "June 14",
+      "June 14th",
+      "14/6",
+      "6/14",
+      "14/06",
+      "06/14",
+      "14 Jun",
+      "Jun 14"
+    ],
+    "forms": [],
+    "confusables": [
+      "14 July",
+      "14th July",
+      "July 14",
+      "July 14th",
+      "4 June",
+      "4th June",
+      "June 4",
+      "June 4th"
+    ],
+    "maxWords": 2,
+    "zh": "我們 6 月 14 日搬進去。",
+    "wordZh": "6 月 14 日",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-081",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-081.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.05,
+    "transcript": "How much extra is the insurance?",
+    "prompt": "How much extra is the ____?",
+    "accepted": [
+      "insurance"
+    ],
+    "forms": [
+      "insure",
+      "insured",
+      "insures"
+    ],
+    "confusables": [
+      "assurance"
+    ],
+    "maxWords": 1,
+    "zh": "保險要另外加多少錢？",
+    "wordZh": "保險",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-082",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-082.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.05,
+    "transcript": "Breakfast is served in the conservatory from half past seven.",
+    "prompt": "Breakfast is served in the ____ from half past seven.",
+    "accepted": [
+      "conservatory"
+    ],
+    "forms": [
+      "conservatories"
+    ],
+    "confusables": [
+      "observatory"
+    ],
+    "maxWords": 1,
+    "zh": "早餐七點半開始，在玻璃屋裡供應。",
+    "wordZh": "玻璃屋（和房子相連的）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-083",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-083.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.05,
+    "transcript": "We never really thought about the audience.",
+    "prompt": "We never really thought about the ____.",
+    "accepted": [
+      "audience"
+    ],
+    "forms": [
+      "audiences"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我們從來沒有認真想過聽眾。",
+    "wordZh": "聽眾",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-084",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-084.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.05,
+    "transcript": "Most of the heat escapes through the ceiling.",
+    "prompt": "Most of the heat escapes through the ____.",
+    "accepted": [
+      "ceiling"
+    ],
+    "forms": [
+      "ceilings"
+    ],
+    "confusables": [
+      "sealing"
+    ],
+    "maxWords": 1,
+    "zh": "大部分的熱氣從天花板散掉。",
+    "wordZh": "天花板",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-085",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-085.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.05,
+    "transcript": "Could you check that every life jacket has a number on it?",
+    "prompt": "Could you check that every ____ has a number on it?",
+    "accepted": [
+      "life jacket",
+      "lifejacket",
+      "life-jacket"
+    ],
+    "forms": [
+      "life jackets",
+      "lifejackets"
+    ],
+    "confusables": [],
+    "maxWords": 2,
+    "zh": "可以請你檢查一下每件救生衣上是否都有號碼嗎？",
+    "wordZh": "救生衣",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-086",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-086.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.05,
+    "transcript": "I'm looking for a job in catering.",
+    "prompt": "I'm looking for a job in ____.",
+    "accepted": [
+      "catering"
+    ],
+    "forms": [
+      "cater",
+      "caters",
+      "caterer",
+      "caterers"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我想找餐飲服務方面的工作。",
+    "wordZh": "餐飲服務",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-087",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-087.mp3",
+    "accent": "en-GB",
+    "voice": "bm_lewis",
+    "speed": 1.05,
+    "transcript": "It's worth bringing a cushion to the evening concert.",
+    "prompt": "It's worth bringing a ____ to the evening concert.",
+    "accepted": [
+      "cushion"
+    ],
+    "forms": [
+      "cushions"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "去聽晚上的音樂會，值得帶個坐墊。",
+    "wordZh": "坐墊、靠墊",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-088",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-088.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.05,
+    "transcript": "The professor thought our conclusion was a bit vague.",
+    "prompt": "The professor thought our conclusion was a bit ____.",
+    "accepted": [
+      "vague"
+    ],
+    "forms": [
+      "vaguely"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "教授覺得我們的結論有點含糊。",
+    "wordZh": "含糊的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-089",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-089.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.05,
+    "transcript": "These ants are almost invisible at night.",
+    "prompt": "These ants are almost ____ at night.",
+    "accepted": [
+      "invisible"
+    ],
+    "forms": [
+      "invisibly"
+    ],
+    "confusables": [
+      "visible"
+    ],
+    "maxWords": 1,
+    "zh": "這些螞蟻在晚上幾乎看不見。",
+    "wordZh": "看不見的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-090",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-090.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.05,
+    "transcript": "By 1960 the population had fallen to 3,400.",
+    "speech": "By nineteen sixty the population had fallen to three thousand four hundred.",
+    "prompt": "By 1960 the population had fallen to ____.",
+    "accepted": [
+      "3,400"
+    ],
+    "forms": [],
+    "confusables": [
+      "3,040",
+      "4,300",
+      "3,500"
+    ],
+    "maxWords": 1,
+    "zh": "到了 1960 年，人口已經降到 3,400 人。",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-091",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-091.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.05,
+    "transcript": "Is there somewhere to store my luggage?",
+    "prompt": "Is there somewhere to store my ____?",
+    "accepted": [
+      "luggage"
+    ],
+    "forms": [],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "有地方可以放我的行李嗎？",
+    "wordZh": "行李",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-092",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-092.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.05,
+    "transcript": "The sculpture by the fountain was a gift from Norway.",
+    "prompt": "The ____ by the fountain was a gift from Norway.",
+    "accepted": [
+      "sculpture"
+    ],
+    "forms": [
+      "sculptures"
+    ],
+    "confusables": [
+      "sculptor"
+    ],
+    "maxWords": 1,
+    "zh": "噴泉旁的雕塑是挪威送的禮物。",
+    "wordZh": "雕塑",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-093",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-093.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.05,
+    "transcript": "The teachers didn't realise that the two studies were related.",
+    "prompt": "The teachers didn't realise that the two studies were ____.",
+    "accepted": [
+      "related"
+    ],
+    "forms": [
+      "relate",
+      "relates",
+      "relating",
+      "relation"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "老師們沒發現那兩項研究彼此有關聯。",
+    "wordZh": "有關聯的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-094",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-094.mp3",
+    "accent": "en-GB",
+    "voice": "bm_lewis",
+    "speed": 1.05,
+    "transcript": "The report says very little about pollution.",
+    "prompt": "The report says very little about ____.",
+    "accepted": [
+      "pollution"
+    ],
+    "forms": [
+      "pollute",
+      "polluted",
+      "polluting"
+    ],
+    "confusables": [
+      "population",
+      "solution"
+    ],
+    "maxWords": 1,
+    "zh": "那份報告幾乎沒談到污染。",
+    "wordZh": "污染",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-095",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-095.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.05,
+    "transcript": "The article we need is by Lindqvist.",
+    "speech": "The article we need is by Lindqvist, that's L, I, N, D, Q, V, I, S, T.",
+    "prompt": "The article we need is by ____.",
+    "accepted": [
+      "Lindqvist"
+    ],
+    "forms": [],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我們需要的那篇文章是林德奎斯特寫的。",
+    "wordZh": "林德奎斯特（姓氏）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-096",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-096.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.05,
+    "transcript": "The plumber can't come until Tuesday morning.",
+    "prompt": "The ____ can't come until Tuesday morning.",
+    "accepted": [
+      "plumber"
+    ],
+    "forms": [
+      "plumbers",
+      "plumbing"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "水電工要到星期二早上才能來。",
+    "wordZh": "水電工（修水管的師傅）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-097",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-097.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.05,
+    "transcript": "Cyclists should follow the diversion past the old mill.",
+    "prompt": "Cyclists should follow the ____ past the old mill.",
+    "accepted": [
+      "diversion"
+    ],
+    "forms": [
+      "diversions"
+    ],
+    "confusables": [
+      "division",
+      "version"
+    ],
+    "maxWords": 1,
+    "zh": "騎腳踏車的人請走改道路線，經過舊磨坊。",
+    "wordZh": "改道路線",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-098",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-098.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.05,
+    "transcript": "The first version of the report was criticised by both teachers.",
+    "prompt": "The first version of the report was ____ by both teachers.",
+    "accepted": [
+      "criticised"
+    ],
+    "forms": [
+      "criticise",
+      "criticises",
+      "criticising",
+      "criticism"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "報告的第一版受到兩位老師批評。",
+    "wordZh": "（被）批評（美式拼法 criticized）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-099",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-099.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.05,
+    "transcript": "The valley was covered in a thin layer of volcanic dust.",
+    "prompt": "The valley was covered in a thin layer of ____ dust.",
+    "accepted": [
+      "volcanic"
+    ],
+    "forms": [
+      "volcano",
+      "volcanoes"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "山谷蓋著一層薄薄的火山灰。",
+    "wordZh": "火山的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-100",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-100.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.05,
+    "transcript": "It's $80 a month, and you can stop at any time.",
+    "speech": "It's eighty dollars a month, and you can stop at any time.",
+    "prompt": "It's $____ a month, and you can stop at any time.",
+    "accepted": [
+      "80",
+      "$80"
+    ],
+    "forms": [],
+    "confusables": [
+      "18",
+      "$18"
+    ],
+    "maxWords": 1,
+    "zh": "一個月 80 美元，隨時可以停。",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-101",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-101.mp3",
+    "accent": "en-GB",
+    "voice": "bm_lewis",
+    "speed": 1.05,
+    "transcript": "They sent the cheque to my old address.",
+    "prompt": "They sent the ____ to my old address.",
+    "accepted": [
+      "cheque"
+    ],
+    "forms": [
+      "cheques"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "他們把支票寄到我的舊地址了。",
+    "wordZh": "支票（美式拼法 check）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-102",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-102.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.05,
+    "transcript": "The farm produces its own yoghurt and sells it in the village.",
+    "prompt": "The farm produces its own ____ and sells it in the village.",
+    "accepted": [
+      "yoghurt",
+      "yogurt",
+      "yoghourt"
+    ],
+    "forms": [
+      "yoghurts",
+      "yogurts"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "這座農場自己做優格，在村裡賣。",
+    "wordZh": "優格（美式拼法 yogurt）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-103",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-103.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.05,
+    "transcript": "Are you going to emphasise the cost or the benefits?",
+    "prompt": "Are you going to ____ the cost or the benefits?",
+    "accepted": [
+      "emphasise"
+    ],
+    "forms": [
+      "emphasis",
+      "emphasised",
+      "emphasises",
+      "emphasising"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "你要強調成本，還是好處？",
+    "wordZh": "強調（美式拼法 emphasize）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-104",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-104.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.05,
+    "transcript": "Whales use these sounds to navigate in deep water.",
+    "prompt": "Whales use these sounds to ____ in deep water.",
+    "accepted": [
+      "navigate"
+    ],
+    "forms": [
+      "navigates",
+      "navigated",
+      "navigating",
+      "navigation"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "鯨魚用這些聲音在深海裡辨別方向。",
+    "wordZh": "辨別方向、導航",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-105",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-105.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.05,
+    "transcript": "The tunnel is 2.5 kilometres long.",
+    "speech": "The tunnel is two point five kilometres long.",
+    "prompt": "The tunnel is ____ kilometres long.",
+    "accepted": [
+      "2.5",
+      "two point five",
+      "two and a half",
+      "2½",
+      "2 1/2"
+    ],
+    "forms": [],
+    "confusables": [
+      "2.9",
+      "25"
+    ],
+    "maxWords": 1,
+    "zh": "那條隧道長 2.5 公里。",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-106",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-106.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.05,
+    "transcript": "The kitchen has a new dishwasher, but the oven is quite old.",
+    "prompt": "The kitchen has a new ____, but the oven is quite old.",
+    "accepted": [
+      "dishwasher"
+    ],
+    "forms": [
+      "dishwashers"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "廚房有新的洗碗機，但烤箱滿舊的。",
+    "wordZh": "洗碗機",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-107",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-107.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.05,
+    "transcript": "Dogs are welcome everywhere except the orchard.",
+    "prompt": "Dogs are welcome everywhere except the ____.",
+    "accepted": [
+      "orchard"
+    ],
+    "forms": [
+      "orchards"
+    ],
+    "confusables": [
+      "orchid",
+      "orchids"
+    ],
+    "maxWords": 1,
+    "zh": "除了果園，狗到哪裡都可以進去。",
+    "wordZh": "果園",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-108",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-108.mp3",
+    "accent": "en-GB",
+    "voice": "bm_lewis",
+    "speed": 1.05,
+    "transcript": "I'll email you the timetable once I've spoken to Martin.",
+    "prompt": "I'll email you the ____ once I've spoken to Martin.",
+    "accepted": [
+      "timetable"
+    ],
+    "forms": [
+      "timetables"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我和馬丁談過之後，就用電子郵件把時間表寄給你。",
+    "wordZh": "時間表",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-109",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-109.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.05,
+    "transcript": "The stone had been polished by the wind.",
+    "prompt": "The stone had been ____ by the wind.",
+    "accepted": [
+      "polished"
+    ],
+    "forms": [
+      "polish",
+      "polishes",
+      "polishing"
+    ],
+    "confusables": [
+      "published"
+    ],
+    "maxWords": 1,
+    "zh": "那塊石頭已經被風磨得光滑。",
+    "wordZh": "磨光",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-110",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-110.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.05,
+    "transcript": "Get off the bus at the traffic lights.",
+    "prompt": "Get off the bus at the ____.",
+    "accepted": [
+      "traffic lights",
+      "traffic-lights"
+    ],
+    "forms": [
+      "traffic light"
+    ],
+    "confusables": [],
+    "maxWords": 2,
+    "zh": "在紅綠燈那裡下公車。",
+    "wordZh": "紅綠燈",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-111",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-111.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.1,
+    "transcript": "We deliver stationery to offices all over the city.",
+    "prompt": "We deliver ____ to offices all over the city.",
+    "accepted": [
+      "stationery"
+    ],
+    "forms": [],
+    "confusables": [
+      "stationary"
+    ],
+    "maxWords": 1,
+    "zh": "我們把文具送到全市的辦公室。",
+    "wordZh": "文具",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-112",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-112.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.1,
+    "transcript": "The climb is exhausting, but the view is worth it.",
+    "prompt": "The climb is ____, but the view is worth it.",
+    "accepted": [
+      "exhausting"
+    ],
+    "forms": [
+      "exhausted",
+      "exhaust",
+      "exhausts",
+      "exhaustion"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "爬上去很累人，但風景很值得。",
+    "wordZh": "累人的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-113",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-113.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.1,
+    "transcript": "I'd like to acknowledge that in the introduction.",
+    "prompt": "I'd like to ____ that in the introduction.",
+    "accepted": [
+      "acknowledge"
+    ],
+    "forms": [
+      "acknowledges",
+      "acknowledged",
+      "acknowledging",
+      "acknowledgement"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我想在引言裡承認這一點。",
+    "wordZh": "承認、提及",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-114",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-114.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.1,
+    "transcript": "Farmers began to store their grain in underground pits.",
+    "prompt": "Farmers began to store their grain in ____ pits.",
+    "accepted": [
+      "underground"
+    ],
+    "forms": [],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "農民開始把穀物存放在地下的坑洞裡。",
+    "wordZh": "地下的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-115",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-115.mp3",
+    "accent": "en-GB",
+    "voice": "bm_lewis",
+    "speed": 1.1,
+    "transcript": "Could we make it 9:20 instead?",
+    "speech": "Could we make it twenty past nine instead?",
+    "prompt": "Could we make it ____ instead?",
+    "accepted": [
+      "9:20",
+      "9.20",
+      "9 20",
+      "twenty past nine",
+      "09:20",
+      "0920"
+    ],
+    "forms": [],
+    "confusables": [
+      "8:40",
+      "8.40",
+      "9:12"
+    ],
+    "maxWords": 1,
+    "zh": "可以改成 9 點 20 分嗎？",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-116",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-116.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.1,
+    "transcript": "I've lost the certificate, so could you send me another one?",
+    "prompt": "I've lost the ____, so could you send me another one?",
+    "accepted": [
+      "certificate"
+    ],
+    "forms": [
+      "certificates",
+      "certify",
+      "certified"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我把證書弄丟了，可以再寄一張給我嗎？",
+    "wordZh": "證書",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-117",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-117.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.1,
+    "transcript": "Engineers say that the west tower is unstable.",
+    "prompt": "Engineers say that the west tower is ____.",
+    "accepted": [
+      "unstable"
+    ],
+    "forms": [],
+    "confusables": [
+      "stable"
+    ],
+    "maxWords": 1,
+    "zh": "工程師說，西側的塔樓不穩固。",
+    "wordZh": "不穩固的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-118",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-118.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.1,
+    "transcript": "Her study compares adults with adolescents.",
+    "prompt": "Her study compares adults with ____.",
+    "accepted": [
+      "adolescents"
+    ],
+    "forms": [
+      "adolescent",
+      "adolescence"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "她的研究比較了成人和青少年。",
+    "wordZh": "青少年（複數）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-119",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-119.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.1,
+    "transcript": "The skeleton was found beneath a shop in 1987.",
+    "speech": "The skeleton was found beneath a shop in nineteen eighty-seven.",
+    "prompt": "The ____ was found beneath a shop in 1987.",
+    "accepted": [
+      "skeleton"
+    ],
+    "forms": [
+      "skeletons"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "那副骨骸是 1987 年在一家商店底下發現的。",
+    "wordZh": "骨骸",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-120",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-120.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.1,
+    "transcript": "The second group made 70 mistakes in total.",
+    "speech": "The second group made seventy mistakes in total.",
+    "prompt": "The second group made ____ mistakes in total.",
+    "accepted": [
+      "70"
+    ],
+    "forms": [],
+    "confusables": [
+      "17"
+    ],
+    "maxWords": 1,
+    "zh": "第二組總共犯了 70 個錯。",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-121",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-121.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.1,
+    "transcript": "We can replace the mattress, but not until next week.",
+    "prompt": "We can replace the ____, but not until next week.",
+    "accepted": [
+      "mattress"
+    ],
+    "forms": [
+      "mattresses"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我們可以更換床墊，但要等到下星期。",
+    "wordZh": "床墊",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-122",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-122.mp3",
+    "accent": "en-GB",
+    "voice": "bm_lewis",
+    "speed": 1.1,
+    "transcript": "Entry is free for pensioners on weekdays.",
+    "prompt": "Entry is free for ____ on weekdays.",
+    "accepted": [
+      "pensioners"
+    ],
+    "forms": [
+      "pensioner",
+      "pension",
+      "pensions"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "領退休金的長者平日免費入場。",
+    "wordZh": "領退休金的長者（複數）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-123",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-123.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.1,
+    "transcript": "Our results weren't very consistent.",
+    "prompt": "Our results weren't very ____.",
+    "accepted": [
+      "consistent"
+    ],
+    "forms": [
+      "consistently",
+      "consistency"
+    ],
+    "confusables": [
+      "persistent"
+    ],
+    "maxWords": 1,
+    "zh": "我們的結果不太一致。",
+    "wordZh": "一致的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-124",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-124.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.1,
+    "transcript": "The roots grow horizontally, just below the surface.",
+    "prompt": "The roots grow ____, just below the surface.",
+    "accepted": [
+      "horizontally"
+    ],
+    "forms": [
+      "horizontal"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "根部水平生長，就在地表下方。",
+    "wordZh": "水平地",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-125",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-125.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.1,
+    "transcript": "Please ask for Mrs Quigley at the front desk.",
+    "speech": "Please ask for Mrs Quigley, that's Q, U, I, G, L, E, Y, at the front desk.",
+    "prompt": "Please ask for Mrs ____ at the front desk.",
+    "accepted": [
+      "Quigley"
+    ],
+    "forms": [],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "請到櫃檯說您要找奎格利女士。",
+    "wordZh": "奎格利（姓氏）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-126",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-126.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.1,
+    "transcript": "There's a leak behind the washing machine.",
+    "prompt": "There's a ____ behind the washing machine.",
+    "accepted": [
+      "leak"
+    ],
+    "forms": [
+      "leaks",
+      "leaking"
+    ],
+    "confusables": [
+      "leek",
+      "lick"
+    ],
+    "maxWords": 1,
+    "zh": "洗衣機後面在漏水。",
+    "wordZh": "漏水",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-127",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-127.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.1,
+    "transcript": "The hedge at the front is over a hundred years old.",
+    "prompt": "The ____ at the front is over a hundred years old.",
+    "accepted": [
+      "hedge"
+    ],
+    "forms": [
+      "hedges"
+    ],
+    "confusables": [
+      "edge"
+    ],
+    "maxWords": 1,
+    "zh": "前面那排樹籬已經有一百多年了。",
+    "wordZh": "樹籬",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-128",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-128.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.1,
+    "transcript": "How will you justify the cost?",
+    "prompt": "How will you ____ the cost?",
+    "accepted": [
+      "justify"
+    ],
+    "forms": [
+      "justifies",
+      "justified",
+      "justifying",
+      "justification"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "這筆費用你要怎麼說明是合理的？",
+    "wordZh": "說明…是合理的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-129",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-129.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.1,
+    "transcript": "Children learned through imitation rather than instruction.",
+    "prompt": "Children learned through ____ rather than instruction.",
+    "accepted": [
+      "imitation"
+    ],
+    "forms": [
+      "imitate",
+      "imitates",
+      "imitating",
+      "imitations"
+    ],
+    "confusables": [
+      "limitation",
+      "invitation"
+    ],
+    "maxWords": 1,
+    "zh": "當時的孩子靠模仿學習，而不是靠教導。",
+    "wordZh": "模仿",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-130",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-130.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.1,
+    "transcript": "The railway carried raw materials to the coast.",
+    "prompt": "The railway carried ____ to the coast.",
+    "accepted": [
+      "raw materials"
+    ],
+    "forms": [
+      "raw material"
+    ],
+    "confusables": [],
+    "maxWords": 2,
+    "zh": "那條鐵路把原料運到海岸。",
+    "wordZh": "原料（複數）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-131",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-131.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.1,
+    "transcript": "I work for a pharmaceutical company.",
+    "prompt": "I work for a ____ company.",
+    "accepted": [
+      "pharmaceutical"
+    ],
+    "forms": [
+      "pharmaceuticals"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我在一家製藥公司工作。",
+    "wordZh": "製藥的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-132",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-132.mp3",
+    "accent": "en-GB",
+    "voice": "bm_lewis",
+    "speed": 1.1,
+    "transcript": "The guide told us some surprising facts about jellyfish.",
+    "prompt": "The guide told us some surprising facts about ____.",
+    "accepted": [
+      "jellyfish",
+      "jelly-fish"
+    ],
+    "forms": [
+      "jellyfishes"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "導覽員告訴我們一些關於水母的驚人事實。",
+    "wordZh": "水母",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-133",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-133.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.1,
+    "transcript": "My supervisor said the title was misleading.",
+    "prompt": "My supervisor said the title was ____.",
+    "accepted": [
+      "misleading"
+    ],
+    "forms": [
+      "mislead",
+      "misleads",
+      "misled"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我的指導教授說，那個標題會誤導人。",
+    "wordZh": "誤導人的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-134",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-134.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.1,
+    "transcript": "The stone may have been used as a calendar.",
+    "prompt": "The stone may have been used as a ____.",
+    "accepted": [
+      "calendar"
+    ],
+    "forms": [
+      "calendars"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "那塊石頭以前可能被當成日曆來用。",
+    "wordZh": "日曆",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-135",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-135.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.1,
+    "transcript": "My membership number is 477029.",
+    "speech": "My membership number is four double seven, oh two nine.",
+    "prompt": "My membership number is ____.",
+    "accepted": [
+      "477029",
+      "477 029"
+    ],
+    "forms": [],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我的會員號碼是 477029。",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-136",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-136.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.1,
+    "transcript": "Is the tenant responsible for the garden?",
+    "prompt": "Is the ____ responsible for the garden?",
+    "accepted": [
+      "tenant"
+    ],
+    "forms": [
+      "tenants"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "花園是由房客負責整理嗎？",
+    "wordZh": "房客",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-137",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-137.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.1,
+    "transcript": "The old warehouse is now a concert hall.",
+    "prompt": "The old ____ is now a concert hall.",
+    "accepted": [
+      "warehouse"
+    ],
+    "forms": [
+      "warehouses"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "那間舊倉庫現在是音樂廳。",
+    "wordZh": "倉庫",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-138",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-138.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.1,
+    "transcript": "Can we eliminate question nine?",
+    "prompt": "Can we ____ question nine?",
+    "accepted": [
+      "eliminate"
+    ],
+    "forms": [
+      "eliminates",
+      "eliminated",
+      "eliminating",
+      "elimination"
+    ],
+    "confusables": [
+      "illuminate"
+    ],
+    "maxWords": 1,
+    "zh": "我們可以刪掉第九題嗎？",
+    "wordZh": "刪除、排除",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-139",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-139.mp3",
+    "accent": "en-GB",
+    "voice": "bm_lewis",
+    "speed": 1.1,
+    "transcript": "The local people believed the snakes were harmless.",
+    "prompt": "The local people believed the snakes were ____.",
+    "accepted": [
+      "harmless"
+    ],
+    "forms": [
+      "harmlessly"
+    ],
+    "confusables": [
+      "harmful"
+    ],
+    "maxWords": 1,
+    "zh": "當地人相信那些蛇是無害的。",
+    "wordZh": "無害的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-140",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-140.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.1,
+    "transcript": "Shall we meet in the common room after the seminar?",
+    "prompt": "Shall we meet in the ____ after the seminar?",
+    "accepted": [
+      "common room",
+      "common-room"
+    ],
+    "forms": [
+      "common rooms"
+    ],
+    "confusables": [],
+    "maxWords": 2,
+    "zh": "研討課之後，我們在交誼廳碰面好嗎？",
+    "wordZh": "交誼廳",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-141",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-141.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.1,
+    "transcript": "I'll need proof of your nationality.",
+    "prompt": "I'll need proof of your ____.",
+    "accepted": [
+      "nationality"
+    ],
+    "forms": [
+      "national",
+      "nationalities"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "我需要你的國籍證明。",
+    "wordZh": "國籍",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-142",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-142.mp3",
+    "accent": "en-GB",
+    "voice": "bf_emma",
+    "speed": 1.1,
+    "transcript": "Follow the triangular signs until you reach the lake.",
+    "prompt": "Follow the ____ signs until you reach the lake.",
+    "accepted": [
+      "triangular"
+    ],
+    "forms": [
+      "triangle",
+      "triangles"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "跟著三角形的標誌走，走到湖邊為止。",
+    "wordZh": "三角形的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-143",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-143.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.1,
+    "transcript": "The two authors reach contradictory conclusions.",
+    "prompt": "The two authors reach ____ conclusions.",
+    "accepted": [
+      "contradictory"
+    ],
+    "forms": [
+      "contradict",
+      "contradicts",
+      "contradicting",
+      "contradiction",
+      "contradictions"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "兩位作者得出互相矛盾的結論。",
+    "wordZh": "互相矛盾的",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-144",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-144.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.1,
+    "transcript": "Rice needs considerably more water than wheat.",
+    "prompt": "Rice needs ____ more water than wheat.",
+    "accepted": [
+      "considerably"
+    ],
+    "forms": [
+      "considerable",
+      "consider"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "稻米需要的水比小麥多得多。",
+    "wordZh": "…得多（加強比較）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-145",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-145.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.1,
+    "transcript": "My flight lands on October 30th.",
+    "speech": "My flight lands on October thirtieth.",
+    "prompt": "My flight lands on ____.",
+    "accepted": [
+      "October 30th",
+      "October 30",
+      "30 October",
+      "30th October",
+      "30/10",
+      "10/30",
+      "30 Oct",
+      "Oct 30",
+      "Oct 30th",
+      "30th Oct"
+    ],
+    "forms": [],
+    "confusables": [
+      "October 13",
+      "October 13th",
+      "13 October",
+      "13th October"
+    ],
+    "maxWords": 2,
+    "zh": "我的班機 10 月 30 日抵達。",
+    "wordZh": "10 月 30 日",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-146",
+    "part": 1,
+    "qtype": "gap",
+    "audio": "audio/m1-146.mp3",
+    "accent": "en-GB",
+    "voice": "bm_lewis",
+    "speed": 1.1,
+    "transcript": "The caretaker has a spare key.",
+    "prompt": "The ____ has a spare key.",
+    "accepted": [
+      "caretaker"
+    ],
+    "forms": [
+      "caretakers"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "管理員有備用鑰匙。",
+    "wordZh": "管理員",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-147",
+    "part": 2,
+    "qtype": "gap",
+    "audio": "audio/m1-147.mp3",
+    "accent": "en-GB",
+    "voice": "bm_george",
+    "speed": 1.1,
+    "transcript": "The gallery has been refurbished since your last visit.",
+    "prompt": "The gallery has been ____ since your last visit.",
+    "accepted": [
+      "refurbished"
+    ],
+    "forms": [
+      "refurbish",
+      "refurbishes",
+      "refurbishing",
+      "refurbishment"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "你上次參觀之後，展覽館已經重新整修過。",
+    "wordZh": "重新整修",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-148",
+    "part": 3,
+    "qtype": "gap",
+    "audio": "audio/m1-148.mp3",
+    "accent": "en-US",
+    "voice": "am_michael",
+    "speed": 1.1,
+    "transcript": "There are too many abbreviations in this section.",
+    "prompt": "There are too many ____ in this section.",
+    "accepted": [
+      "abbreviations"
+    ],
+    "forms": [
+      "abbreviation",
+      "abbreviated",
+      "abbreviate"
+    ],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "這一節的縮寫太多了。",
+    "wordZh": "縮寫（複數）",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-149",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-149.mp3",
+    "accent": "en-US",
+    "voice": "af_heart",
+    "speed": 1.1,
+    "transcript": "The paint contains a small amount of mercury.",
+    "prompt": "The paint contains a small amount of ____.",
+    "accepted": [
+      "mercury"
+    ],
+    "forms": [],
+    "confusables": [],
+    "maxWords": 1,
+    "zh": "這種油漆含有少量的汞。",
+    "wordZh": "汞、水銀",
+    "source": "original",
+    "contentVersion": 1
+  },
+  {
+    "id": "m1-150",
+    "part": 4,
+    "qtype": "gap",
+    "audio": "audio/m1-150.mp3",
+    "accent": "en-GB",
+    "voice": "bf_isabella",
+    "speed": 1.1,
+    "transcript": "Almost two thirds of the island is forest.",
+    "prompt": "Almost ____ of the island is forest.",
+    "accepted": [
+      "two thirds",
+      "two-thirds",
+      "2/3"
+    ],
+    "forms": [
+      "two third",
+      "two-third"
+    ],
+    "confusables": [],
+    "maxWords": 2,
+    "zh": "島上將近三分之二是森林。",
+    "wordZh": "三分之二",
+    "source": "original",
+    "contentVersion": 1
   }
 ]
