@@ -123,7 +123,7 @@ def render(tts: Kokoro, item: dict, cast: dict, over_phone: bool) -> tuple[np.nd
             out = np.concatenate([out, silence(0.15 if sound == "silence" else line.get("pause", PAUSE))])
         if sound == "silence":
             # The music is cut off in the middle of a bar
-            under = distant(music((len(out) - music_from) / RATE))
+            under = distant(music((len(out) - music_from + 1) / RATE))  # one spare sample against rounding
             out[music_from:] += 0.10 * under[: len(out) - music_from]
             out = np.concatenate([out, silence(line["pause"])])
         x, rate = tts.create(line["text"].replace("{", "").replace("}", ""), voice=who["voice"], speed=who["speed"], lang=who["accent"].lower())

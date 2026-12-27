@@ -1431,5 +1431,535 @@
       ],
       "sample": "I disagree with the view that advice from older people has lost its value. It is true that they may know less about new technology. However, the most important problems in life have not changed very much. People still have to deal with stress, money and difficult relationships, and older people have more experience of these. For example, when I had a serious argument with a friend, my uncle advised me to wait a day before I replied. This saved our friendship, and no application could have taught me that. In short, experience is still useful, even in a modern world."
     }
+  },
+  {
+    "id": "ep4",
+    "number": 4,
+    "series": "The Quiet House",
+    "title": "One Hour",
+    "intro": "Maya 走進點著蠟燭的房間，門在她背後關上了。Eleanor 只有一個問題，答完才能離開。",
+    "next": "Eleanor 要 Maya 去問房東一個地名，可是他不准任何人提起那裡。Maya 決定去醫院找他。",
+    "overPhone": false,
+    "cast": [
+      {
+        "id": "maya",
+        "name": "Maya",
+        "role": "找房子的學生",
+        "voice": "af_heart",
+        "accent": "en-US",
+        "speed": 1.0,
+        "phone": false
+      },
+      {
+        "id": "eleanor",
+        "name": "Eleanor",
+        "role": "鋼琴老師",
+        "voice": "bf_isabella",
+        "accent": "en-GB",
+        "speed": 0.88,
+        "phone": false
+      },
+      {
+        "id": "daniel",
+        "name": "Daniel",
+        "role": "上一個房客",
+        "voice": "bm_lewis",
+        "accent": "en-GB",
+        "speed": 1.0,
+        "phone": true
+      }
+    ],
+    "audio": "audio/ep4.mp3",
+    "items": [
+      {
+        "id": "ep4-1",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep4-1.mp3",
+        "prompt": "Eleanor's question is about Maya's ____.",
+        "transcript": "Eleanor's question is about Maya's memories.",
+        "accepted": [
+          "memories"
+        ],
+        "forms": [
+          "memory"
+        ],
+        "confusables": [],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "I'm so sorry I'm late. Actually, I didn't know there was a lesson.",
+            "sound": "clock",
+            "start": 2.35,
+            "end": 6.04
+          },
+          {
+            "who": "eleanor",
+            "text": "Nobody ever does. Leave the door alone, my dear. It won't open until you've answered one question.",
+            "start": 6.39,
+            "end": 12.71
+          },
+          {
+            "who": "maya",
+            "text": "Is it about music? Because I can't play anything.",
+            "start": 13.06,
+            "end": 15.94
+          },
+          {
+            "who": "eleanor",
+            "text": "No, not music. It's about your {memories}.",
+            "start": 16.29,
+            "end": 19.06
+          },
+          {
+            "who": "eleanor",
+            "text": "If you could live one hour of your life again, which hour would it be?",
+            "pause": 0.8,
+            "after": "note",
+            "start": 19.86,
+            "end": 23.74
+          }
+        ]
+      },
+      {
+        "id": "ep4-2",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep4-2.mp3",
+        "prompt": "Maya would choose an hour in her grandfather's ____.",
+        "transcript": "Maya would choose an hour in her grandfather's garage.",
+        "accepted": [
+          "garage"
+        ],
+        "forms": [
+          "garages"
+        ],
+        "confusables": [
+          "garden"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "Any hour? My first day in England, maybe. I'm not sure.",
+            "start": 27.39,
+            "end": 30.61
+          },
+          {
+            "who": "eleanor",
+            "text": "Don't hurry. I'll play while you think.",
+            "start": 30.96,
+            "end": 33.18
+          },
+          {
+            "who": "maya",
+            "text": "It was a Sunday, and I was nine. I was in my grandfather's garden. No, it was raining. We were in the {garage}.",
+            "sound": "music",
+            "start": 36.18,
+            "end": 42.6
+          },
+          {
+            "who": "eleanor",
+            "text": "And what happened there?",
+            "start": 42.95,
+            "end": 44.66
+          },
+          {
+            "who": "maya",
+            "text": "Nothing, really. We repaired an old radio, and he sang. I'd love to hear that again.",
+            "start": 45.01,
+            "end": 49.87
+          },
+          {
+            "who": "eleanor",
+            "text": "There. Did you hear the door?",
+            "sound": "silence",
+            "pause": 1.4,
+            "start": 51.42,
+            "end": 53.32
+          }
+        ]
+      },
+      {
+        "id": "ep4-3",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep4-3.mp3",
+        "prompt": "Eleanor needs an ____ for Daniel's letter.",
+        "transcript": "Eleanor needs an envelope for Daniel's letter.",
+        "accepted": [
+          "envelope"
+        ],
+        "forms": [
+          "envelopes"
+        ],
+        "confusables": [
+          "envelop"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "eleanor",
+            "text": "It's open now. That was the best answer I've had all year.",
+            "start": 53.87,
+            "end": 57.69
+          },
+          {
+            "who": "maya",
+            "text": "Thank you. Do you really write to all your students?",
+            "start": 58.04,
+            "end": 60.43
+          },
+          {
+            "who": "eleanor",
+            "text": "All except one. There's a boy upstairs. I hear him walking about, but he never comes down, so I don't know his name.",
+            "start": 60.78,
+            "end": 67.73
+          },
+          {
+            "who": "maya",
+            "text": "That's Daniel. Daniel Hargreave. There's no S at the end.",
+            "start": 68.08,
+            "end": 71.43
+          },
+          {
+            "who": "eleanor",
+            "text": "Then I'll write to him tonight. I've got a pen, and I've got plenty of paper. All I need is an {envelope}.",
+            "pause": 0.6,
+            "start": 72.03,
+            "end": 78.18
+          }
+        ]
+      },
+      {
+        "id": "ep4-4",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep4-4.mp3",
+        "prompt": "Date on Daniel's letter: ____ January",
+        "transcript": "Date on Daniel's letter: 14 January",
+        "accepted": [
+          "14"
+        ],
+        "forms": [],
+        "confusables": [
+          "4",
+          "40"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "What's that at the top of the page?",
+            "start": 78.73,
+            "end": 80.43
+          },
+          {
+            "who": "eleanor",
+            "text": "Only the date. The fourth of January. No, how silly of me. It's the {fourteenth}. Nineteen ninety-seven.",
+            "start": 80.78,
+            "end": 87.65
+          },
+          {
+            "who": "maya",
+            "text": "Nineteen ninety-seven?",
+            "pause": 0.9,
+            "start": 88.55,
+            "end": 89.94
+          },
+          {
+            "who": "eleanor",
+            "text": "Of course. What year did you think it was?",
+            "start": 90.29,
+            "end": 92.81
+          },
+          {
+            "who": "maya",
+            "text": "So this is the letter Daniel found. The one that was thirty years old.",
+            "pause": 0.9,
+            "start": 93.71,
+            "end": 97.57
+          },
+          {
+            "who": "eleanor",
+            "text": "And this one is yours, my dear. Don't read it until you're upstairs.",
+            "pause": 0.7,
+            "after": "note",
+            "start": 98.27,
+            "end": 102.49
+          }
+        ]
+      },
+      {
+        "id": "ep4-5",
+        "part": 1,
+        "qtype": "gap",
+        "audio": "audio/ep4-5.mp3",
+        "prompt": "Maya's letter says: ask Edwin about ____.",
+        "transcript": "Maya's letter says: ask Edwin about Whitby.",
+        "accepted": [
+          "Whitby"
+        ],
+        "forms": [],
+        "confusables": [
+          "Whitney"
+        ],
+        "maxWords": 1,
+        "source": "original",
+        "contentVersion": 1,
+        "lines": [
+          {
+            "who": "maya",
+            "text": "Daniel? Are you still there? I'm sorry. I was gone for almost an hour.",
+            "start": 106.14,
+            "end": 110.15
+          },
+          {
+            "who": "daniel",
+            "text": "An hour? You put the phone down forty seconds ago.",
+            "pause": 0.7,
+            "start": 110.85,
+            "end": 113.97
+          },
+          {
+            "who": "maya",
+            "text": "But I've got her letter in my hand. It was new a minute ago, and now the paper is yellow.",
+            "pause": 0.8,
+            "start": 114.77,
+            "end": 119.68
+          },
+          {
+            "who": "daniel",
+            "text": "What does it say?",
+            "start": 120.03,
+            "end": 121.01
+          },
+          {
+            "who": "maya",
+            "text": "Just one line. Ask Edwin about {Whitby}. W, H, I, T, B, Y.",
+            "pause": 0.6,
+            "start": 121.61,
+            "end": 126.21
+          },
+          {
+            "who": "daniel",
+            "text": "Be careful, Maya. Mr Pemberton never lets anybody say that name.",
+            "pause": 0.9,
+            "after": "note",
+            "start": 127.11,
+            "end": 131.34
+          }
+        ]
+      }
+    ],
+    "read": {
+      "title": "The Family That Sold the Time",
+      "first": 1,
+      "letters": false,
+      "paragraphs": [
+        "Today, the correct time costs nothing. It appears on every phone and computer, and few people ever ask where it comes from. In London in the nineteenth century, things were very different. The clocks and watches of the city did not always agree with each other, and many of them ran a little fast or a little slow. Anyone who needed the exact time had to get it from somebody else. For more than a hundred years, one family ran a business that carried it through the streets.",
+        "The best place to find the right time was the Royal Observatory at Greenwich, a few miles south-east of the city centre. From 1833, a large ball on the roof of the Observatory dropped at exactly one o'clock every day, so that sailors on the River Thames could check their clocks before they went to sea. This was a great help to ships. However, the ball gave the time only once a day, and only to people who were near enough to see it. Anyone who looked up a moment too late had to wait until the following afternoon.",
+        "In 1836, John Henry Belville, who was an assistant at the Observatory, started a more convenient service. It depended on a very accurate pocket watch made by John Arnold in the 1790s. The watch had been built for a royal duke, and its case was gold. It is said that Belville replaced the gold with silver, because he was afraid that thieves would notice it. Once a week the watch was set to the correct time in Greenwich, and then it was taken to customers all over London. There were about two hundred of them, and many made clocks for ships. Each customer paid a yearly fee.",
+        "When Belville died in 1856, the service could easily have ended. Instead, his customers asked his widow, Maria, to continue it, and she did so for thirty-six years. In 1892, when she was over eighty, she retired and her daughter Ruth took over. Ruth gave the watch a name: she called it Arnold. Every Monday she travelled to Greenwich, where she arrived at about nine o'clock. The staff checked Arnold and gave her a certificate, which showed that the watch was correct. Then she set off to see her customers. In 1908 there were about forty of them, and their addresses stretched from the docks in the east to wealthy districts in the west.",
+        "By that time, Ruth had serious competition. Since 1852, the Observatory had been sending out time signals by electric telegraph, and private companies now sold a similar service to shops and offices. In 1908, St John Wynne, a director of one of these companies, gave a talk in London. He described Ruth's methods as 'amusingly out of date', and he hinted that being a woman had helped her to find customers. The Times printed a report of the talk, but it did not mention that Wynne worked for a rival business. Journalists hurried to Ruth's door. The result was not what Wynne had wanted. More people asked for her service, and Ruth said that he had simply given her free advertising.",
+        "Why did people still pay for a visit when electricity could do the same job? One reason was probably trust. The electric signals sometimes failed, and customers complained about them. Arnold, by contrast, was correct to about a tenth of a second when it left Greenwich. Ruth's customers also needed no special equipment, only a door for her to knock on. It is possible, too, that some of them simply looked forward to seeing her.",
+        "In the end, newer inventions brought the exact time into ordinary homes. The BBC began to broadcast a time signal in 1924. Twelve years later, a 'speaking clock' was introduced in London: people dialled a number on the telephone, and a recorded voice told them the time. Even so, Ruth did not stop work until 1940, when she was in her eighties and the war had made the streets dangerous. She died three years later and left Arnold to the Clockmakers' Company, an old London organisation. The watch now belongs to its museum collection, which is kept at the Science Museum. Visitors who want to know whether it is still right can look at their phones."
+      ],
+      "groups": [
+        {
+          "kind": "gap",
+          "flow": false,
+          "title": "A family that sold the time",
+          "lead": "Complete the notes. Choose ONE WORD ONLY from the passage for each answer.",
+          "questions": [
+            {
+              "text": "ships could set their clocks when a ___ fell at one o'clock",
+              "answer": "ball",
+              "why": "dropped 換成 fell，sailors on the River Thames 換成 ships。",
+              "evidence": "a large ball on the roof of the Observatory dropped at exactly one o'clock every day",
+              "forms": [
+                "balls"
+              ],
+              "head": "Before 1836"
+            },
+            {
+              "text": "the case was changed from gold to ___, possibly to avoid attracting thieves",
+              "answer": "silver",
+              "why": "replaced the gold with 後面就是換上去的材料。possibly 對應 It is said that，表示不確定。",
+              "evidence": "It is said that Belville replaced the gold with silver",
+              "head": "The watch"
+            },
+            {
+              "text": "customers paid a ___ every year",
+              "answer": "fee",
+              "why": "yearly 換成 every year。",
+              "evidence": "Each customer paid a yearly fee.",
+              "forms": [
+                "fees"
+              ],
+              "head": "The service"
+            },
+            {
+              "text": "in 1892, Maria stopped working and her ___ became responsible for the service",
+              "answer": "daughter",
+              "why": "retired 換成 stopped working，took over 換成 became responsible for。",
+              "evidence": "she retired and her daughter Ruth took over",
+              "forms": [
+                "daughters"
+              ]
+            },
+            {
+              "text": "at Greenwich, she received a ___ as proof that the watch was right",
+              "answer": "certificate",
+              "why": "gave her 換成 she received，showed that the watch was correct 換成 proof that the watch was right。",
+              "evidence": "gave her a certificate, which showed that the watch was correct",
+              "forms": [
+                "certificates",
+                "certified"
+              ],
+              "head": "Ruth's work"
+            },
+            {
+              "text": "a talk that criticised her became free ___ for her business",
+              "answer": "advertising",
+              "why": "Wynne 的演講本來要批評她，結果等於免費替她打廣告。",
+              "evidence": "Ruth said that he had simply given her free advertising",
+              "forms": [
+                "advertise",
+                "advertised",
+                "advertisement",
+                "advertisements"
+              ]
+            },
+            {
+              "text": "1936: telephone users could hear the time from a recorded ___",
+              "answer": "voice",
+              "why": "people dialled a number on the telephone 換成 telephone users。1936 是 1924 再加 twelve years。",
+              "evidence": "people dialled a number on the telephone, and a recorded voice told them the time",
+              "forms": [
+                "voices"
+              ],
+              "head": "Later inventions"
+            }
+          ]
+        },
+        {
+          "kind": "match",
+          "lead": "Match each statement with the correct person or organisation, A–H. There are more names than statements.",
+          "title": "People and organisations",
+          "options": [
+            [
+              "A",
+              "John Arnold"
+            ],
+            [
+              "B",
+              "The BBC"
+            ],
+            [
+              "C",
+              "John Henry Belville"
+            ],
+            [
+              "D",
+              "Maria Belville"
+            ],
+            [
+              "E",
+              "Ruth Belville"
+            ],
+            [
+              "F",
+              "The Clockmakers' Company"
+            ],
+            [
+              "G",
+              "The Times"
+            ],
+            [
+              "H",
+              "St John Wynne"
+            ]
+          ],
+          "questions": [
+            {
+              "text": "began the business while working at the Observatory",
+              "answer": "C",
+              "why": "was an assistant at the Observatory 換成 working at the Observatory，started 換成 began。",
+              "evidence": "who was an assistant at the Observatory, started a more convenient service"
+            },
+            {
+              "text": "produced an object that one family used for over a hundred years",
+              "answer": "A",
+              "why": "made 換成 produced。Arnold 也是那只錶的名字，因為錶是他做的。",
+              "evidence": "a very accurate pocket watch made by John Arnold in the 1790s"
+            },
+            {
+              "text": "kept the service going at the request of its customers",
+              "answer": "D",
+              "why": "asked 換成 at the request of，continue it 換成 kept the service going。原文只說 Ruth 接手，沒說是客戶要求的。",
+              "evidence": "his customers asked his widow, Maria, to continue it"
+            },
+            {
+              "text": "suggested that somebody had been given an unfair advantage",
+              "answer": "H",
+              "why": "hinted 換成 suggested。他暗示 Ruth 是靠女性的身分才找到客戶，意思就是不公平的優勢。",
+              "evidence": "he hinted that being a woman had helped her to find customers"
+            },
+            {
+              "text": "left out a fact that readers might have found useful",
+              "answer": "G",
+              "why": "did not mention 換成 left out。報導沒說 Wynne 是競爭對手，讀者就不知道他為什麼要批評。",
+              "evidence": "it did not mention that Wynne worked for a rival business"
+            },
+            {
+              "text": "became the owner of the watch after a death",
+              "answer": "F",
+              "why": "left Arnold to 是把錶遺贈給對方，所以對方成了新主人。",
+              "evidence": "She died three years later and left Arnold to the Clockmakers' Company"
+            }
+          ]
+        }
+      ]
+    },
+    "speak": {
+      "topic": "Describe an afternoon or evening that you would like to live again.",
+      "points": [
+        "when it was",
+        "who you were with",
+        "what you did",
+        "and explain why you would like to live it again"
+      ],
+      "phrases": [
+        "If I could go back to one evening, it would be ...",
+        "What I remember most is ...",
+        "Nothing special happened, but ..."
+      ],
+      "voice": "bm_george",
+      "accent": "en-GB",
+      "audio": "audio/ep4-speak.mp3",
+      "sample": "If I could go back to one evening, it would be a night about six years ago, when the electricity went off in our whole street. There had been a big storm, and I was at home with my parents and my little brother. Normally, each of us would have been in a different room, looking at a screen. But that night there was nothing else to do, so we all sat on the balcony with one small torch. My father told us how he had met my mother, and she kept saying, no, that's not what happened. We also ate all the ice cream, because the freezer had stopped working. What I remember most is how slowly the time went by, in a good way. When the lights came back on at about eleven, we were actually a bit disappointed. Nothing special happened, but that's exactly why I'd like to have that evening back. My brother lives abroad now, and the four of us are hardly ever in the same room."
+    },
+    "write": {
+      "topic": "Many people say that they never have enough time. Some believe this is because they work too much. Others believe it is because they waste their free time. Which reason do you think is more important?",
+      "instruction": "Give one main reason and one example.",
+      "min": 80,
+      "tips": [
+        "第一句就說你認為哪個原因比較重要",
+        "可以先承認另一個原因也有道理，再說為什麼不是重點",
+        "例子裡放一個具體的數字，例如每天幾小時",
+        "最後用一句話收尾"
+      ],
+      "sample": "In my view, people are short of time mainly because they waste their free hours. It is true that some jobs involve very long days. However, many people with ordinary working hours have the same complaint. The real problem is that small habits take more time than we notice. For example, I used to check my phone for a few minutes after dinner. When I measured this for a week, I discovered that it took almost two hours every evening. I now leave my phone in another room, and I have time to read again. Therefore, we should look at our habits before we blame our jobs."
+    }
   }
 ]

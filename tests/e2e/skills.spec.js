@@ -102,7 +102,7 @@ test("one short part a day: the passage takes two sittings", async ({ page }) =>
   expect((await rows(page, "attempt")).filter(r => r.milestone === "task").map(r => r.itemId).sort()).toEqual(["ep1-read-1", "ep1-read-2"]);
 });
 
-test("reading: all three passages are open from the start and add up", async ({ page }) => {
+test("reading: all passages are open from the start and add up", async ({ page }) => {
   await openApp(page);
   // A result from the old short passage must not count towards the new total
   await put(page, "attempt", [{ id: "old", milestone: "task", itemId: "ep1-read", skill: "read", input: "T,F,NG,F,NG", seconds: 60, correct: 5, total: 5, createdAt: ago(1) }]);
@@ -124,7 +124,8 @@ test("reading: all three passages are open from the start and add up", async ({ 
     await fits(page);
     await page.locator("#finish").click();
   }
-  await expect(page.locator("#reading-total")).toHaveText("3 篇合計，40 題答對 40 題。");
+  const all = episodes.flatMap(flat).length;
+  await expect(page.locator("#reading-total")).toHaveText(`${episodes.length} 篇合計，${all} 題答對 ${all} 題。`);
 });
 
 test("reading on a computer: text and questions side by side", async ({ page }) => {

@@ -187,9 +187,9 @@ export function readScreen({ ep, save, done, half }: Options & { half?: 1 | 2 })
   return root;
 }
 
-const LEVEL = ["較簡單", "中等", "較難"];
+const LEVEL = ["較簡單", "中等", "較難"]; // passages come in sets of three
 
-// All three passages are always open: they do not give the story away
+// All passages are always open: they do not give the story away
 export function readingList(episodes: Episode[], tasks: TaskRow[], open: (ep: Episode) => void): HTMLElement {
   const scores = episodes.map(ep => readingScore(ep, tasks));
   const state = (ep: Episode, n: number) => {
@@ -201,6 +201,6 @@ export function readingList(episodes: Episode[], tasks: TaskRow[], open: (ep: Ep
       : `不算每天的份，有 ${WHOLE} 分鐘空檔再做一篇。`),
     h("ul", { id: "reading", class: "past" }, ...episodes.map((ep, n) => h("li", {},
       h("button", { type: "button", onclick: () => open(ep) },
-        h("small", {}, `${LEVEL[n] ? `${LEVEL[n]}，` : ""}${state(ep, n)}`),
+        h("small", {}, `${LEVEL[n % LEVEL.length]}，${state(ep, n)}`),
         h("span", { lang: "en" }, ep.read.title))))));
 }
