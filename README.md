@@ -49,6 +49,7 @@ WSL 缺少瀏覽器的系統函式庫又不想用 sudo 時，可用 conda-forge 
 
 - `accepted` 第一個是標準答案，用英式拼法。常見的美式拼法由 `src/spelling.ts` 自動接受。
 - 聽起來像但意思不同的字放 `confusables`，詞形變化放 `forms`。
+- 中文寫在 `zh`（整句）和 `wordZh`（要填的字），答題後才顯示；答案是純數字時不寫 `wordZh`。
 - 文字和念法不同時（金額、日期），念法寫在 `speech`。
 
 音檔由 [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M)（Apache-2.0）在 CPU 上產生：

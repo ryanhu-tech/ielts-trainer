@@ -35,6 +35,8 @@
         "audio": "audio/ep1-1.mp3",
         "prompt": "The last student left because the house was too ____.",
         "transcript": "The last student left because the house was too quiet.",
+        "zh": "上一位學生搬走，是因為房子太安靜了。",
+        "wordZh": "安靜的",
         "accepted": [
           "quiet"
         ],
@@ -89,6 +91,7 @@
         "audio": "audio/ep1-2.mp3",
         "prompt": "Rent: £____ a week",
         "transcript": "Rent: £85 a week",
+        "zh": "租金：每週 85 英鎊",
         "accepted": [
           "85",
           "£85"
@@ -129,6 +132,8 @@
         "audio": "audio/ep1-3.mp3",
         "prompt": "House rule: do not open the old ____.",
         "transcript": "House rule: do not open the old cupboard.",
+        "zh": "住屋規定：不要打開那個舊櫥櫃。",
+        "wordZh": "櫥櫃",
         "accepted": [
           "cupboard"
         ],
@@ -170,6 +175,8 @@
         "audio": "audio/ep1-4.mp3",
         "prompt": "Visit the house on ____ at 4 o'clock.",
         "transcript": "Visit the house on Thursday at 4 o'clock.",
+        "zh": "星期四下午 4 點去看房子。",
+        "wordZh": "星期四",
         "accepted": [
           "Thursday"
         ],
@@ -218,6 +225,8 @@
         "audio": "audio/ep1-5.mp3",
         "prompt": "The nearest ____ is five miles away.",
         "transcript": "The nearest neighbour is five miles away.",
+        "zh": "最近的鄰居在五英里外。",
+        "wordZh": "鄰居",
         "accepted": [
           "neighbour"
         ],
@@ -470,6 +479,8 @@
         "audio": "audio/ep2-1.mp3",
         "prompt": "Mr Pemberton is currently in ____.",
         "transcript": "Mr Pemberton is currently in hospital.",
+        "zh": "Pemberton 先生目前正在住院。",
+        "wordZh": "醫院",
         "accepted": [
           "hospital"
         ],
@@ -526,6 +537,8 @@
         "audio": "audio/ep2-2.mp3",
         "prompt": "Previous student: Daniel ____",
         "transcript": "Previous student: Daniel Hargreave",
+        "zh": "前一位學生：Daniel Hargreave",
+        "wordZh": "姓氏，音近「哈格里夫」",
         "accepted": [
           "Hargreave"
         ],
@@ -570,6 +583,7 @@
         "audio": "audio/ep2-3.mp3",
         "prompt": "Nobody has played the piano for ____ years.",
         "transcript": "Nobody has played the piano for 13 years.",
+        "zh": "已經 13 年沒有人彈過這架鋼琴了。",
         "accepted": [
           "13"
         ],
@@ -617,6 +631,8 @@
         "audio": "audio/ep2-4.mp3",
         "prompt": "The bedroom is cold, so Maya will need extra ____.",
         "transcript": "The bedroom is cold, so Maya will need extra blankets.",
+        "zh": "臥室很冷，所以 Maya 會需要更多毯子。",
+        "wordZh": "毯子",
         "accepted": [
           "blankets"
         ],
@@ -662,6 +678,8 @@
         "audio": "audio/ep2-5.mp3",
         "prompt": "The ____ is hidden inside the clock.",
         "transcript": "The key is hidden inside the clock.",
+        "zh": "鑰匙藏在時鐘裡面。",
+        "wordZh": "鑰匙",
         "accepted": [
           "key"
         ],
@@ -967,6 +985,8 @@
         "audio": "audio/ep3-1.mp3",
         "prompt": "The strange things always start at ____.",
         "transcript": "The strange things always start at midnight.",
+        "zh": "怪事總是在午夜開始。",
+        "wordZh": "午夜",
         "accepted": [
           "midnight"
         ],
@@ -1019,6 +1039,8 @@
         "audio": "audio/ep3-2.mp3",
         "prompt": "The old cupboard is full of ____.",
         "transcript": "The old cupboard is full of letters.",
+        "zh": "那個舊櫥櫃裡裝滿了信。",
+        "wordZh": "信件",
         "accepted": [
           "letters"
         ],
@@ -1066,6 +1088,8 @@
         "audio": "audio/ep3-3.mp3",
         "prompt": "Eleanor wrote to give each student some ____.",
         "transcript": "Eleanor wrote to give each student some advice.",
+        "zh": "Eleanor 寫信給每位學生，提供一些建議。",
+        "wordZh": "建議（不可數）",
         "accepted": [
           "advice"
         ],
@@ -1112,6 +1136,7 @@
         "audio": "audio/ep3-4.mp3",
         "prompt": "Daniel's letter was written ____ years ago.",
         "transcript": "Daniel's letter was written 30 years ago.",
+        "zh": "Daniel 的信是 30 年前寫的。",
         "accepted": [
           "30"
         ],
@@ -1161,6 +1186,8 @@
         "audio": "audio/ep3-5.mp3",
         "prompt": "There is a ____ on top of the piano.",
         "transcript": "There is a candle on top of the piano.",
+        "zh": "鋼琴上面有一根蠟燭。",
+        "wordZh": "蠟燭",
         "accepted": [
           "candle"
         ],
@@ -1478,6 +1505,8 @@
         "audio": "audio/ep4-1.mp3",
         "prompt": "Eleanor's question is about Maya's ____.",
         "transcript": "Eleanor's question is about Maya's memories.",
+        "zh": "Eleanor 的問題和 Maya 的回憶有關。",
+        "wordZh": "回憶",
         "accepted": [
           "memories"
         ],
@@ -1531,6 +1560,8 @@
         "audio": "audio/ep4-2.mp3",
         "prompt": "Maya would choose an hour in her grandfather's ____.",
         "transcript": "Maya would choose an hour in her grandfather's garage.",
+        "zh": "Maya 會選擇在祖父車庫裡度過的一個小時。",
+        "wordZh": "車庫",
         "accepted": [
           "garage"
         ],
@@ -1592,6 +1623,8 @@
         "audio": "audio/ep4-3.mp3",
         "prompt": "Eleanor needs an ____ for Daniel's letter.",
         "transcript": "Eleanor needs an envelope for Daniel's letter.",
+        "zh": "Eleanor 需要一個信封來裝 Daniel 的信。",
+        "wordZh": "信封",
         "accepted": [
           "envelope"
         ],
@@ -1643,6 +1676,7 @@
         "audio": "audio/ep4-4.mp3",
         "prompt": "Date on Daniel's letter: ____ January",
         "transcript": "Date on Daniel's letter: 14 January",
+        "zh": "Daniel 信上的日期：1 月 14 日",
         "accepted": [
           "14"
         ],
@@ -1704,6 +1738,8 @@
         "audio": "audio/ep4-5.mp3",
         "prompt": "Maya's letter says: ask Edwin about ____.",
         "transcript": "Maya's letter says: ask Edwin about Whitby.",
+        "zh": "Maya 的信上寫著：去問 Edwin 關於 Whitby 的事。",
+        "wordZh": "地名，英國的海邊小鎮惠特比",
         "accepted": [
           "Whitby"
         ],
@@ -2006,6 +2042,7 @@
         "audio": "audio/ep5-1.mp3",
         "prompt": "Mr Pemberton is now in ward ____.",
         "transcript": "Mr Pemberton is now in ward 19.",
+        "zh": "Pemberton 先生現在在 19 號病房。",
         "accepted": [
           "19"
         ],
@@ -2060,6 +2097,8 @@
         "audio": "audio/ep5-2.mp3",
         "prompt": "Mr Pemberton was too ____ to tell Maya about the piano.",
         "transcript": "Mr Pemberton was too embarrassed to tell Maya about the piano.",
+        "zh": "Pemberton 先生太難為情，不好意思告訴 Maya 鋼琴的事。",
+        "wordZh": "難為情的；尷尬的",
         "accepted": [
           "embarrassed"
         ],
@@ -2115,6 +2154,8 @@
         "audio": "audio/ep5-3.mp3",
         "prompt": "Eleanor gave her only concert in ____ 1974.",
         "transcript": "Eleanor gave her only concert in August 1974.",
+        "zh": "Eleanor 唯一的一場音樂會是在 1974 年 8 月舉行的。",
+        "wordZh": "八月",
         "accepted": [
           "August"
         ],
@@ -2175,6 +2216,8 @@
         "audio": "audio/ep5-4.mp3",
         "prompt": "He missed the concert because a ____ was ill.",
         "transcript": "He missed the concert because a colleague was ill.",
+        "zh": "他錯過了那場音樂會，因為有位同事生病了。",
+        "wordZh": "同事",
         "accepted": [
           "colleague"
         ],
@@ -2229,6 +2272,8 @@
         "audio": "audio/ep5-5.mp3",
         "prompt": "The old ticket is in a box of ____.",
         "transcript": "The old ticket is in a box of photographs.",
+        "zh": "那張舊門票在一個裝照片的盒子裡。",
+        "wordZh": "照片",
         "accepted": [
           "photographs"
         ],
@@ -2554,6 +2599,7 @@
         "audio": "audio/ep6-1.mp3",
         "prompt": "Mr Pemberton's old ticket is for row A, seat ____.",
         "transcript": "Mr Pemberton's old ticket is for row A, seat 27.",
+        "zh": "Pemberton 先生的舊門票是 A 排 27 號座位。",
         "accepted": [
           "27"
         ],
@@ -2600,6 +2646,8 @@
         "audio": "audio/ep6-2.mp3",
         "prompt": "Mr Pemberton is wearing a suit because it is his wedding ____.",
         "transcript": "Mr Pemberton is wearing a suit because it is his wedding anniversary.",
+        "zh": "Pemberton 先生穿著西裝，因為今天是他的結婚紀念日。",
+        "wordZh": "週年紀念日",
         "accepted": [
           "anniversary"
         ],
@@ -2652,6 +2700,8 @@
         "audio": "audio/ep6-3.mp3",
         "prompt": "He would like to hear the whole concert, even the ____.",
         "transcript": "He would like to hear the whole concert, even the pauses.",
+        "zh": "他想聽完整場音樂會，連停頓也不想錯過。",
+        "wordZh": "停頓",
         "accepted": [
           "pauses"
         ],
@@ -2718,6 +2768,8 @@
         "audio": "audio/ep6-4.mp3",
         "prompt": "When the piano stopped, they could all hear ____.",
         "transcript": "When the piano stopped, they could all hear applause.",
+        "zh": "鋼琴聲停下時，他們都聽得到掌聲。",
+        "wordZh": "掌聲",
         "accepted": [
           "applause"
         ],
@@ -2775,6 +2827,8 @@
         "audio": "audio/ep6-5.mp3",
         "prompt": "The new letter is for somebody called Leo ____.",
         "transcript": "The new letter is for somebody called Leo Cavanagh.",
+        "zh": "新的那封信是要給一個叫 Leo Cavanagh 的人。",
+        "wordZh": "姓氏，音近「卡瓦納」",
         "accepted": [
           "Cavanagh"
         ],

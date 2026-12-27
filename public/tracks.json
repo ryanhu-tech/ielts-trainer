@@ -34,6 +34,8 @@
         "audio": "audio/t1-1.mp3",
         "prompt": "Ben will join the class for ____.",
         "transcript": "Ben will join the class for beginners.",
+        "zh": "Ben 會參加初學者的課程。",
+        "wordZh": "初學者",
         "accepted": [
           "beginners"
         ],
@@ -86,6 +88,8 @@
         "audio": "audio/t1-2.mp3",
         "prompt": "The class is on ____ evenings.",
         "transcript": "The class is on Thursday evenings.",
+        "zh": "這堂課在每週四晚上上課。",
+        "wordZh": "星期四",
         "accepted": [
           "Thursday"
         ],
@@ -126,6 +130,7 @@
         "audio": "audio/t1-3.mp3",
         "prompt": "This course lasts ____ weeks.",
         "transcript": "This course lasts 8 weeks.",
+        "zh": "這個課程為期 8 週。",
         "accepted": [
           "8"
         ],
@@ -158,6 +163,8 @@
         "audio": "audio/t1-4.mp3",
         "prompt": "Apart from swimming things, Ben must bring a ____.",
         "transcript": "Apart from swimming things, Ben must bring a towel.",
+        "zh": "除了游泳用品，Ben 還必須帶一條毛巾。",
+        "wordZh": "毛巾",
         "accepted": [
           "towel"
         ],
@@ -196,6 +203,8 @@
         "audio": "audio/t1-5.mp3",
         "prompt": "Students who show a card get a ____.",
         "transcript": "Students who show a card get a discount.",
+        "zh": "出示學生證的學生可以享有折扣。",
+        "wordZh": "折扣",
         "accepted": [
           "discount"
         ],
@@ -240,6 +249,8 @@
         "audio": "audio/t1-6.mp3",
         "prompt": "On the first evening, everybody meets in the ____ next to reception.",
         "transcript": "On the first evening, everybody meets in the corridor next to reception.",
+        "zh": "第一天晚上，大家在接待處旁邊的走廊集合。",
+        "wordZh": "走廊",
         "accepted": [
           "corridor"
         ],
@@ -311,6 +322,8 @@
         "audio": "audio/t2-1.mp3",
         "prompt": "Laura probably left her bag on the ____.",
         "transcript": "Laura probably left her bag on the platform.",
+        "zh": "Laura 很可能把她的包包忘在月台上了。",
+        "wordZh": "月台",
         "accepted": [
           "platform"
         ],
@@ -357,6 +370,8 @@
         "audio": "audio/t2-2.mp3",
         "prompt": "The bag is made of ____.",
         "transcript": "The bag is made of leather.",
+        "zh": "這個包包是皮革製的。",
+        "wordZh": "皮革",
         "accepted": [
           "leather"
         ],
@@ -401,6 +416,8 @@
         "audio": "audio/t2-3.mp3",
         "prompt": "The most valuable thing in the bag was some ____.",
         "transcript": "The most valuable thing in the bag was some jewellery.",
+        "zh": "包包裡最貴重的東西是一些珠寶。",
+        "wordZh": "珠寶；首飾",
         "accepted": [
           "jewellery"
         ],
@@ -431,6 +448,8 @@
         "audio": "audio/t2-4.mp3",
         "prompt": "The label shows her old phone number and her email ____.",
         "transcript": "The label shows her old phone number and her email address.",
+        "zh": "標籤上有她的舊電話號碼和電子郵件地址。",
+        "wordZh": "地址",
         "accepted": [
           "address"
         ],
@@ -463,6 +482,8 @@
         "audio": "audio/t2-5.mp3",
         "prompt": "After thirty days, ordinary items are given to a ____.",
         "transcript": "After thirty days, ordinary items are given to a charity.",
+        "zh": "三十天後，一般物品會送給慈善機構。",
+        "wordZh": "慈善機構",
         "accepted": [
           "charity"
         ],
@@ -495,6 +516,8 @@
         "audio": "audio/t2-6.mp3",
         "prompt": "When she collects the bag, Laura must show some ____.",
         "transcript": "When she collects the bag, Laura must show some identification.",
+        "zh": "Laura 領取包包時，必須出示身分證明。",
+        "wordZh": "身分證明",
         "accepted": [
           "identification"
         ],
@@ -556,6 +579,8 @@
         "audio": "audio/t3-1.mp3",
         "prompt": "The land was bought by a group of local ____.",
         "transcript": "The land was bought by a group of local neighbours.",
+        "zh": "這塊地是由一群當地居民買下的。",
+        "wordZh": "鄰居；附近居民",
         "accepted": [
           "neighbours"
         ],
@@ -600,6 +625,8 @@
         "audio": "audio/t3-2.mp3",
         "prompt": "The guide thinks the best season to visit is ____.",
         "transcript": "The guide thinks the best season to visit is autumn.",
+        "zh": "導覽員認為最適合造訪的季節是秋天。",
+        "wordZh": "秋天",
         "accepted": [
           "autumn"
         ],
@@ -638,6 +665,8 @@
         "audio": "audio/t3-3.mp3",
         "prompt": "After the storm, the path in the woods is covered with ____.",
         "transcript": "After the storm, the path in the woods is covered with branches.",
+        "zh": "暴風雨過後，樹林裡的小路上滿是樹枝。",
+        "wordZh": "樹枝",
         "accepted": [
           "branches"
         ],
@@ -676,6 +705,8 @@
         "audio": "audio/t3-4.mp3",
         "prompt": "The birds build their nests on an ____ in the lake.",
         "transcript": "The birds build their nests on an island in the lake.",
+        "zh": "這些鳥在湖中的一座島上築巢。",
+        "wordZh": "島",
         "accepted": [
           "island"
         ],
@@ -714,6 +745,8 @@
         "audio": "audio/t3-5.mp3",
         "prompt": "Visitors can borrow ____ from the guide.",
         "transcript": "Visitors can borrow binoculars from the guide.",
+        "zh": "遊客可以向導覽員借雙筒望遠鏡。",
+        "wordZh": "雙筒望遠鏡",
         "accepted": [
           "binoculars"
         ],
@@ -752,6 +785,8 @@
         "audio": "audio/t3-6.mp3",
         "prompt": "This year, the café paid for a new ____.",
         "transcript": "This year, the café paid for a new bridge.",
+        "zh": "今年，咖啡館出錢蓋了一座新橋。",
+        "wordZh": "橋",
         "accepted": [
           "bridge"
         ],
@@ -823,6 +858,8 @@
         "audio": "audio/t4-1.mp3",
         "prompt": "The students want to look at waste from ____.",
         "transcript": "The students want to look at waste from households.",
+        "zh": "這些學生想研究家庭產生的廢棄物。",
+        "wordZh": "家庭；住戶",
         "accepted": [
           "households"
         ],
@@ -869,6 +906,8 @@
         "audio": "audio/t4-2.mp3",
         "prompt": "Dr Lane may say that their ____ is too narrow.",
         "transcript": "Dr Lane may say that their sample is too narrow.",
+        "zh": "Lane 博士可能會說他們的樣本範圍太窄。",
+        "wordZh": "樣本",
         "accepted": [
           "sample"
         ],
@@ -916,6 +955,8 @@
         "audio": "audio/t4-3.mp3",
         "prompt": "Many people forget the food at the back of the ____.",
         "transcript": "Many people forget the food at the back of the refrigerator.",
+        "zh": "很多人會忘記冰箱深處的食物。",
+        "wordZh": "冰箱",
         "accepted": [
           "refrigerator"
         ],
@@ -954,6 +995,8 @@
         "audio": "audio/t4-4.mp3",
         "prompt": "Priya wants to take out the ____.",
         "transcript": "Priya wants to take out the definitions.",
+        "zh": "Priya 想刪掉那些定義。",
+        "wordZh": "定義",
         "accepted": [
           "definitions"
         ],
@@ -994,6 +1037,8 @@
         "audio": "audio/t4-5.mp3",
         "prompt": "They will finish the presentation with a ____.",
         "transcript": "They will finish the presentation with a recipe.",
+        "zh": "他們會用一份食譜來結束簡報。",
+        "wordZh": "食譜",
         "accepted": [
           "recipe"
         ],
@@ -1034,6 +1079,8 @@
         "audio": "audio/t4-6.mp3",
         "prompt": "Last time, they lost marks because of their ____.",
         "transcript": "Last time, they lost marks because of their references.",
+        "zh": "上次他們因為參考文獻而被扣分。",
+        "wordZh": "參考文獻",
         "accepted": [
           "references"
         ],
@@ -1102,6 +1149,8 @@
         "audio": "audio/t5-1.mp3",
         "prompt": "Asphalt and ____ store the sun's heat during the day.",
         "transcript": "Asphalt and concrete store the sun's heat during the day.",
+        "zh": "柏油和混凝土在白天會儲存太陽的熱。",
+        "wordZh": "混凝土",
         "accepted": [
           "concrete"
         ],
@@ -1144,6 +1193,8 @@
         "audio": "audio/t5-2.mp3",
         "prompt": "The difference is usually greatest a few hours after ____.",
         "transcript": "The difference is usually greatest a few hours after sunset.",
+        "zh": "溫差通常在日落後幾小時最大。",
+        "wordZh": "日落",
         "accepted": [
           "sunset"
         ],
@@ -1183,6 +1234,8 @@
         "audio": "audio/t5-3.mp3",
         "prompt": "Trees cool the air by releasing water through their ____.",
         "transcript": "Trees cool the air by releasing water through their leaves.",
+        "zh": "樹木透過葉子釋放水分，使空氣變涼。",
+        "wordZh": "葉子（單數 leaf）",
         "accepted": [
           "leaves"
         ],
@@ -1223,6 +1276,8 @@
         "audio": "audio/t5-4.mp3",
         "prompt": "Tall buildings block the ____ that would carry heat away.",
         "transcript": "Tall buildings block the breeze that would carry heat away.",
+        "zh": "高樓擋住了原本可以把熱帶走的微風。",
+        "wordZh": "微風",
         "accepted": [
           "breeze"
         ],
@@ -1255,6 +1310,8 @@
         "audio": "audio/t5-5.mp3",
         "prompt": "In hot weather, cities use more ____.",
         "transcript": "In hot weather, cities use more electricity.",
+        "zh": "天氣炎熱時，城市會用掉更多電。",
+        "wordZh": "電；電力",
         "accepted": [
           "electricity"
         ],
@@ -1294,6 +1351,8 @@
         "audio": "audio/t5-6.mp3",
         "prompt": "A quick solution is to change the ____ of roofs.",
         "transcript": "A quick solution is to change the colour of roofs.",
+        "zh": "一個快速的解決辦法是改變屋頂的顏色。",
+        "wordZh": "顏色（美式拼法 color）",
         "accepted": [
           "colour"
         ],
@@ -1354,6 +1413,8 @@
         "audio": "audio/t6-1.mp3",
         "prompt": "In his experiments, Ebbinghaus was the only ____.",
         "transcript": "In his experiments, Ebbinghaus was the only volunteer.",
+        "zh": "在 Ebbinghaus 的實驗裡，他自己是唯一的受試者。",
+        "wordZh": "自願者；這裡指自願受試者",
         "accepted": [
           "volunteer"
         ],
@@ -1399,6 +1460,8 @@
         "audio": "audio/t6-2.mp3",
         "prompt": "He did not use real words because they have ____.",
         "transcript": "He did not use real words because they have meanings.",
+        "zh": "他沒有使用真正的單字，因為單字帶有意義。",
+        "wordZh": "意義",
         "accepted": [
           "meanings",
           "meaning"
@@ -1439,6 +1502,8 @@
         "audio": "audio/t6-3.mp3",
         "prompt": "After a fast start, forgetting becomes more ____.",
         "transcript": "After a fast start, forgetting becomes more gradual.",
+        "zh": "一開始忘得很快，之後遺忘的速度會變得比較緩慢。",
+        "wordZh": "逐漸的；緩慢的",
         "accepted": [
           "gradual"
         ],
@@ -1477,6 +1542,8 @@
         "audio": "audio/t6-4.mp3",
         "prompt": "The spacing effect is found in subjects from vocabulary to ____.",
         "transcript": "The spacing effect is found in subjects from vocabulary to mathematics.",
+        "zh": "從字彙到數學，各種科目都能看到間隔效應。",
+        "wordZh": "數學",
         "accepted": [
           "mathematics"
         ],
@@ -1517,6 +1584,8 @@
         "audio": "audio/t6-5.mp3",
         "prompt": "Many students avoid spacing because it does not feel ____.",
         "transcript": "Many students avoid spacing because it does not feel effective.",
+        "zh": "許多學生不採用間隔學習，因為感覺起來沒有效果。",
+        "wordZh": "有效的",
         "accepted": [
           "effective"
         ],
@@ -1558,6 +1627,8 @@
         "audio": "audio/t6-6.mp3",
         "prompt": "When you test yourself, your ____ show you what to practise.",
         "transcript": "When you test yourself, your mistakes show you what to practise.",
+        "zh": "自我測驗時，你犯的錯會告訴你該練習什麼。",
+        "wordZh": "錯誤",
         "accepted": [
           "mistakes"
         ],

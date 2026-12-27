@@ -1,7 +1,7 @@
 import type { Backup } from "./backup";
 import { save } from "./db";
 import { attempt as guarded, h, message, monthDay, toast } from "./dom";
-import { closest, compareLetters, grade, isNumber, type Letter, type Result } from "./grade";
+import { closest, compareLetters, grade, isNumber, type Letter } from "./grade";
 import { dialogue, type Person } from "./episode";
 import { mountKeyboard } from "./keyboard";
 import { KeyLog } from "./keylog";
@@ -226,14 +226,15 @@ export function practiceScreen({ queue: initial, data, keyboard, done, cast, sto
           return ready();
         }
       }
-      reveal(q, body, first!, listenNo === 2 ? result : null, error);
+      reveal(q, body, first!, row, error);
     };
   }
 
-  function reveal(q: Question, body: HTMLElement, first: Attempt, second: Result | null, error: ErrorRecord | null): void {
+  function reveal(q: Question, body: HTMLElement, first: Attempt, last: Attempt, error: ErrorRecord | null): void {
     const { item } = q;
-    const right = closest(first.input, item.accepted);
-    const ok = first.result === "correct";
+    // The first answer is scored; the screen compares the one just given
+    const right = closest(last.input, item.accepted);
+    const ok = first.result === "correct", fixed = !ok && last.result === "correct";
     const [before, after] = item.prompt.split("____");
     const next = h("button", { id: "next", class: "primary", type: "button", onclick: () => { audio?.pause(); index += 1; show(); } },
       index + 1 < queue.length ? (story ? "下一段" : "下一題") : story ? "聽完整集" : "看結果");
@@ -242,30 +243,34 @@ export function practiceScreen({ queue: initial, data, keyboard, done, cast, sto
       audio.currentTime = 0;
       await audio.play();
     }) }, item.lines ? "再聽一次這段" : "再聽一次這句");
-    const verdict = h("h1", { id: "verdict", class: ok ? "right" : "wrong" });
+    const verdict = h("h1", { id: "verdict", class: ok || fixed ? "right" : "wrong" });
     const due = h("p", { id: "due" });
     const refresh = () => {
-      verdict.textContent = describe(first);
+      verdict.textContent = fixed ? "第二次答對了" : describe({ ...last, knewWord: first.knewWord });
       due.textContent = error?.repaired ? "這個錯修好了。" : error && scored(first) ? `下次複習：${monthDay(error.due)}。` : "";
     };
     refresh();
 
     const parts: (Node | null)[] = [verdict];
-    if (!ok && first.input.trim()) {
-      const near = first.result === "spelling" || first.result === "inflection" || first.result === "confusable";
-      const diff = compareLetters(first.input.trim(), right);
+    if (last.result !== "correct" && last.input.trim()) {
+      const near = last.result === "spelling" || last.result === "inflection" || last.result === "confusable";
+      const diff = compareLetters(last.input.trim(), right);
       parts.push(h("dl", { class: "compare", lang: "en" },
         h("dt", { lang: "zh-Hant" }, "你寫的"), h("dd", { id: "typed", class: "typed" }, ...letters(diff.typed, near)),
         h("dt", { lang: "zh-Hant" }, "正確"), h("dd", { id: "right", class: "right" }, ...letters(diff.right, near))));
     }
     const shown = item.transcript.slice(before.length, item.transcript.length - after.length);
     parts.push(h("p", { id: "transcript", class: "sentence", lang: "en" }, ...sentence(before, h("span", { class: "gap" }, shown), after)));
-    if (second === "correct") parts.push(h("p", {}, "第二次聽就對了。"));
+    const meaning = h("div", { id: "meaning" },
+      item.zh ? h("p", { id: "zh" }, item.zh) : null,
+      item.wordZh ? h("p", { id: "word-zh" }, h("b", { lang: "en" }, shown), ` ${item.wordZh}`) : null);
+    if (meaning.childElementCount > 0) parts.push(meaning);
 
     if (ok || !scored(first) || isNumber(item)) {
       parts.push(due, next, replay);
     } else {
       next.disabled = true;
+      meaning.hidden = true; // seeing it first would answer the question below
       const know = (value: boolean, id: string, label: string) => {
         const b = h("button", { id, type: "button", "aria-pressed": "false", onclick: guarded("存檔", async () => {
           first.knewWord = value;
@@ -279,6 +284,7 @@ export function practiceScreen({ queue: initial, data, keyboard, done, cast, sto
           }
           for (const other of [yes, no]) other.setAttribute("aria-pressed", String(other === b));
           refresh();
+          meaning.hidden = false;
           next.disabled = false;
         }) }, label);
         return b;

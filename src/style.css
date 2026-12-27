@@ -99,6 +99,7 @@ h1.right { color: var(--right); }
 .notice { padding: .9rem 1rem; border: 2px solid var(--ink); border-radius: 10px; }
 .gap { background: var(--marker); font-weight: 700; padding: .1em .25em; }
 .nowrap { white-space: nowrap; }
+#meaning { display: grid; gap: .3rem; }
 .reading, .dock { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
 .slot { min-height: 84px; display: grid; align-content: end; }
 .submit { display: grid; gap: .3rem; }

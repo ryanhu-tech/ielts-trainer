@@ -20,6 +20,8 @@ test.describe("practice", () => {
     await fill(page, "315");
     await page.locator("#send-3").click();
     await expect(page.locator("#verdict")).toHaveText("答對了");
+    await expect(page.locator("#zh")).toHaveText(items[0].zh);
+    await expect(page.locator("#word-zh")).toHaveCount(0); // a number needs no translation
     await right(page);
 
     // 2: American spelling
@@ -38,10 +40,14 @@ test.describe("practice", () => {
     await listen(page);
     await fill(page, "participants");
     await page.locator("#send-again").click();
-    await expect(page.locator("#verdict")).toContainText("字尾錯");
-    await expect(page.locator("#right mark")).toHaveText(["s"]);
+    await expect(page.locator("#verdict")).toHaveText("第二次答對了");
+    await expect(page.locator(".compare")).toHaveCount(0);
     await expect(page.locator("#next")).toBeDisabled();
+    await expect(page.locator("#meaning")).toBeHidden(); // it would give away the question
     await page.locator("#knew").click();
+    await expect(page.locator("#zh")).toHaveText(items[2].zh);
+    await expect(page.locator("#word-zh")).toHaveText(`participants ${items[2].wordZh}`);
+    await expect(page.locator("#verdict")).toHaveText("第二次答對了");
     await right(page);
 
     // 4: misspelt twice
@@ -88,6 +94,44 @@ test.describe("practice", () => {
     await expect(page.locator("#total")).toHaveText("做了 5 題，第一次就答對 2 題。");
     await expect(page.locator("#causes li")).toHaveCount(3);
     await expect(page.locator("#errors li")).toHaveCount(3);
+  });
+
+  test("the result shows the second answer, and the first one is scored", async ({ page }) => {
+    await openApp(page);
+    await page.locator("#start").click();
+    await listen(page); await fill(page, "315"); await page.locator("#send-3").click(); await right(page);
+
+    await listen(page); await fill(page, "sentre"); await page.locator("#send-3").click();
+    await listen(page); await fill(page, "centres"); await page.locator("#send-again").click();
+    await expect(page.locator("#verdict")).toContainText("字尾錯");
+    await expect(page.locator("#typed")).toHaveText("centres");
+    await expect(page.locator("#typed mark")).toHaveText(["s"]);
+    await page.locator("#knew").click();
+    await right(page);
+
+    await listen(page); await fill(page, "participant"); await page.locator("#send-3").click();
+    await listen(page); await fill(page, ""); await page.locator("#send-blank").click();
+    await expect(page.locator("#verdict")).toHaveText("沒有作答");
+    await expect(page.locator(".compare")).toHaveCount(0);
+    await page.locator("#knew").click();
+
+    const errors = await rows(page, "error");
+    expect(errors.map(e => [e.itemId, e.type, e.wrong]).sort()).toEqual([["m1-002", "spelling", "sentre"], ["m1-003", "inflection", "participant"]]);
+  });
+
+  test("questions without a translation still show their result", async ({ page }) => {
+    await page.route("**/items.json", r => r.fulfill({ json: items.map(({ zh, wordZh, ...item }) => item) }));
+    await openApp(page);
+    await page.locator("#start").click();
+    await listen(page); await fill(page, "315"); await page.locator("#send-3").click();
+    await expect(page.locator("#transcript")).toHaveText(items[0].transcript);
+    await expect(page.locator("#meaning")).toHaveCount(0);
+    await right(page);
+    await listen(page); await fill(page, "sentre"); await page.locator("#send-3").click();
+    await listen(page); await page.locator("#send-again").click();
+    await page.locator("#knew").click();
+    await right(page);
+    await expect(page.locator("#position")).toContainText("3 /");
   });
 
   test("a due error is reviewed and moves to the next interval", async ({ page }) => {
@@ -270,7 +314,7 @@ test.describe("practice", () => {
     await fill(page, "quiet");
     await page.locator("#send-again").click();
     await expect(page.locator("#heard li")).toHaveCount(episode.items[0].lines.length);
-    await expect(page.locator("#verdict")).toHaveText("和相近的字搞混了");
+    await expect(page.locator("#verdict")).toHaveText("第二次答對了");
     const next = await page.locator("#next").boundingBox();
     expect(next.y + next.height, "next button without scrolling").toBeLessThanOrEqual(715);
     await fits("answer");

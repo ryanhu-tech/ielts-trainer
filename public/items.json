@@ -8,6 +8,7 @@
     "voice": "bf_emma",
     "speed": 1.0,
     "transcript": "The full course costs £315, including all the materials.",
+    "zh": "整個課程的費用是 315 英鎊，包含所有教材。",
     "speech": "The full course costs three hundred and fifteen pounds, including all the materials.",
     "prompt": "The full course costs £____, including all the materials.",
     "accepted": [
@@ -32,6 +33,8 @@
     "voice": "bm_george",
     "speed": 1.0,
     "transcript": "The new sports centre has two swimming pools and a climbing wall.",
+    "zh": "新的運動中心有兩座游泳池和一面攀岩牆。",
+    "wordZh": "中心（美式拼法 center）",
     "prompt": "The new sports ____ has two swimming pools and a climbing wall.",
     "accepted": [
       "centre"
@@ -53,6 +56,8 @@
     "voice": "af_heart",
     "speed": 1.0,
     "transcript": "I think we should interview fewer participants but ask more detailed questions.",
+    "zh": "我認為我們應該少訪談幾位受訪者，但問題要問得更詳細。",
+    "wordZh": "參與者；受訪者",
     "prompt": "I think we should interview fewer ____ but ask more detailed questions.",
     "accepted": [
       "participants"
@@ -74,6 +79,8 @@
     "voice": "am_michael",
     "speed": 1.0,
     "transcript": "Rising temperatures have reduced the amount of oxygen in the lake.",
+    "zh": "氣溫上升使湖水中的含氧量減少了。",
+    "wordZh": "溫度；氣溫",
     "prompt": "Rising ____ have reduced the amount of oxygen in the lake.",
     "accepted": [
       "temperatures"
@@ -95,6 +102,8 @@
     "voice": "bm_george",
     "speed": 1.0,
     "transcript": "Please keep your receipt in case you want to exchange the jacket.",
+    "zh": "請保留收據，以備您日後想更換這件外套。",
+    "wordZh": "收據",
     "prompt": "Please keep your ____ in case you want to exchange the jacket.",
     "accepted": [
       "receipt"
@@ -119,6 +128,8 @@
     "voice": "af_heart",
     "speed": 1.0,
     "transcript": "Your appointment is on Thursday, March 23rd, at the main clinic.",
+    "zh": "您的預約是 3 月 23 日星期四，地點在主診所。",
+    "wordZh": "3 月 23 日",
     "speech": "Your appointment is on Thursday, March twenty-third, at the main clinic.",
     "prompt": "Your appointment is on Thursday, ____, at the main clinic.",
     "accepted": [
@@ -149,6 +160,8 @@
     "voice": "bf_emma",
     "speed": 1.0,
     "transcript": "The car park closes half an hour before the main entrance.",
+    "zh": "停車場比正門早半小時關閉。",
+    "wordZh": "入口",
     "prompt": "The car park closes half an hour before the main ____.",
     "accepted": [
       "entrance"
@@ -172,6 +185,8 @@
     "voice": "bf_emma",
     "speed": 1.0,
     "transcript": "My tutor said the questionnaire was too long, so I removed six questions.",
+    "zh": "我的指導老師說問卷太長了，所以我刪掉了六題。",
+    "wordZh": "問卷",
     "prompt": "My tutor said the ____ was too long, so I removed six questions.",
     "accepted": [
       "questionnaire"
@@ -195,6 +210,8 @@
     "voice": "am_michael",
     "speed": 1.0,
     "transcript": "The researchers found that bees were attracted to yellow flowers rather than white ones.",
+    "zh": "研究人員發現，蜜蜂會被黃色的花吸引，而不是白色的花。",
+    "wordZh": "被吸引",
     "prompt": "The researchers found that bees were ____ to yellow flowers rather than white ones.",
     "accepted": [
       "attracted"
@@ -221,6 +238,8 @@
     "voice": "am_michael",
     "speed": 1.0,
     "transcript": "Volunteers will need to bring waterproof boots and a packed lunch.",
+    "zh": "志工需要帶防水靴，並自備午餐。",
+    "wordZh": "防水的",
     "prompt": "Volunteers will need to bring ____ boots and a packed lunch.",
     "accepted": [
       "waterproof"
@@ -240,6 +259,8 @@
     "voice": "bf_emma",
     "speed": 1.0,
     "transcript": "Student accommodation is available from the first week of September.",
+    "zh": "學生宿舍從九月的第一週起開放入住。",
+    "wordZh": "住處；住宿",
     "prompt": "Student ____ is available from the first week of September.",
     "accepted": [
       "accommodation"
@@ -261,6 +282,8 @@
     "voice": "am_michael",
     "speed": 1.0,
     "transcript": "The library is closed every Wednesday afternoon.",
+    "zh": "圖書館每週三下午休館。",
+    "wordZh": "星期三",
     "prompt": "The library is closed every ____ afternoon.",
     "accepted": [
       "Wednesday"
@@ -282,6 +305,8 @@
     "voice": "bf_emma",
     "speed": 1.0,
     "transcript": "The new law was designed to protect the natural environment.",
+    "zh": "這項新法律是為了保護自然環境而制定的。",
+    "wordZh": "環境",
     "prompt": "The new law was designed to protect the natural ____.",
     "accepted": [
       "environment"
@@ -304,6 +329,8 @@
     "voice": "am_michael",
     "speed": 1.0,
     "transcript": "All the safety equipment is kept in the room next to reception.",
+    "zh": "所有安全裝備都放在接待處旁邊的房間裡。",
+    "wordZh": "設備；裝備",
     "prompt": "All the safety ____ is kept in the room next to reception.",
     "accepted": [
       "equipment"
@@ -323,6 +350,8 @@
     "voice": "bf_emma",
     "speed": 1.0,
     "transcript": "We need to keep the results from the two groups separate.",
+    "zh": "我們需要把兩組的結果分開存放。",
+    "wordZh": "分開的",
     "prompt": "We need to keep the results from the two groups ____.",
     "accepted": [
       "separate"
@@ -345,6 +374,8 @@
     "voice": "bm_george",
     "speed": 1.0,
     "transcript": "I'd like to book a table at the restaurant for six people.",
+    "zh": "我想在這家餐廳訂六個人的位子。",
+    "wordZh": "餐廳",
     "prompt": "I'd like to book a table at the ____ for six people.",
     "accepted": [
       "restaurant"
@@ -366,6 +397,8 @@
     "voice": "af_heart",
     "speed": 1.0,
     "transcript": "The government introduced free bus travel for older people.",
+    "zh": "政府推出了年長者免費搭乘公車的措施。",
+    "wordZh": "政府",
     "prompt": "The ____ introduced free bus travel for older people.",
     "accepted": [
       "government"
@@ -387,6 +420,8 @@
     "voice": "am_michael",
     "speed": 1.0,
     "transcript": "The final assignment must be handed in before the end of term.",
+    "zh": "期末作業必須在學期結束前繳交。",
+    "wordZh": "作業",
     "prompt": "The final ____ must be handed in before the end of term.",
     "accepted": [
       "assignment"
@@ -408,6 +443,8 @@
     "voice": "bf_emma",
     "speed": 1.0,
     "transcript": "The guided tour lasts approximately forty minutes.",
+    "zh": "導覽行程大約四十分鐘。",
+    "wordZh": "大約",
     "prompt": "The guided tour lasts ____ forty minutes.",
     "accepted": [
       "approximately"
@@ -429,6 +466,8 @@
     "voice": "am_michael",
     "speed": 1.0,
     "transcript": "Some species of fish can survive in very cold water.",
+    "zh": "有些魚類能在非常冰冷的水中生存。",
+    "wordZh": "物種（單複數同形）",
     "prompt": "Some ____ of fish can survive in very cold water.",
     "accepted": [
       "species"
@@ -448,6 +487,8 @@
     "voice": "bf_emma",
     "speed": 1.0,
     "transcript": "The next course begins in February and lasts ten weeks.",
+    "zh": "下一期課程二月開始，為期十週。",
+    "wordZh": "二月",
     "prompt": "The next course begins in ____ and lasts ten weeks.",
     "accepted": [
       "February"
@@ -467,6 +508,8 @@
     "voice": "am_michael",
     "speed": 1.0,
     "transcript": "It isn't necessary to include every detail in the introduction.",
+    "zh": "不必把每個細節都寫進引言裡。",
+    "wordZh": "必要的",
     "prompt": "It isn't ____ to include every detail in the introduction.",
     "accepted": [
       "necessary"
@@ -488,6 +531,8 @@
     "voice": "bf_emma",
     "speed": 1.0,
     "transcript": "Fresh vegetables are sold at the market every morning.",
+    "zh": "市場每天早上都有賣新鮮蔬菜。",
+    "wordZh": "蔬菜",
     "prompt": "Fresh ____ are sold at the market every morning.",
     "accepted": [
       "vegetables"
@@ -509,6 +554,8 @@
     "voice": "am_michael",
     "speed": 1.0,
     "transcript": "Most of the experiments were carried out in a laboratory.",
+    "zh": "大部分的實驗是在實驗室裡進行的。",
+    "wordZh": "實驗室",
     "prompt": "Most of the experiments were carried out in a ____.",
     "accepted": [
       "laboratory"
@@ -532,6 +579,8 @@
     "voice": "af_heart",
     "speed": 1.0,
     "transcript": "Please check the schedule before you book your interview.",
+    "zh": "預約面試之前，請先查看時間表。",
+    "wordZh": "時間表；日程表",
     "prompt": "Please check the ____ before you book your interview.",
     "accepted": [
       "schedule"
@@ -554,6 +603,8 @@
     "voice": "bm_george",
     "speed": 1.0,
     "transcript": "We also need your signature at the bottom of the form.",
+    "zh": "我們還需要您在表格底部簽名。",
+    "wordZh": "簽名",
     "prompt": "We also need your ____ at the bottom of the form.",
     "accepted": [
       "signature"
@@ -575,6 +626,8 @@
     "voice": "af_heart",
     "speed": 1.0,
     "transcript": "There is a beautiful garden behind the main building.",
+    "zh": "主建築後面有一座美麗的花園。",
+    "wordZh": "美麗的",
     "prompt": "There is a ____ garden behind the main building.",
     "accepted": [
       "beautiful"
@@ -596,6 +649,8 @@
     "voice": "bm_george",
     "speed": 1.0,
     "transcript": "Regular exercise has a significant effect on sleep.",
+    "zh": "規律運動對睡眠有顯著的影響。",
+    "wordZh": "顯著的",
     "prompt": "Regular exercise has a ____ effect on sleep.",
     "accepted": [
       "significant"
@@ -617,6 +672,8 @@
     "voice": "af_heart",
     "speed": 1.0,
     "transcript": "I was disappointed with the marks for my presentation.",
+    "zh": "我對自己的報告分數感到失望。",
+    "wordZh": "感到失望的",
     "prompt": "I was ____ with the marks for my presentation.",
     "accepted": [
       "disappointed"
@@ -642,6 +699,8 @@
     "voice": "bm_george",
     "speed": 1.0,
     "transcript": "Scientists have developed a cheaper technique for cleaning water.",
+    "zh": "科學家開發出一種更便宜的淨水技術。",
+    "wordZh": "技術；方法",
     "prompt": "Scientists have developed a cheaper ____ for cleaning water.",
     "accepted": [
       "technique"

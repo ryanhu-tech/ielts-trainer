@@ -3,7 +3,7 @@ import type { Key, Result } from "./grade";
 import type { Confidence, ErrorType, Form, Review } from "./schedule";
 import { errorType } from "./schedule";
 
-export interface Item extends Key { id: string; part: number; audio: string; prompt: string; transcript: string; lines?: Line[] }
+export interface Item extends Key { id: string; part: number; audio: string; prompt: string; transcript: string; zh?: string; wordZh?: string; lines?: Line[] }
 
 // new and review count towards the score; retry and extra are practice only
 export type Kind = "new" | "review" | "retry" | "extra";
