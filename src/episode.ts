@@ -1,6 +1,7 @@
 import { h, message, toast } from "./dom";
 import { loadAudio } from "./practice";
 import type { Attempt, Item, Kind, Question } from "./session";
+import { LEAD } from "./sound";
 import { nextPart, PARTS, type Reading, type Skill, SKILLS, type Speaking, stages, type TaskRow, type Writing } from "./tasks";
 
 export interface Line { who: string; text: string; start: number; end: number }
@@ -94,10 +95,11 @@ export function introScreen(ep: Episode, begin: () => void, leave: () => void): 
 // Plays a whole clip and follows it in the script; a tap on a line starts there
 export function scriptPlayer(url: string, lines: Line[], cast: Person[], first: string): { play: HTMLButtonElement; list: HTMLElement; rate: (r: number) => void; stop: () => void } {
   let audio: HTMLAudioElement | null = null, speed = 1, stopped = false;
+  let target: number | null = null, timer: ReturnType<typeof setTimeout> | undefined; // where to go after the lead
   const play = h("button", { id: "play-all", class: "start", type: "button", disabled: true, onclick: () => { void toggle(); } }, "音檔載入中");
   const list = h("ol", { id: "script", class: "talk" }, ...lines.map(l => say(l, cast, () => { void from(l.start); })));
 
-  const label = () => { play.textContent = audio && !audio.paused ? "暫停" : audio && audio.currentTime > 0 && !audio.ended ? "繼續" : first; };
+  const label = () => { play.textContent = audio && !audio.paused ? "暫停" : audio && !audio.ended && (audio.currentTime > 0 || target !== null) ? "繼續" : first; };
   const start = async () => {
     try {
       audio!.playbackRate = speed;
@@ -108,15 +110,30 @@ export function scriptPlayer(url: string, lines: Line[], cast: Person[], first: 
   };
   const toggle = async () => {
     if (!audio) return prepare();
-    if (audio.paused) await start(); else audio.pause();
+    if (!audio.paused) return audio.pause();
+    const at = target ?? audio.currentTime;
+    if (at > LEAD && !audio.ended) await lead(at); else await start();
+  };
+  // From a pause the output is asleep again: play the lead first, then jump
+  const lead = async (at: number) => {
+    clearTimeout(timer);
+    target = at;
+    audio!.currentTime = 0;
+    await start();
+    timer = setTimeout(() => {
+      if (!audio || audio.paused || target === null) return;
+      audio.currentTime = target;
+      target = null;
+    }, (LEAD - 0.3) * 1000 / Math.max(1, speed));
   };
   const from = async (second: number) => {
     if (!audio) return;
-    audio.currentTime = Math.max(0, second - 0.15);
-    await start();
+    const at = LEAD + Math.max(0, second - 0.15);
+    if (audio.paused) return lead(at);
+    if (target !== null) target = at; else audio.currentTime = at;
   };
   const follow = () => {
-    const now = audio!.currentTime;
+    const now = audio!.currentTime - LEAD;
     lines.forEach((l, n) => {
       const li = list.children[n], on = !audio!.ended && now >= l.start - 0.2 && now < l.end + 0.2;
       if (on && !li.classList.contains("now")) li.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -142,7 +159,7 @@ export function scriptPlayer(url: string, lines: Line[], cast: Person[], first: 
   return {
     play, list,
     rate: r => { speed = r; if (audio) audio.playbackRate = r; },
-    stop: () => { stopped = true; audio?.pause(); },
+    stop: () => { stopped = true; clearTimeout(timer); audio?.pause(); },
   };
 }
 

@@ -39,6 +39,8 @@ npm run e2e          # 先 build；需要 npx playwright install chromium-headle
 
 iPhone 引擎在 WSL 需要一個啟動檔補上函式庫路徑，這台放在 `~/.cache/ielts-webkit/webkit.sh`。
 
+用 `PULSE_SERVER=unix:/nonexistent` 跑，聲音就不經過 Windows；連續跑很久時，Windows 那邊的音效會讓測試不穩。
+
 WSL 缺少瀏覽器的系統函式庫又不想用 sudo 時，可用 conda-forge 裝在獨立環境，再設定 `LD_LIBRARY_PATH` 執行 `npm run e2e`。
 
 ## 題目與音檔

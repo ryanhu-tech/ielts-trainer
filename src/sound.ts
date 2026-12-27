@@ -52,6 +52,13 @@ export function toWav(samples: Float32Array, rate = HEAR_RATE): Uint8Array<Array
   return out;
 }
 
+// Phones and Bluetooth headphones need a moment to wake up and drop what plays meanwhile,
+// so every clip starts with this many seconds of a hiss too faint to notice
+export const LEAD = 1.5;
+
+export const withLead = (samples: Float32Array, rate: number): Float32Array<ArrayBuffer> =>
+  join([Float32Array.from({ length: Math.round(LEAD * rate) }, () => (Math.random() - 0.5) * 0.001), samples]);
+
 export const loudness = (samples: Float32Array): number => Math.sqrt(samples.reduce((sum, x) => sum + x * x, 0) / Math.max(1, samples.length));
 
 export const QUIET_SECONDS = 4;

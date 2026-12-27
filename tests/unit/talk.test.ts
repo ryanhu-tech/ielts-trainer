@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { instructions, isClosing, readAdvice, setupMessage, why } from "../../src/gemini";
-import { endOfTurn, fromPcm, join, resampler, toBase64, toPcm, toWav } from "../../src/sound";
+import { endOfTurn, fromPcm, join, LEAD, resampler, toBase64, toPcm, toWav, withLead } from "../../src/sound";
 import { nextTopic, type Talks, trialLines } from "../../src/talk";
 import { lips } from "../../src/face";
 import { didShare, talkRows, type TaskRow } from "../../src/tasks";
@@ -11,6 +11,13 @@ const talked = (topic: string, createdAt: string): TaskRow =>
   ({ id: topic + createdAt, milestone: "task", itemId: `talk-${topic}`, skill: "speak", input: "", seconds: 60, createdAt });
 
 describe("sound", () => {
+  it("puts an unnoticeable lead before a clip and keeps the clip whole", () => {
+    const out = withLead(Float32Array.from([0.5, -0.5]), 1000);
+    expect(out.length).toBe(LEAD * 1000 + 2);
+    expect(Math.max(...out.slice(0, -2).map(Math.abs))).toBeLessThan(0.001);
+    expect([...out.slice(-2)]).toEqual([0.5, -0.5]);
+  });
+
   it.each([48000, 44100, 24000, 16000])("turns %i Hz into 16 kHz without losing time between blocks", rate => {
     const shrink = resampler(rate);
     let n = 0;

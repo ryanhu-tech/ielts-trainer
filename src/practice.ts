@@ -8,7 +8,9 @@ import { KeyLog } from "./keylog";
 import { describe } from "./labels";
 import { addDays, type Confidence, type ErrorType, errorType, nextError, outcome } from "./schedule";
 import { type Attempt, type ErrorRecord, type Item, type KeyboardMode, type Question, scored, taipeiDay, withRetry } from "./session";
+import { LEAD, toWav, withLead } from "./sound";
 
+const CLIP_RATE = 24000; // what tools/make_audio.py writes
 const ENABLED = ["dictation" as const];
 
 interface Options { queue: Question[]; data: Backup; keyboard: KeyboardMode; done: () => void; cast: Person[]; story?: { number: number; end: () => void } }
@@ -16,8 +18,11 @@ interface Options { queue: Question[]; data: Backup; keyboard: KeyboardMode; don
 export const loadAudio = async (url: string): Promise<HTMLAudioElement> => {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`音檔 HTTP ${res.status}`);
-  // A blob avoids Range requests, which the offline cache cannot serve
-  return new Audio(URL.createObjectURL(await res.blob()));
+  // One file for the lead and the clip, because an iPhone allows only one play() per tap.
+  // A blob also avoids Range requests, which the offline cache cannot serve.
+  const clip = await new OfflineAudioContext(1, 1, CLIP_RATE).decodeAudioData(await res.arrayBuffer());
+  const wav = toWav(withLead(clip.getChannelData(0), clip.sampleRate), clip.sampleRate);
+  return new Audio(URL.createObjectURL(new Blob([wav], { type: "audio/wav" })));
 };
 
 // A first mistake comes back tomorrow
@@ -141,7 +146,7 @@ export function practiceScreen({ queue: initial, data, keyboard, done, cast, sto
       try {
         audio.currentTime = 0;
         await audio.play();
-        play.textContent = "播放中";
+        play.textContent = "注意聽，馬上開始";
       } catch (err) {
         ready(); // never started, so it does not count as the single play
         toast(`播放失敗：${message(err)}`);
@@ -161,6 +166,7 @@ export function practiceScreen({ queue: initial, data, keyboard, done, cast, sto
         toast(`載入失敗：${message(err)}`);
         return;
       }
+      audio.addEventListener("timeupdate", () => { if (play.disabled && audio && audio.currentTime >= LEAD) play.textContent = "播放中"; });
       audio.addEventListener("ended", () => {
         if (endedAt !== null || !play.isConnected) return;
         endedAt = performance.now();

@@ -10,7 +10,7 @@ export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
   workers: 4,
-  timeout: 30_000,
+  timeout: 60_000, // every play includes the 1.5 s lead
   use: { ...phone, launchOptions: { args, executablePath: process.env.BROWSER_PATH }, baseURL: process.env.BASE_URL ?? "http://localhost:4173/" },
   webServer: process.env.BASE_URL ? undefined
     : { command: "npx vite preview --port 4173 --strictPort", url: "http://localhost:4173/", reuseExistingServer: true },

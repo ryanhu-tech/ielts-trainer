@@ -5,7 +5,7 @@ import { type Advice, advise, type Events, type Fix, forgetKey, gemini, type Par
 import { LOOKS, nextLook, savedLook, useLook } from "./looks";
 import { type Fluency, fluency } from "./pauses";
 import { finish, frame, spoken } from "./skills";
-import { endOfTurn, HEAR_RATE, join, loudness, resampler, toWav } from "./sound";
+import { endOfTurn, HEAR_RATE, join, LEAD, loudness, resampler, toWav } from "./sound";
 import type { TaskRow } from "./tasks";
 
 export interface Talks { topics: Topic[]; trial: { topic: string; opening: string; bridge: string; closing: string; audio: string[] } }
@@ -139,7 +139,8 @@ export function talkScreen({ talks, past, save, done }: Options): HTMLElement {
     const play = (clip: AudioBuffer) => {
       const source = new AudioBufferSourceNode(ctx, { buffer: clip });
       source.connect(voice);
-      until = Math.max(until, ctx.currentTime + 0.12);
+      // The very first sound waits for the phone or the headphones to wake up
+      until = Math.max(until, ctx.currentTime + (until === 0 ? LEAD : 0.12));
       source.start(until);
       until += clip.duration;
       sources.push(source);
