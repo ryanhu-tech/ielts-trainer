@@ -4,6 +4,7 @@ import { practice, save } from "./db";
 import { attempt as guarded, h, monthDay, toast } from "./dom";
 import { CAUSE } from "./labels";
 import { BAND_ORDER, BANDS, savedBand, useBand } from "./level";
+import { pwaActionsBlock } from "./pwa";
 import { type Attempt, causeCounts, type Item, type KeyboardMode, scored, taipeiDay } from "./session";
 import { countWords } from "./checks";
 import { rescued, type TaskRow, taskRows } from "./tasks";
@@ -203,5 +204,5 @@ export function recordsScreen({ data, items, keyboard, setKeyboard, reload, stat
       h("fieldset", { id: "mode" },
         h("legend", {}, "網頁鍵盤不會跳出建議字，練拼字才有用。"),
         option("builtin", "網頁鍵盤"), option("system", "手機鍵盤"))),
-    h("section", { class: "block" }, h("h2", {}, "這支手機"), status));
+    h("section", { class: "block" }, h("h2", {}, "這支手機"), status, pwaActionsBlock()));
 }

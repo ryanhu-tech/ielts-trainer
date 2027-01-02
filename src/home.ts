@@ -1,4 +1,5 @@
 import { attempt as guarded, h, monthDay } from "./dom";
+import { pwaActionsBlock } from "./pwa";
 import { estimate, NEW_PER_DAY, type Plan, type Question, weekOf } from "./session";
 import { WEEK_GOAL } from "./tasks";
 import { type Track, TRACK_MINUTES, type TrackPlan } from "./track";
@@ -62,6 +63,7 @@ export function homeScreen(data: HomeData, start: (queue: Question[]) => void): 
       }, names[i]))),
       practised.size > 0 && h("p", {}, `一週練 ${WEEK_GOAL} 天就好，哪幾天都可以。忙的時候做一題也算。`),
       h("button", { id: "home-share-card", type: "button", onclick: guarded("匯出小卡", data.shareCard) }, "匯出今日打卡小卡")),
+    pwaActionsBlock("安裝與分享"),
     h("section", { class: "block" },
       practised.size === 0 && h("h2", {}, "每一題怎麼做"),
       practised.size === 0 && h("p", {}, "先讀句子，再按播放。音檔只播一次，和考試一樣。邊聽邊打，選你有多確定就會交卷。"),

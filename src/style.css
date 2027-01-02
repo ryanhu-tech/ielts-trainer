@@ -36,6 +36,10 @@ button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .week .done { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 700; }
 
 #version { color: var(--soft); font-size: .9rem; }
+.pwa-actions { display: grid; gap: .6rem; }
+.pwa-actions .two button { font-size: .95rem; padding: .4rem .5rem; }
+.pwa-actions #install-help { display: grid; gap: .35rem; font-size: .92rem; }
+.pwa-actions #install-help ol { list-style: decimal; padding-left: 1.25rem; display: grid; gap: .2rem; }
 
 /* Story: a night scene on the cover and the ending; questions stay on white */
 .night { background: var(--ink); color: #fff; }
