@@ -2,8 +2,10 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { instructions, isClosing, readAdvice, setupMessage, why } from "../../src/gemini";
 import { endOfTurn, fromPcm, join, LEAD, resampler, toBase64, toPcm, toWav, withLead } from "../../src/sound";
+import { speechStats } from "../../src/pauses";
 import { nextTopic, type Talks, trialLines } from "../../src/talk";
-import { lips } from "../../src/face";
+import { pickViseme } from "../../src/face";
+import { LOOKS, nextLook } from "../../src/looks";
 import { didShare, talkRows, type TaskRow } from "../../src/tasks";
 
 const talks = JSON.parse(readFileSync("public/talks.json", "utf8")) as Talks;
@@ -72,7 +74,17 @@ describe("Gemini", () => {
   const reply = (value: unknown) => ({ candidates: [{ content: { parts: [{ text: "hm", thought: true }, { text: JSON.stringify(value) }] } }] });
   const fix = { said: "He go", better: "He goes", why: "少了 s" };
   it("reads advice and keeps two points at most", () => {
-    expect(readAdvice(reply({ good: "好", fixes: [fix, fix, fix] }))).toEqual({ good: "好", fixes: [fix, fix] });
+    expect(readAdvice(reply({ good: "好", fixes: [fix, fix, fix] }))).toEqual({ good: "好", fixes: [fix] });
+    expect(readAdvice(reply({ good: "好", fixes: [{ said: "I go", better: "I go", why: "x" }, fix, { ...fix, said: "She go" }] })).fixes).toHaveLength(2);
+  });
+  it("supports exam7 examiner pushback and target vocabulary instructions", () => {
+    const prompt = instructions(talks.topics[0], { mode: "exam7", targets: ["corridor"] });
+    expect(prompt).toContain("challenge their point politely");
+    expect(prompt).toContain("corridor");
+    for (const q of [...talks.topics[0].part1, ...talks.topics[0].part3]) expect(prompt).toContain(q);
+  });
+  it("counts speaking rate and hesitation fillers without flagging like", () => {
+    expect(speechStats("um I like uh music you know", 30)).toEqual({ words: 7, wpm: 14, fillers: 3, fillerList: ["um", "uh", "you know"] });
   });
   it.each([null, {}, reply({ fixes: [] }), reply({ fixes: [{ said: "x" }] }), reply({ fixes: "no" })])("refuses a broken reply", bad => {
     expect(() => readAdvice(bad)).toThrow("看不懂");
@@ -106,8 +118,26 @@ describe("topics", () => {
   });
 });
 
-it("draws a mouth that opens downwards and spreads", () => {
-  const lowest = (d: string) => Math.max(...d.match(/160 ([\d.]+)/g)!.map(s => Number(s.split(" ")[1])));
-  expect(lowest(lips(1, 0))).toBeGreaterThan(lowest(lips(0, 0)) + 15);
-  expect(parseFloat(lips(0, 1).slice(1))).toBeLessThan(parseFloat(lips(0, -1).slice(1)));
+describe("layered anime looks and visemes", () => {
+  it("maps audio energy and spread to the five visual-novel visemes", () => {
+    expect(pickViseme(0.02, 0)).toBe("rest");
+    expect(pickViseme(0.15, 0)).toBe("mid");
+    expect(pickViseme(0.5, 0.6)).toBe("ee");
+    expect(pickViseme(0.5, -0.5)).toBe("oo");
+    expect(pickViseme(0.5, 0)).toBe("aa");
+  });
+  it("defines elf, cat, and human layers with valid mouth origins and cycling", () => {
+    for (const id of ["elf", "cat", "human"] as const) {
+      const spec = LOOKS[id];
+      expect(spec.base).toMatch(/^chars\/.+\.webp$/);
+      expect(spec.blink).toMatch(/^chars\/.+\.webp$/);
+      expect(spec.mouthA).toMatch(/^chars\/.+\.webp$/);
+      expect(spec.mouthO).toMatch(/^chars\/.+\.webp$/);
+      expect(spec.mouthOrigin[0]).toBeGreaterThan(20);
+      expect(spec.mouthOrigin[0]).toBeLessThan(80);
+      expect(spec.mouthOrigin[1]).toBeGreaterThan(30);
+      expect(spec.mouthOrigin[1]).toBeLessThan(80);
+    }
+    expect([nextLook("elf"), nextLook("cat"), nextLook("human")]).toEqual(["cat", "human", "elf"]);
+  });
 });

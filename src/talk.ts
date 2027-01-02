@@ -1,15 +1,30 @@
 import { connectParts } from "./connect";
 import { message as reason, h, toast } from "./dom";
 import { type Face, face, type Mood } from "./face";
-import { type Advice, advise, type Events, type Fix, forgetKey, gemini, type Partner, savedKey, type Topic } from "./gemini";
+import { type Advice, advise, type Events, type Fix, forgetKey, gemini, type Partner, savedKey, type TalkMode, type Topic } from "./gemini";
 import { LOOKS, nextLook, savedLook, useLook } from "./looks";
-import { type Fluency, fluency } from "./pauses";
+import { type Fluency, fluency, speechStats } from "./pauses";
+import { bandProfile } from "./level";
+import type { ErrorRecord } from "./session";
 import { finish, frame, spoken } from "./skills";
 import { endOfTurn, HEAR_RATE, join, LEAD, loudness, resampler, toWav } from "./sound";
-import type { TaskRow } from "./tasks";
+import { type TaskRow, usedTargetWords } from "./tasks";
 
 export interface Talks { topics: Topic[]; trial: { topic: string; opening: string; bridge: string; closing: string; audio: string[] } }
-interface Options { talks: Talks; past: TaskRow[]; save: (row: TaskRow) => Promise<void>; done: () => void }
+interface Options {
+  talks: Talks;
+  past: TaskRow[];
+  save: (row: TaskRow) => Promise<void>;
+  done: () => void;
+  targets?: ErrorRecord[];
+  onUsed?: (ids: string[], form: "write" | "speak") => Promise<void>;
+}
+
+const MODE_KEY = "ielts-trainer-talk-mode";
+const savedTalkMode = (): TalkMode => {
+  const got = localStorage.getItem(MODE_KEY);
+  return got === "exam7" || got === "friendly" ? got : bandProfile().defaultTalkMode;
+};
 
 export const TALK_MINUTES = 5;
 const LONGEST_ANSWER = 90, LONGEST_TALK = 8 * 60; // seconds
@@ -51,32 +66,45 @@ function recorded(talks: Talks, ctx: AudioContext, events: Events): Partner {
 interface Turn { question: string; answer: string; blocks: Float32Array[] }
 
 export function talkCard(open: () => void): HTMLElement {
-  const nora = face(null);
-  return h("section", { class: "block" }, h("div", { id: "talk", class: "night card nora" }, nora.el,
+  const look = savedLook(), spec = LOOKS[look];
+  const nora = face(null, look);
+  return h("section", { class: "block" }, h("div", { id: "talk", class: "night card nora", style: `--vn-bg:${spec.bg};--vn-accent:${spec.accent}` }, nora.el,
     h("div", { class: "words" },
       h("h2", {}, "和 Nora 說英文"),
       h("p", {}, `她問，你回答，約 ${TALK_MINUTES} 分鐘。想多練再做。`),
       h("button", { id: "open-talk", class: "later", type: "button", onclick: open }, "去找 Nora"))));
 }
 
-export function talkScreen({ talks, past, save, done }: Options): HTMLElement {
+export function talkScreen({ talks, past, save, done, targets, onUsed }: Options): HTMLElement {
   let stop = () => {};
   const leave = () => { stop(); done(); };
   const { root, draw } = frame("和 Nora 說英文", leave);
   let at = nextTopic(talks.topics, past);
   let before = [...past].reverse().find(p => p.fixes?.length)?.fixes ?? null;
+  let mode: TalkMode = savedTalkMode();
 
   function start(): void {
     const key = savedKey(), topic = talks.topics[at];
-    const nora = face(null);
-    draw(h("div", { class: "night card hello" }, nora.el),
+    const look = savedLook(), spec = LOOKS[look];
+    const nora = face(null, look);
+    const modeBtn = (val: TalkMode, label: string) => h("button", {
+      type: "button",
+      "data-mode": val,
+      "aria-pressed": String(mode === val),
+      onclick: () => { mode = val; localStorage.setItem(MODE_KEY, val); start(); },
+    }, label);
+    draw(h("div", { class: "night card hello", style: `--vn-bg:${spec.bg};--vn-accent:${spec.accent}` }, nora.el),
       h("h1", {}, key ? `今天聊：${topic.name}` : "先試玩一次"),
       h("p", {}, "她會問 6 個問題，前 4 題聊你自己，後 2 題問看法，和雅思口說 Part 1、Part 3 一樣。"),
+      targets && targets.length > 0 ? h("div", { id: "talk-targets", class: "notice" },
+        h("h2", {}, "本回復活任務詞（選用）"),
+        h("p", {}, "試著自然說出來：", h("b", { lang: "en" }, targets.map(t => t.right).join(", ")))) : null,
+      key && h("div", { id: "talk-mode", class: "two" }, modeBtn("friendly", "溫和引導（6.0）"), modeBtn("exam7", "實戰反詰（7.0+）")),
       before && h("div", { id: "remind", class: "notice" }, h("h2", {}, "上次說好要改的"),
         h("ul", { class: "points", lang: "en" }, ...before.map(f => h("li", {}, f.better)))),
       key ? h("button", { id: "begin", class: "primary", type: "button", onclick: () => void begin(topic, key) }, "開始對話")
         : h("button", { id: "trial", class: "primary", type: "button", onclick: () => void begin(trialTopic(), null) }, "開始試玩，不用設定"),
-      h("button", { id: "other-look", type: "button", onclick: () => { useLook(nextLook(savedLook())); start(); } }, `換角色（現在是${LOOKS[savedLook()].name}）`),
+      h("button", { id: "other-look", type: "button", onclick: () => { useLook(nextLook(savedLook())); start(); } }, `換角色（現在是${spec.name}）`),
       key && h("button", { id: "other-topic", type: "button", onclick: () => { at = (at + 1) % talks.topics.length; start(); } }, "換一個話題"),
       !key && h("p", {}, "試玩時她照順序問，聽不懂你說什麼。接上 Gemini 以後，她會聽懂並回應你，最後告訴你最該改的兩個地方。"),
       !key && h("button", { id: "connect", type: "button", onclick: connect }, "接上 Gemini"),
@@ -159,7 +187,7 @@ export function talkScreen({ talks, past, save, done }: Options): HTMLElement {
     const events: Events = {
       sound: (samples, rate) => {
         if (closed || samples.length === 0) return;
-        if (!asking) { asking = true; clips = []; turns.push({ question: "", answer: "", blocks: [] }); now("talk", "Nora 在說話"); }
+        if (!asking) { asking = true; clips = []; turns.push({ question: "", answer: "", blocks: [] }); now("talk", "正在說話"); }
         const clip = ctx.createBuffer(1, samples.length, rate);
         clip.copyToChannel(samples, 0);
         clips.push(clip);
@@ -245,15 +273,19 @@ export function talkScreen({ talks, past, save, done }: Options): HTMLElement {
     };
     stop = release;
 
-    const stage = h("div", { class: "stage night" },
+    const look = savedLook(), spec = LOOKS[look];
+    const stage = h("div", { class: "stage night", style: `--vn-bg:${spec.bg};--vn-accent:${spec.accent}` },
       h("div", { class: "top" }, h("button", { id: "end", type: "button", onclick: () => end() }, "結束"), h("span", {}, topic.name)),
-      nora.el, h("div", { class: "says" }, status, meter, caption),
+      nora.el,
+      h("div", { class: "vn-box says" },
+        h("div", { class: "vn-head" }, h("span", { class: "vn-speaker" }, "Nora"), status),
+        meter, caption),
       h("div", { class: "keys" }, answer, h("div", { class: "two" }, again, words),
         h("small", {}, "安靜 4 秒也算說完。", key ? "聽不懂可以說：" : "", key && h("span", { lang: "en" }, "Sorry, could you say that again?"))));
     now("rest", "正在連線");
     draw(stage);
     root.classList.add("talking");
-    const partner = key ? gemini(topic, key, events) : recorded(talks, ctx, events);
+    const partner = key ? gemini(topic, key, events, { mode, targets: targets?.map(e => e.right) }) : recorded(talks, ctx, events);
   }
 
   async function result(topic: Topic, key: string | null, turns: Turn[], lost: string): Promise<void> {
@@ -277,11 +309,19 @@ export function talkScreen({ talks, past, save, done }: Options): HTMLElement {
     const away = () => urls.forEach(u => URL.revokeObjectURL(u));
     stop = away;
     const short = rows.filter(r => r.flow.talkSeconds < SHORT_ANSWER).length;
+    const allLearnerText = rows.map(r => r.answer).join(" ");
+    const stats = speechStats(allLearnerText, seconds);
+    const used = usedTargetWords(allLearnerText, targets ?? []);
+    if (used.length > 0 && onUsed) {
+      try { await onUsed(used.map(e => e.id), "speak"); } catch (err) { toast(`任務詞更新失敗：${reason(err)}`); }
+    }
     const advice = h("section", { id: "advice", class: "advice", role: "status" });
     const ask = async () => {
       advice.replaceChildren(h("h2", {}, "最該改的兩個地方"), h("p", {}, "正在重聽你的回答，請等一下。"));
       try {
-        const got = await advise(key!, rows.map(r => r.question.trim()), toWav(join(rows.map(r => r.sound))));
+        const gap = new Float32Array(Math.round(1.2 * HEAR_RATE));
+        const withGaps = rows.flatMap((r, i) => i === 0 ? [r.sound] : [gap, r.sound]);
+        const got = await advise(key!, rows.map(r => r.question.trim()), toWav(join(withGaps)));
         row.fixes = before = got.fixes;
         await keep();
         if (root.isConnected) advice.replaceChildren(...adviceParts(got));
@@ -293,6 +333,8 @@ export function talkScreen({ talks, past, save, done }: Options): HTMLElement {
     if (lost) toast(`${lost}前面的回答都還在。`);
     draw(h("h1", { id: "score" }, `回答了 ${rows.length} 題，共說 ${spoken(seconds)}`),
       h("p", { id: "pauses" }, pauses === 0 ? "中間沒有超過 1 秒的停頓。" : `中間停頓超過 1 秒有 ${pauses} 次。`),
+      stats.words >= 5 ? h("p", { id: "speech-stats" }, `語速約 ${stats.wpm} 字/分${stats.fillers > 0 ? `，偵測到填充詞 ${stats.fillers} 次（${stats.fillerList.join("、")}）` : "，幾乎沒有填充詞"}。`) : null,
+      used.length > 0 ? h("p", { id: "targets-hit", class: "right" }, `已說出任務詞：${used.map(e => e.right).join("、")}（修復進度 +1）`) : null,
       short > 0 ? h("p", { id: "short" }, `有 ${short} 題說不到 ${SHORT_ANSWER} 秒。先回答，再加一句原因或例子，例如 because 或 for example。`) : null,
       key ? advice : h("div", { class: "notice" }, h("h2", {}, "想讓她聽懂你嗎？"),
         h("p", {}, "試玩只會照順序問。接上 Gemini 後，她會回應你說的內容，並告訴你最該改的兩個地方。"),

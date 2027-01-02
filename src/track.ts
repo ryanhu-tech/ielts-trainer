@@ -4,6 +4,7 @@ import { type Line, type Person, scriptPlayer } from "./episode";
 import { closest, compareLetters, grade, isNumber } from "./grade";
 import { mountKeyboard } from "./keyboard";
 import { describe } from "./labels";
+import { bandProfile } from "./level";
 import { firstError, letters, loadAudio, sentence } from "./practice";
 import { errorType } from "./schedule";
 import { type Attempt, type ErrorRecord, type Item, type KeyboardMode, taipeiDay } from "./session";
@@ -16,8 +17,8 @@ export interface Track {
   cast: Person[]; audio: string; items: (Item & { lines: Line[] })[];
 }
 
-const PREVIEW = 30; // seconds to read the notes first
 export const TRACK_MINUTES = 5;
+const POS = ["單數名", "複數名", "數字", "人地名", "動詞/形容"] as const;
 
 const firstsOf = (t: Track, attempts: Attempt[]) =>
   t.items.map(i => attempts.find(a => a.itemId === i.id && a.kind === "new" && a.listenNo === 1));
@@ -78,13 +79,28 @@ export function trackScreen({ track, data, keyboard, done }: { track: Track; dat
     box.addEventListener("input", () => { disarm(); });
     return box;
   });
+  const tags: (string | null)[] = items.map(() => null);
+  const posButtons = items.map((_, n) => {
+    const btn = h("button", {
+      class: "pos-tag", type: "button", "data-gap": n, lang: "zh-Hant",
+      onclick: () => {
+        if (state !== "load" && state !== "ready") return;
+        const cur = tags[n];
+        const next = cur === null ? POS[0] : POS[POS.indexOf(cur as typeof POS[number]) + 1] ?? null;
+        tags[n] = next;
+        btn.textContent = next ?? "猜詞性";
+        btn.classList.toggle("picked", next !== null);
+      },
+    }, "猜詞性");
+    return btn;
+  });
   const go = (n: number) => boxes[n % boxes.length].focus();
   const notes = h("ol", { class: "gaps notes-list", lang: "en" }, ...items.map((item, n) => {
     const [before, after] = item.prompt.split("____");
-    return h("li", {}, h("b", {}, `${n + 1} `), ...sentence(before, boxes[n], after));
+    return h("li", {}, h("b", {}, `${n + 1} `), posButtons[n], ...sentence(before, boxes[n], after));
   }));
 
-  const note = h("p", { id: "note", role: "status" }, "先看題目，猜猜每一格是人、東西、地點還是數字。");
+  const note = h("p", { id: "note", role: "status" }, "先看題目，點「猜詞性」預判每格要填單複數、數字還是人地名。");
   const main = h("button", { id: "main", class: "primary", type: "button", disabled: true }, "音檔載入中");
   const keys = h("div", { id: "keyboard", hidden: true });
   mountKeyboard(keys, () => boxes[active], () => go(active + 1));
@@ -109,7 +125,7 @@ export function trackScreen({ track, data, keyboard, done }: { track: Track; dat
     state = "ready";
     main.disabled = false;
     main.textContent = "開始播放，只有一次";
-    let left = PREVIEW;
+    let left = bandProfile().trackPreview;
     timer = setInterval(() => {
       left -= 1;
       main.textContent = left > 0 ? `開始播放，只有一次（還可以看 ${left} 秒）` : "開始播放，只有一次";
@@ -121,6 +137,11 @@ export function trackScreen({ track, data, keyboard, done }: { track: Track; dat
     clearInterval(timer);
     main.disabled = true;
     for (const b of boxes) b.disabled = false;
+    posButtons.forEach((btn, n) => {
+      btn.disabled = true;
+      if (tags[n] === null) btn.hidden = true;
+      else btn.classList.add("set");
+    });
     keys.hidden = keyboard !== "builtin";
     go(0);
     try {
@@ -194,6 +215,7 @@ export function trackScreen({ track, data, keyboard, done }: { track: Track; dat
     root.classList.remove("docked");
     const correct = rows.filter(r => r.result === "correct").length;
     const spelt = rows.filter(r => r.result === "spelling" || r.result === "inflection").length;
+    const baited = rows.filter(r => r.result === "distractor").length;
     const lost = lostAt(rows.map(r => r.result));
     const player = scriptPlayer(track.audio, items.flatMap(i => i.lines), track.cast, "看著字，從頭再聽一次");
     stopScript = player.stop;
@@ -205,6 +227,7 @@ export function trackScreen({ track, data, keyboard, done }: { track: Track; dat
       h("h1", { id: "score" }, `${items.length} 格，答對 ${correct} 格`),
       ...[
         lost && h("p", { id: "lost" }, `第 ${lost[0] + 1} 到 ${lost[1] + 1} 格連續沒聽到，可能是在那裡跟丟的。下次漏掉就先放掉，眼睛移到下一格。`),
+        baited > 0 && h("p", { id: "baited" }, `有 ${baited} 格寫到先講又改口的誘餌，注意聽 but / actually / sorry 後面的話。`),
         spelt > 0 && h("p", { id: "spelt" }, `有 ${spelt} 格聽對了，只是沒寫對。`),
         filed > 0 && h("p", {}, `錯的 ${filed} 格從明天開始複習。`),
       ].filter((p): p is HTMLParagraphElement => p instanceof Node),

@@ -17,6 +17,7 @@ test("every gap has one answer, said once in its part of the recording", () => {
       expect(marked, item.id).toHaveLength(1);
       expect(grade(marked[0], item), item.id).toBe("correct");
       for (const wrong of item.forms) expect(grade(wrong, item), wrong).toBe("inflection");
+      for (const wrong of item.distractors ?? []) expect(grade(wrong, item), wrong).toBe("distractor");
       for (const wrong of item.confusables) expect(grade(wrong, item), wrong).toBe("confusable");
       for (const l of item.lines) expect(t.cast.map(c => c.id)).toContain(l.who);
     }
@@ -37,6 +38,7 @@ test("the place where the listener fell behind is the longest run of missed gaps
   expect(lostAt(["correct", "blank", "misheard", "correct", "blank", "correct"])).toEqual([1, 2]);
   expect(lostAt(["blank", "blank", "correct", "blank", "blank", "blank"])).toEqual([3, 5]);
   expect(lostAt(["correct", "blank", "spelling", "blank", "correct", "correct"])).toBeNull();
+  expect(lostAt(["correct", "blank", "distractor", "blank", "correct", "correct"])).toBeNull();
 });
 
 test("a recording is scored once finished, and leaves the daily questions alone", () => {

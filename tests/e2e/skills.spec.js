@@ -28,6 +28,7 @@ async function answer(page, list, wrong = {}) {
 test("reading: text and questions, draft, blanks, reasons, and the proof in the text", async ({ page }) => {
   await seed(page, heard(ep, ago(0)));
   await shot(page, "0-home");
+  await page.locator("#tab-library").click();
   await page.locator("#reading button").first().click();
   await fits(page);
   await shot(page, "1-read");
@@ -47,6 +48,7 @@ test("reading: text and questions, draft, blanks, reasons, and the proof in the 
   await page.locator("#leave").click();
   await expect(page.locator("#reading li").first()).toContainText("做到一半");
   await page.reload();
+  await page.locator("#tab-library").click();
   await page.locator("#reading button").first().click();
   await page.locator("#to-ask").click();
   await expect(page.locator("#to-ask")).toContainText("12/13");
@@ -68,6 +70,7 @@ test("reading: text and questions, draft, blanks, reasons, and the proof in the 
   await shot(page, "2-read-result");
   await page.locator("#leave").click(); // must not bring the old draft back
   await expect(page.locator("#reading li").first()).toContainText("答對 10/13");
+  await page.locator("#tab-home").click();
   await expect(page.locator("#rested")).toHaveText("今天這一關做完了，下次：開口說，約 5 分鐘。");
   expect((await rows(page, "attempt")).find(r => r.milestone === "task")).toMatchObject({ itemId: "ep1-read", correct: 10, total: 13 });
 });
@@ -98,6 +101,7 @@ test("one short part a day: the passage takes two sittings", async ({ page }) =>
   await expect(page.locator("#q-8")).toContainText("你的答案：wool");
   await page.locator("#finish").click();
   await expect(page.locator("#stage-read")).toContainText("完成");
+  await page.locator("#tab-library").click();
   await expect(page.locator("#reading li").first()).toContainText("答對 12/13");
   expect((await rows(page, "attempt")).filter(r => r.milestone === "task").map(r => r.itemId).sort()).toEqual(["ep1-read-1", "ep1-read-2"]);
 });
@@ -107,6 +111,7 @@ test("reading: all passages are open from the start and add up", async ({ page }
   // A result from the old short passage must not count towards the new total
   await put(page, "attempt", [{ id: "old", milestone: "task", itemId: "ep1-read", skill: "read", input: "T,F,NG,F,NG", seconds: 60, correct: 5, total: 5, createdAt: ago(1) }]);
   await page.reload();
+  await page.locator("#tab-library").click();
   await expect(page.locator("#reading li").first()).toContainText("13 題");
   for (const [n, e] of episodes.entries()) {
     await page.locator("#reading button").nth(n).click();
@@ -131,6 +136,7 @@ test("reading: all passages are open from the start and add up", async ({ page }
 test("reading on a computer: text and questions side by side", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 760 });
   await openApp(page);
+  await page.locator("#tab-library").click();
   await page.locator("#reading button").nth(2).click();
   await expect(page.locator("#to-ask")).not.toBeVisible();
   await expect(page.locator("#pane-text h1")).toBeInViewport();
@@ -246,6 +252,7 @@ test("next episode: locked, own and wrong codes refused, a partner's message ope
   await page.reload();
   await expect(page.locator("#episode h2")).toHaveText(episodes[1].title);
 
+  await page.locator("#tab-library").click();
   await page.locator("#past button").click();
   await expect(page.locator("#episode h2")).toHaveText(ep.title);
   await page.locator("#stage-listen").click();
@@ -258,6 +265,7 @@ test("the next episode opens by itself two days later; the last one says so", as
   await put(page, "attempt", episodes.slice(1).flatMap(e => [...heard(e, ago(3)), ...tasks(e, ago(3))]));
   await page.reload();
   await expect(page.locator("#lock")).toContainText("下一集還在製作");
+  await page.locator("#tab-library").click();
   await expect(page.locator("#past li")).toHaveCount(episodes.length);
 });
 

@@ -6,7 +6,8 @@ import { dialogue, type Person } from "./episode";
 import { mountKeyboard } from "./keyboard";
 import { KeyLog } from "./keylog";
 import { describe } from "./labels";
-import { addDays, type Confidence, type ErrorType, errorType, nextError, outcome } from "./schedule";
+import { adaptiveRate, bandProfile } from "./level";
+import { addDays, type Confidence, type ErrorType, errorType, HESITANT_BACKSPACES, nextError, outcome, SLOW_FIRST_KEY_MS } from "./schedule";
 import { type Attempt, type ErrorRecord, type Item, type KeyboardMode, type Question, scored, taipeiDay, withRetry } from "./session";
 import { LEAD, toWav, withLead } from "./sound";
 
@@ -54,6 +55,9 @@ export function practiceScreen({ queue: initial, data, keyboard, done, cast, sto
   let queue = initial;
   let index = 0;
   let audio: HTMLAudioElement | null = null;
+  let fastStreak = 0;
+  let missStreak = 0;
+  const profile = bandProfile();
   const results: { attempt: Attempt; right: string }[] = [];
   const root = h("div", { class: "practice" });
 
@@ -80,7 +84,9 @@ export function practiceScreen({ queue: initial, data, keyboard, done, cast, sto
   function ask(q: Question, body: HTMLElement): void {
     const { item } = q;
     const [before, after] = item.prompt.split("____");
-    const tag = q.kind === "retry" ? "剛才答錯的，再試一次" : q.kind === "review" ? "複習" : q.kind === "extra" ? "重練，不計分" : story ? `第 ${story.number} 集，第 ${item.id.split("-")[1]} 段` : `聽力 Part ${item.part}`;
+    const rate = story ? 1 : adaptiveRate(profile.dictationRate, fastStreak, missStreak);
+    const baseTag = q.kind === "retry" ? "剛才答錯的，再試一次" : q.kind === "review" ? "複習" : q.kind === "extra" ? "重練，不計分" : story ? `第 ${story.number} 集，第 ${item.id.split("-")[1]} 段` : `聽力 Part ${item.part}`;
+    const tag = rate !== 1 ? `${baseTag} · ${rate.toFixed(2)}x` : baseTag;
     const input = h("input", {
       id: "answer", type: "text", lang: "en", "aria-label": "答案", autocomplete: "off", autocorrect: "off",
       autocapitalize: "none", spellcheck: "false", inputmode: keyboard === "builtin" ? "none" : "text", disabled: true,
@@ -144,6 +150,8 @@ export function practiceScreen({ queue: initial, data, keyboard, done, cast, sto
       played = true;
       showGap();
       try {
+        audio.preservesPitch = true;
+        audio.playbackRate = rate;
         audio.currentTime = 0;
         await audio.play();
         play.textContent = "注意聽，馬上開始";
@@ -197,7 +205,7 @@ export function practiceScreen({ queue: initial, data, keyboard, done, cast, sto
       if (scored(row)) {
         const type = errorType(result, null);
         if (q.kind === "review" && existing && existing.due <= today) {
-          changed = { ...nextError(existing, "dictation", outcome(result === "correct", confidence ?? 2), today, ENABLED), updatedAt: row.createdAt };
+          changed = { ...nextError(existing, "dictation", outcome(result === "correct", confidence ?? 2, { firstKeyMs: row.firstKeyMs, backspaces: row.backspaces }), today, ENABLED), updatedAt: row.createdAt };
           if (result !== "correct") changed = { ...changed, wrong: typed, highConfidence: confidence === 3 };
         } else if (type && !existing) {
           changed = firstError(row, item, type);
@@ -219,9 +227,17 @@ export function practiceScreen({ queue: initial, data, keyboard, done, cast, sto
       if (listenNo === 1) {
         first = row;
         results.push({ attempt: row, right: closest(typed, item.accepted) });
+        if (result === "correct") {
+          missStreak = 0;
+          if ((row.firstKeyMs ?? 0) <= 2500 && row.backspaces === 0) fastStreak += 1;
+        } else {
+          fastStreak = 0;
+          missStreak += 1;
+        }
         // A story moves on; its missed words come back tomorrow
         if (result !== "correct" && !story) queue = withRetry(queue, index);
-        if (result !== "correct" && q.kind !== "retry") {
+        const allowSecond = story ? true : profile.allowSecondListen || q.kind !== "new";
+        if (result !== "correct" && q.kind !== "retry" && allowSecond) {
           listenNo = 2;
           endedAt = null;
           log = new KeyLog(input.value.length);
@@ -244,16 +260,41 @@ export function practiceScreen({ queue: initial, data, keyboard, done, cast, sto
     const [before, after] = item.prompt.split("____");
     const next = h("button", { id: "next", class: "primary", type: "button", onclick: () => { audio?.pause(); index += 1; show(); } },
       index + 1 < queue.length ? (story ? "下一段" : "下一題") : story ? "聽完整集" : "看結果");
+    let focusStop: (() => void) | null = null;
+    const clearFocus = () => {
+      if (audio && focusStop) audio.removeEventListener("timeupdate", focusStop);
+      focusStop = null;
+    };
     const replay = h("button", { id: "replay", type: "button", onclick: guarded("播放", async () => {
       if (!audio) return;
+      clearFocus();
+      audio.playbackRate = 1;
       audio.currentTime = 0;
       await audio.play();
     }) }, item.lines ? "再聽一次這段" : "再聽一次這句");
+    const replayFocus = item.focus ? h("button", { id: "replay-focus", type: "button", onclick: guarded("播放", async () => {
+      if (!audio || !item.focus) return;
+      clearFocus();
+      const [from, to] = item.focus;
+      audio.preservesPitch = true;
+      audio.playbackRate = 0.75;
+      audio.currentTime = LEAD + from;
+      const onTick = () => {
+        if (audio && audio.currentTime >= LEAD + to) {
+          audio.pause();
+          clearFocus();
+        }
+      };
+      focusStop = onTick;
+      audio.addEventListener("timeupdate", onTick);
+      await audio.play();
+    }) }, "只聽關鍵 2 秒（0.75x）") : null;
     const verdict = h("h1", { id: "verdict", class: ok || fixed ? "right" : "wrong" });
     const due = h("p", { id: "due" });
+    const slowRight = ok && q.kind === "review" && first.confidence !== 1 && ((first.firstKeyMs ?? 0) > SLOW_FIRST_KEY_MS || first.backspaces >= HESITANT_BACKSPACES);
     const refresh = () => {
       verdict.textContent = fixed ? "第二次答對了" : describe({ ...last, knewWord: first.knewWord });
-      due.textContent = error?.repaired ? "這個錯修好了。" : error && scored(first) ? `下次複習：${monthDay(error.due)}。` : "";
+      due.textContent = error?.repaired ? "這個錯修好了。" : slowRight ? `答對了，但想了比較久，先提早再練到反射打出。${error ? ` 下次複習：${monthDay(error.due)}。` : ""}` : error && scored(first) ? `下次複習：${monthDay(error.due)}。` : "";
     };
     refresh();
 
@@ -264,6 +305,7 @@ export function practiceScreen({ queue: initial, data, keyboard, done, cast, sto
       parts.push(h("dl", { class: "compare", lang: "en" },
         h("dt", { lang: "zh-Hant" }, "你寫的"), h("dd", { id: "typed", class: "typed" }, ...letters(diff.typed, near)),
         h("dt", { lang: "zh-Hant" }, "正確"), h("dd", { id: "right", class: "right" }, ...letters(diff.right, near))));
+      if (last.result === "distractor") parts.push(h("p", { class: "tag" }, "你寫的是前面先提到的干擾項，注意聽後面的更正或轉折。"));
     }
     const shown = item.transcript.slice(before.length, item.transcript.length - after.length);
     parts.push(h("p", { id: "transcript", class: "sentence", lang: "en" }, ...sentence(before, h("span", { class: "gap" }, shown), after)));
@@ -272,8 +314,8 @@ export function practiceScreen({ queue: initial, data, keyboard, done, cast, sto
       item.wordZh ? h("p", { id: "word-zh" }, h("b", { lang: "en" }, shown), ` ${item.wordZh}`) : null);
     if (meaning.childElementCount > 0) parts.push(meaning);
 
-    if (ok || !scored(first) || isNumber(item)) {
-      parts.push(due, next, replay);
+    if (ok || !scored(first) || isNumber(item) || first.result === "distractor") {
+      parts.push(due, next, replay, replayFocus);
     } else {
       next.disabled = true;
       meaning.hidden = true; // seeing it first would answer the question below
@@ -298,7 +340,7 @@ export function practiceScreen({ queue: initial, data, keyboard, done, cast, sto
       const yes = know(true, "knew", "原本就懂"), no = know(false, "unknown", "原本不懂");
       parts.push(
         h("p", { class: "ask" }, "看到這個字，你原本就懂意思嗎？"),
-        h("div", { class: "two" }, yes, no), due, next, replay);
+        h("div", { class: "two" }, yes, no), due, next, replay, replayFocus);
     }
     // Below the buttons, so a long conversation never pushes them off the screen
     if (item.lines) parts.push(h("section", { id: "heard" }, h("h2", {}, "剛才這段對話"), dialogue(item.lines, cast)));

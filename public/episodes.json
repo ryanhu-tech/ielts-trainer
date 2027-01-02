@@ -97,10 +97,7 @@
           "£85"
         ],
         "forms": [],
-        "confusables": [
-          "150",
-          "£150"
-        ],
+        "confusables": [],
         "maxWords": 1,
         "source": "original",
         "contentVersion": 1,
@@ -123,6 +120,10 @@
             "start": 35.41,
             "end": 37.84
           }
+        ],
+        "distractors": [
+          "150",
+          "£150"
         ]
       },
       {
@@ -183,9 +184,7 @@
         "forms": [
           "Thursdays"
         ],
-        "confusables": [
-          "Tuesday"
-        ],
+        "confusables": [],
         "maxWords": 1,
         "source": "original",
         "contentVersion": 1,
@@ -216,6 +215,9 @@
             "start": 64.01,
             "end": 65.26
           }
+        ],
+        "distractors": [
+          "Tuesday"
         ]
       },
       {
@@ -589,7 +591,6 @@
         ],
         "forms": [],
         "confusables": [
-          "12",
           "30"
         ],
         "maxWords": 1,
@@ -622,6 +623,9 @@
             "start": 52.82,
             "end": 55.34
           }
+        ],
+        "distractors": [
+          "12"
         ]
       },
       {
@@ -1568,9 +1572,7 @@
         "forms": [
           "garages"
         ],
-        "confusables": [
-          "garden"
-        ],
+        "confusables": [],
         "maxWords": 1,
         "source": "original",
         "contentVersion": 1,
@@ -1614,6 +1616,9 @@
             "start": 51.42,
             "end": 53.32
           }
+        ],
+        "distractors": [
+          "garden"
         ]
       },
       {
@@ -1682,7 +1687,6 @@
         ],
         "forms": [],
         "confusables": [
-          "4",
           "40"
         ],
         "maxWords": 1,
@@ -1729,6 +1733,9 @@
             "start": 98.27,
             "end": 102.49
           }
+        ],
+        "distractors": [
+          "4"
         ]
       },
       {
@@ -2048,8 +2055,7 @@
         ],
         "forms": [],
         "confusables": [
-          "90",
-          "12"
+          "90"
         ],
         "maxWords": 1,
         "source": "original",
@@ -2088,6 +2094,9 @@
             "start": 13.24,
             "end": 15.78
           }
+        ],
+        "distractors": [
+          "12"
         ]
       },
       {
@@ -2161,7 +2170,6 @@
         ],
         "forms": [],
         "confusables": [
-          "April",
           "autumn"
         ],
         "maxWords": 1,
@@ -2207,6 +2215,9 @@
             "start": 68.08,
             "end": 70.21
           }
+        ],
+        "distractors": [
+          "April"
         ]
       },
       {
@@ -2604,9 +2615,7 @@
           "27"
         ],
         "forms": [],
-        "confusables": [
-          "21"
-        ],
+        "confusables": [],
         "maxWords": 1,
         "source": "original",
         "contentVersion": 1,
@@ -2637,6 +2646,9 @@
             "start": 15.97,
             "end": 22.92
           }
+        ],
+        "distractors": [
+          "21"
         ]
       },
       {

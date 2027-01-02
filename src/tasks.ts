@@ -2,7 +2,8 @@ import type { StoredRow } from "./db";
 import type { Episode } from "./episode";
 import type { Fix, Review } from "./gemini";
 import { grade } from "./grade";
-import { addDays } from "./schedule";
+import { type Form, nextError, REQUIRED, addDays } from "./schedule";
+import { american } from "./spelling";
 import { type Attempt, type ErrorRecord, taipeiDay } from "./session";
 
 export interface ReadingQuestion {
@@ -13,7 +14,7 @@ export interface ReadingQuestion {
 }
 export interface ReadingGroup {
   kind: "pick" | "choice" | "match" | "gap";
-  lead: string; title?: string; scale?: string[]; options?: [string, string][]; flow?: boolean; questions: ReadingQuestion[];
+  lead: string; title?: string; scale?: string[]; options?: [string, string][]; flow?: boolean; maxWords?: number; questions: ReadingQuestion[];
 }
 export interface Reading { title: string; first: number; letters: boolean; paragraphs: string[]; groups: ReadingGroup[] }
 export interface Speaking { topic: string; points: string[]; phrases: string[]; sample: string; audio: string }
@@ -21,8 +22,11 @@ export interface Writing { topic: string; instruction: string; min: number; tips
 
 export const questionsOf = (read: Reading) => read.groups.flatMap(g => g.questions);
 
+export const readingGapGrade = (group: ReadingGroup, q: ReadingQuestion, given: string) =>
+  grade(given, { accepted: [q.answer, ...q.also ?? []], forms: q.forms ?? [], confusables: [], maxWords: group.maxWords ?? 1 });
+
 export const isRight = (group: ReadingGroup, q: ReadingQuestion, given: string): boolean => group.kind !== "gap" ? given === q.answer
-  : grade(given, { accepted: [q.answer, ...q.also ?? []], forms: q.forms ?? [], confusables: [], maxWords: 1 }) === "correct";
+  : readingGapGrade(group, q, given) === "correct";
 
 // A passage is done in two sittings, so one day's practice stays short
 export const halves = (read: Reading): [ReadingGroup[], ReadingGroup[]] => [read.groups.slice(0, -1), read.groups.slice(-1)];
@@ -33,8 +37,8 @@ export const SKILLS: Skill[] = ["listen", "read", "speak", "write"];
 // Kept in the "attempt" store beside dictation answers, so one backup holds everything
 export interface TaskRow extends StoredRow {
   milestone: "task";
-  itemId: string;             // "ep1-read", "ep1-read-1" for the first sitting, or "talk-home" for a conversation
-  skill: Exclude<Skill, "listen">;
+  itemId: string;             // "ep1-read", "ep1-read-1", "talk-home", or "blitz"
+  skill: Skill;
   input: string;              // reading: answers joined by " | "; writing: the text; speaking: "" or the conversation
   seconds: number;
   correct?: number;           // reading
@@ -45,6 +49,7 @@ export interface TaskRow extends StoredRow {
   longest?: number;
   fixes?: Fix[];              // conversation
   review?: Review;            // writing
+  byKind?: Record<string, [number, number]>; // reading accuracy by question kind
 }
 
 export const taskRows = (rows: StoredRow[]) => rows.filter((r): r is TaskRow => r.milestone === "task");
@@ -80,9 +85,40 @@ export function nextPart(ep: Episode, attempts: Attempt[], tasks: TaskRow[]): Pa
 
 export const talkRows = (tasks: TaskRow[]) => tasks.filter(t => t.itemId.startsWith("talk-"));
 
-// A conversation is an extra, so it does not take the place of the day's part
+// A conversation, code blitz, spot drill, or Task 1 extra does not replace the day's share
 export const didShare = (episodes: Episode[], attempts: Attempt[], tasks: TaskRow[], today: string): boolean =>
-  [...tasks.filter(t => !t.itemId.startsWith("talk-")).map(t => t.createdAt), ...episodes.map(ep => stages(ep, attempts, tasks).listen)].some(at => at !== null && taipeiDay(at) === today);
+  [...tasks.filter(t => !t.itemId.startsWith("talk-") && t.itemId !== "blitz" && t.itemId !== "spot" && !t.itemId.startsWith("task1-")).map(t => t.createdAt), ...episodes.map(ep => stages(ep, attempts, tasks).listen)].some(at => at !== null && taipeiDay(at) === today);
+
+const SINGLE_WORD = /^[a-z][a-z'-]{2,}$/i;
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Pick up to `max` unrepaired words that still need active production in writing or speaking
+export function targetWordsFor(errors: ErrorRecord[], form: "write" | "speak", max = 2): ErrorRecord[] {
+  return errors
+    .filter(e => !e.repaired && REQUIRED[e.type].includes(form) && !e.passed.includes(form) && SINGLE_WORD.test(e.right.trim()))
+    .sort((a, b) => b.step - a.step || b.updatedAt.localeCompare(a.updatedAt))
+    .slice(0, max);
+}
+
+// Match target words (accepting British or American spelling) inside learner output
+export function usedTargetWords(text: string, targets: ErrorRecord[]): ErrorRecord[] {
+  return targets.filter(e => {
+    const uk = e.right.trim().toLowerCase();
+    const us = american(uk);
+    const alts = [...new Set([uk, us])].map(escapeRe).join("|");
+    return new RegExp(`\\b(?:${alts})\\b`, "i").test(text);
+  });
+}
+
+// Advance cross-modal repair progress when a target word is produced successfully
+export function completeForm(errors: ErrorRecord[], ids: string[], form: Form, today: string): ErrorRecord[] {
+  const wanted = new Set(ids);
+  const now = new Date().toISOString();
+  const enabled: Form[] = ["dictation", "spot", "speak", "write"];
+  return errors
+    .filter(e => wanted.has(e.id))
+    .map(e => ({ ...nextError(e, form, "solid", today, enabled), updatedAt: now }));
+}
 
 // Latest score for a passage, done whole or in two sittings. Older, shorter versions do not count.
 export function readingScore(ep: Episode, tasks: TaskRow[]): { correct: number; total: number } | null {

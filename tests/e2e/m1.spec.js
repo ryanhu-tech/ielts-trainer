@@ -20,6 +20,7 @@ test.describe("practice", () => {
     await fill(page, "315");
     await page.locator("#send-3").click();
     await expect(page.locator("#verdict")).toHaveText("答對了");
+    await expect(page.locator("#replay-focus")).toBeVisible();
     await expect(page.locator("#zh")).toHaveText(items[0].zh);
     await expect(page.locator("#word-zh")).toHaveCount(0); // a number needs no translation
     await right(page);
@@ -440,7 +441,7 @@ test("a new version replaces the old one by itself, but not during practice", as
   // Serve dist, with a version number that this test can raise
   let version = 1, drop = null;
   const served = [];
-  const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".mp3": "audio/mpeg" };
+  const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".mp3": "audio/mpeg", ".webp": "image/webp", ".png": "image/png" };
   const server = createServer((req, res) => {
     const path = new URL(req.url, "http://x").pathname;
     const file = path === "/" ? "/index.html" : path;

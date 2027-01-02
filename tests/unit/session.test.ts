@@ -24,7 +24,7 @@ test("plans five new items a day and does not repeat them", () => {
 });
 
 test("lists due reviews, confident mistakes first, at most twenty", () => {
-  const errors = [error("i1"), error("i2", { due: "2026-12-29" }), error("i3", { highConfidence: true }), error("i4", { nextForm: null }), error("gone")];
+  const errors = [error("i1"), error("i2", { due: "2026-12-29" }), error("i3", { highConfidence: true }), error("i4", { nextForm: null }), error("i5", { repaired: true }), error("gone")];
   expect(planToday(items, [], errors, "2026-12-28").due.map(q => q.item.id)).toEqual(["i3", "i1"]);
   const many = Array.from({ length: 30 }, (_, i) => ({ id: `i${i}` }) as Item);
   expect(planToday(many, [], many.map(i => error(i.id)), "2026-12-28").due).toHaveLength(20);

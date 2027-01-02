@@ -1,9 +1,17 @@
-import { h, monthDay } from "./dom";
+import { attempt as guarded, h, monthDay } from "./dom";
 import { estimate, NEW_PER_DAY, type Plan, type Question, weekOf } from "./session";
 import { WEEK_GOAL } from "./tasks";
 import { type Track, TRACK_MINUTES, type TrackPlan } from "./track";
 
-export interface HomeData { version: string; story: HTMLElement[]; talk: HTMLElement; track: TrackPlan; openTrack: (t: Track) => void; plan: Plan; today: string; practised: Set<string>; nextDue: string | null }
+export interface HomeData { version: string; story: HTMLElement; talk: HTMLElement; track: TrackPlan; openTrack: (t: Track) => void; shareCard: () => Promise<void>; plan: Plan; today: string; practised: Set<string>; nextDue: string | null }
+
+export function libraryScreen({ reading, tracks, blitz, spot, task1, past }: { reading: HTMLElement; tracks: HTMLElement; blitz: HTMLElement; spot: HTMLElement | null; task1: HTMLElement; past: HTMLElement | null }): HTMLElement {
+  return h("div", { class: "library" },
+    h("section", { class: "block" },
+      h("h1", {}, "題庫"),
+      h("p", { class: "tag" }, "隨時自由加練，不影響今天的排程。")),
+    spot, blitz, task1, reading, tracks, past);
+}
 
 export function homeScreen(data: HomeData, start: (queue: Question[]) => void): HTMLElement {
   const { plan, today, practised, nextDue } = data;
@@ -32,7 +40,7 @@ export function homeScreen(data: HomeData, start: (queue: Question[]) => void): 
     }
   }
 
-  const { next, rested, list } = data.track;
+  const { next, rested } = data.track;
   if (next && !rested) band.append(h("button", { id: "open-track", class: "also", type: "button", onclick: () => data.openTrack(next) },
     `連續聽第 ${next.number} 段，約 ${TRACK_MINUTES} 分鐘`));
 
@@ -42,7 +50,7 @@ export function homeScreen(data: HomeData, start: (queue: Question[]) => void): 
   const names = ["一", "二", "三", "四", "五", "六", "日"];
   const week = weekOf(today);
   const days = week.filter(d => practised.has(d)).length;
-  return h("div", {}, band, ...data.story.slice(0, 1), data.talk, ...data.story.slice(1), list,
+  return h("div", {}, band, data.story, data.talk,
     iosTab && h("section", { class: "block" }, h("div", { id: "ios-tip", class: "notice" },
       h("h2", {}, "用 iPhone 的話，先加到主畫面"),
       h("p", {}, "點 Safari 的分享按鈕，選「加入主畫面」，之後都從主畫面打開。直接在 Safari 裡練，太久沒開紀錄可能會被清掉。"))),
@@ -52,7 +60,8 @@ export function homeScreen(data: HomeData, start: (queue: Question[]) => void): 
         class: [practised.has(d) && "done", d === today && "today"].filter(Boolean).join(" "),
         "aria-label": `星期${names[i]}${practised.has(d) ? "，有練" : ""}`,
       }, names[i]))),
-      practised.size > 0 && h("p", {}, `一週練 ${WEEK_GOAL} 天就好，哪幾天都可以。忙的時候做一題也算。`)),
+      practised.size > 0 && h("p", {}, `一週練 ${WEEK_GOAL} 天就好，哪幾天都可以。忙的時候做一題也算。`),
+      h("button", { id: "home-share-card", type: "button", onclick: guarded("匯出小卡", data.shareCard) }, "匯出今日打卡小卡")),
     h("section", { class: "block" },
       practised.size === 0 && h("h2", {}, "每一題怎麼做"),
       practised.size === 0 && h("p", {}, "先讀句子，再按播放。音檔只播一次，和考試一樣。邊聽邊打，選你有多確定就會交卷。"),

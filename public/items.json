@@ -22,7 +22,11 @@
     ],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.28,
+      2.72
+    ]
   },
   {
     "id": "m1-002",
@@ -45,7 +49,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.84
+    ]
   },
   {
     "id": "m1-003",
@@ -68,7 +76,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.66,
+      2.66
+    ]
   },
   {
     "id": "m1-004",
@@ -91,7 +103,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.86
+    ]
   },
   {
     "id": "m1-005",
@@ -117,7 +133,11 @@
     ],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.16,
+      1.96
+    ]
   },
   {
     "id": "m1-006",
@@ -149,7 +169,11 @@
     ],
     "maxWords": 2,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.3,
+      3.22
+    ]
   },
   {
     "id": "m1-007",
@@ -174,7 +198,11 @@
     ],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.66,
+      2.99
+    ]
   },
   {
     "id": "m1-008",
@@ -199,7 +227,11 @@
     ],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.18,
+      2.04
+    ]
   },
   {
     "id": "m1-009",
@@ -227,7 +259,11 @@
     ],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.14,
+      2.98
+    ]
   },
   {
     "id": "m1-010",
@@ -248,7 +284,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.94,
+      2.88
+    ]
   },
   {
     "id": "m1-011",
@@ -271,7 +311,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.66
+    ]
   },
   {
     "id": "m1-012",
@@ -294,7 +338,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.16,
+      2.92
+    ]
   },
   {
     "id": "m1-013",
@@ -318,7 +366,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.56,
+      3.09
+    ]
   },
   {
     "id": "m1-014",
@@ -339,7 +391,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.06,
+      1.94
+    ]
   },
   {
     "id": "m1-015",
@@ -363,7 +419,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.32,
+      2.67
+    ]
   },
   {
     "id": "m1-016",
@@ -386,7 +446,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.9,
+      2.76
+    ]
   },
   {
     "id": "m1-017",
@@ -409,7 +473,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.12
+    ]
   },
   {
     "id": "m1-018",
@@ -432,7 +500,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.84
+    ]
   },
   {
     "id": "m1-019",
@@ -455,7 +527,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.54,
+      2.5
+    ]
   },
   {
     "id": "m1-020",
@@ -476,7 +552,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.32
+    ]
   },
   {
     "id": "m1-021",
@@ -497,7 +577,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.52,
+      2.18
+    ]
   },
   {
     "id": "m1-022",
@@ -520,7 +604,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.6
+    ]
   },
   {
     "id": "m1-023",
@@ -543,7 +631,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.54
+    ]
   },
   {
     "id": "m1-024",
@@ -568,7 +660,11 @@
     ],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.68,
+      3.22
+    ]
   },
   {
     "id": "m1-025",
@@ -592,7 +688,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.14,
+      1.98
+    ]
   },
   {
     "id": "m1-026",
@@ -615,7 +715,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.3,
+      2.2
+    ]
   },
   {
     "id": "m1-027",
@@ -638,7 +742,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.54
+    ]
   },
   {
     "id": "m1-028",
@@ -661,7 +769,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.22,
+      2.98
+    ]
   },
   {
     "id": "m1-029",
@@ -688,7 +800,11 @@
     ],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.56
+    ]
   },
   {
     "id": "m1-030",
@@ -711,7 +827,11 @@
     "confusables": [],
     "maxWords": 1,
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.3,
+      3.26
+    ]
   },
   {
     "id": "m1-031",
@@ -737,7 +857,11 @@
     "zh": "我打來是想問你們網站上那間附家具的公寓。",
     "wordZh": "附家具的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.18,
+      1.94
+    ]
   },
   {
     "id": "m1-032",
@@ -760,7 +884,11 @@
     "zh": "置物櫃在左手邊，過了售票櫃檯就是。",
     "wordZh": "置物櫃（複數）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.66
+    ]
   },
   {
     "id": "m1-033",
@@ -781,7 +909,11 @@
     "zh": "我還沒收到休斯博士的任何意見回饋。",
     "wordZh": "意見回饋",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.38,
+      2.18
+    ]
   },
   {
     "id": "m1-034",
@@ -805,7 +937,11 @@
     "zh": "這種樹的樹皮可以用來製作一種藥。",
     "wordZh": "藥",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      2.04,
+      3.35
+    ]
   },
   {
     "id": "m1-035",
@@ -834,7 +970,11 @@
     "maxWords": 1,
     "zh": "總共是 17.5 英鎊，當天付款就可以。",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.32,
+      2.82
+    ]
   },
   {
     "id": "m1-036",
@@ -857,7 +997,11 @@
     "zh": "可以的話，我們想找有陽台的地方。",
     "wordZh": "陽台",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.44,
+      2.12
+    ]
   },
   {
     "id": "m1-037",
@@ -880,7 +1024,11 @@
     "zh": "大門旁的女士在賣當地孩子做的紀念品。",
     "wordZh": "紀念品（複數）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.04,
+      3.16
+    ]
   },
   {
     "id": "m1-038",
@@ -904,7 +1052,11 @@
     "zh": "第二章需要更有力的論點。",
     "wordZh": "論點",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.48,
+      3.14
+    ]
   },
   {
     "id": "m1-039",
@@ -929,7 +1081,11 @@
     "zh": "長在這裡的植物，所含的養分非常少。",
     "wordZh": "養分（複數）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.7,
+      3.22
+    ]
   },
   {
     "id": "m1-040",
@@ -967,7 +1123,11 @@
     "maxWords": 1,
     "zh": "最後一班回程的船 6 點 45 分開。",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.8,
+      2.48
+    ]
   },
   {
     "id": "m1-041",
@@ -990,7 +1150,11 @@
     "zh": "那個價錢包含押金嗎？",
     "wordZh": "押金",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.58
+    ]
   },
   {
     "id": "m1-042",
@@ -1015,7 +1179,11 @@
     "zh": "請不要靠在欄杆上，剛上過油漆。",
     "wordZh": "欄杆（複數）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.32,
+      2.2
+    ]
   },
   {
     "id": "m1-043",
@@ -1040,7 +1208,11 @@
     "zh": "統計數據先放著，等我們決定好題目再說。",
     "wordZh": "統計數據",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.92
+    ]
   },
   {
     "id": "m1-044",
@@ -1064,7 +1236,11 @@
     "zh": "讓研究人員驚訝的，是這些鳥的智力。",
     "wordZh": "智力",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.58,
+      3.52
+    ]
   },
   {
     "id": "m1-045",
@@ -1086,7 +1262,11 @@
     "zh": "那間公寓在布萊爾利路，靠近車站。",
     "wordZh": "布萊爾利（路名）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.4,
+      2.86
+    ]
   },
   {
     "id": "m1-046",
@@ -1111,7 +1291,11 @@
     "zh": "我星期五的駕訓課需要延期。",
     "wordZh": "延期",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.52
+    ]
   },
   {
     "id": "m1-047",
@@ -1136,7 +1320,11 @@
     "zh": "我們封閉了下面那條小路，因為太滑了。",
     "wordZh": "滑的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.8,
+      3.16
+    ]
   },
   {
     "id": "m1-048",
@@ -1161,7 +1349,11 @@
     "zh": "我覺得那堂講發音的課比我想的還難。",
     "wordZh": "發音",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.54,
+      2.6
+    ]
   },
   {
     "id": "m1-049",
@@ -1185,7 +1377,11 @@
     "zh": "在寒冷的氣候裡，同樣的昆蟲活得久得多。",
     "wordZh": "氣候（複數）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.72
+    ]
   },
   {
     "id": "m1-050",
@@ -1210,7 +1406,11 @@
     "maxWords": 1,
     "zh": "這裡的第一座橋在 1874 年完工。",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.94,
+      4.16
+    ]
   },
   {
     "id": "m1-051",
@@ -1233,7 +1433,11 @@
     "zh": "房東十點會在外面等你。",
     "wordZh": "房東",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.34
+    ]
   },
   {
     "id": "m1-052",
@@ -1260,7 +1464,11 @@
     "zh": "午餐後，樓上的展覽室有一場關於陶器的短講。",
     "wordZh": "陶器",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.16,
+      2.96
+    ]
   },
   {
     "id": "m1-053",
@@ -1284,7 +1492,11 @@
     "zh": "我們這組在研究三個國家的鄉村學校。",
     "wordZh": "鄉村的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.34,
+      1.98
+    ]
   },
   {
     "id": "m1-054",
@@ -1307,7 +1519,11 @@
     "zh": "那場乾旱持續了將近三年。",
     "wordZh": "乾旱",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.12
+    ]
   },
   {
     "id": "m1-055",
@@ -1330,7 +1546,11 @@
     "maxWords": 1,
     "zh": "到塔頂要爬 60 階。",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.5
+    ]
   },
   {
     "id": "m1-056",
@@ -1354,7 +1574,11 @@
     "zh": "表格上有一格可以填寫任何過敏情形。",
     "wordZh": "過敏情形（複數）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.16,
+      2.56
+    ]
   },
   {
     "id": "m1-057",
@@ -1377,7 +1601,11 @@
     "zh": "水族館關閉整修，到春天才開放。",
     "wordZh": "水族館",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.3
+    ]
   },
   {
     "id": "m1-058",
@@ -1402,7 +1630,11 @@
     "zh": "我還沒檢查你的參考書目。",
     "wordZh": "參考書目",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.24,
+      2.06
+    ]
   },
   {
     "id": "m1-059",
@@ -1425,7 +1657,11 @@
     "zh": "這些化石有些比一粒米還小。",
     "wordZh": "化石（複數）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.68
+    ]
   },
   {
     "id": "m1-060",
@@ -1449,7 +1685,11 @@
     "zh": "我寧願做個案研究，也不想再寫一篇小論文。",
     "wordZh": "個案研究",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.14,
+      2.04
+    ]
   },
   {
     "id": "m1-061",
@@ -1473,7 +1713,11 @@
     "zh": "停車的事，你要去問櫃檯人員。",
     "wordZh": "櫃檯人員",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.5,
+      2.58
+    ]
   },
   {
     "id": "m1-062",
@@ -1496,7 +1740,11 @@
     "zh": "你們每個人都會拿到一頂安全帽和一支手電筒。",
     "wordZh": "安全帽",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.4,
+      2.08
+    ]
   },
   {
     "id": "m1-063",
@@ -1524,7 +1772,11 @@
     "zh": "沒有人告訴那些學生，他們正在接受評量。",
     "wordZh": "（被）評量",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.76,
+      3.18
+    ]
   },
   {
     "id": "m1-064",
@@ -1547,7 +1799,11 @@
     "zh": "早期移民把房子蓋在港口附近。",
     "wordZh": "港口（美式拼法 harbor）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.4,
+      2.58
+    ]
   },
   {
     "id": "m1-065",
@@ -1570,7 +1826,11 @@
     "maxWords": 1,
     "zh": "我的手機號碼是 07700 900418。",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.64,
+      5.4
+    ]
   },
   {
     "id": "m1-066",
@@ -1593,7 +1853,11 @@
     "zh": "可以請你把簡介手冊郵寄給我嗎？",
     "wordZh": "簡介手冊",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.08,
+      1.49
+    ]
   },
   {
     "id": "m1-067",
@@ -1617,7 +1881,11 @@
     "zh": "這座農舍花園以香草聞名。",
     "wordZh": "香草（複數）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.16,
+      2.6
+    ]
   },
   {
     "id": "m1-068",
@@ -1642,7 +1910,11 @@
     "zh": "主要的缺點是，我們需要更多預算。",
     "wordZh": "缺點",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.72
+    ]
   },
   {
     "id": "m1-069",
@@ -1666,7 +1938,11 @@
     "zh": "這種新材料又輕又柔韌。",
     "wordZh": "柔韌的、可彎曲的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.2,
+      2.56
+    ]
   },
   {
     "id": "m1-070",
@@ -1693,7 +1969,11 @@
     "maxWords": 1,
     "zh": "大約 15% 的病人睡得比較好。",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.52
+    ]
   },
   {
     "id": "m1-071",
@@ -1720,7 +2000,11 @@
     "zh": "從公寓走過去第二家就是自助洗衣店。",
     "wordZh": "自助洗衣店",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.66
+    ]
   },
   {
     "id": "m1-072",
@@ -1745,7 +2029,11 @@
     "zh": "就算是冬天，這座小教堂也出乎意料地溫暖。",
     "wordZh": "出乎意料地",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.96
+    ]
   },
   {
     "id": "m1-073",
@@ -1771,7 +2059,11 @@
     "zh": "誰要來寫摘要？",
     "wordZh": "摘要",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.3,
+      1.6
+    ]
   },
   {
     "id": "m1-074",
@@ -1796,7 +2088,11 @@
     "zh": "人們常在婚禮上互相交換銅碗。",
     "wordZh": "（被）交換",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.64,
+      2.68
+    ]
   },
   {
     "id": "m1-075",
@@ -1819,7 +2115,11 @@
     "maxWords": 1,
     "zh": "第二次調查我們至少需要 40 個人。",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.74
+    ]
   },
   {
     "id": "m1-076",
@@ -1842,7 +2142,11 @@
     "zh": "我想我把公事包忘在公車上了。",
     "wordZh": "公事包",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.32,
+      2.26
+    ]
   },
   {
     "id": "m1-077",
@@ -1868,7 +2172,11 @@
     "zh": "不好意思，寺廟裡面不能拍照。",
     "wordZh": "拍照、攝影",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.6
+    ]
   },
   {
     "id": "m1-078",
@@ -1895,7 +2203,11 @@
     "zh": "他要我們簡化開頭那一段。",
     "wordZh": "簡化",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.08,
+      1.94
+    ]
   },
   {
     "id": "m1-079",
@@ -1918,7 +2230,11 @@
     "zh": "在燈光下，葉子的顏色迅速改變。",
     "wordZh": "迅速地",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.74,
+      2.66
+    ]
   },
   {
     "id": "m1-080",
@@ -1985,7 +2301,11 @@
     "zh": "保險要另外加多少錢？",
     "wordZh": "保險",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.5,
+      2.18
+    ]
   },
   {
     "id": "m1-082",
@@ -2010,7 +2330,11 @@
     "zh": "早餐七點半開始，在玻璃屋裡供應。",
     "wordZh": "玻璃屋（和房子相連的）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.54,
+      2.58
+    ]
   },
   {
     "id": "m1-083",
@@ -2033,7 +2357,11 @@
     "zh": "我們從來沒有認真想過聽眾。",
     "wordZh": "聽眾",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.56,
+      1.9
+    ]
   },
   {
     "id": "m1-084",
@@ -2058,7 +2386,11 @@
     "zh": "大部分的熱氣從天花板散掉。",
     "wordZh": "天花板",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.38,
+      2.67
+    ]
   },
   {
     "id": "m1-085",
@@ -2084,7 +2416,11 @@
     "zh": "可以請你檢查一下每件救生衣上是否都有號碼嗎？",
     "wordZh": "救生衣",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.38,
+      2.4
+    ]
   },
   {
     "id": "m1-086",
@@ -2110,7 +2446,11 @@
     "zh": "我想找餐飲服務方面的工作。",
     "wordZh": "餐飲服務",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.58,
+      1.9
+    ]
   },
   {
     "id": "m1-087",
@@ -2133,7 +2473,11 @@
     "zh": "去聽晚上的音樂會，值得帶個坐墊。",
     "wordZh": "坐墊、靠墊",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.42,
+      2.1
+    ]
   },
   {
     "id": "m1-088",
@@ -2156,7 +2500,11 @@
     "zh": "教授覺得我們的結論有點含糊。",
     "wordZh": "含糊的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.66,
+      2.99
+    ]
   },
   {
     "id": "m1-089",
@@ -2181,7 +2529,11 @@
     "zh": "這些螞蟻在晚上幾乎看不見。",
     "wordZh": "看不見的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.3,
+      2.2
+    ]
   },
   {
     "id": "m1-090",
@@ -2206,7 +2558,11 @@
     "maxWords": 1,
     "zh": "到了 1960 年，人口已經降到 3,400 人。",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      2.36,
+      4.65
+    ]
   },
   {
     "id": "m1-091",
@@ -2227,7 +2583,11 @@
     "zh": "有地方可以放我的行李嗎？",
     "wordZh": "行李",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.58,
+      1.88
+    ]
   },
   {
     "id": "m1-092",
@@ -2252,7 +2612,11 @@
     "zh": "噴泉旁的雕塑是挪威送的禮物。",
     "wordZh": "雕塑",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.2
+    ]
   },
   {
     "id": "m1-093",
@@ -2278,7 +2642,11 @@
     "zh": "老師們沒發現那兩項研究彼此有關聯。",
     "wordZh": "有關聯的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      2.12,
+      3.46
+    ]
   },
   {
     "id": "m1-094",
@@ -2306,7 +2674,11 @@
     "zh": "那份報告幾乎沒談到污染。",
     "wordZh": "污染",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.26,
+      2.62
+    ]
   },
   {
     "id": "m1-095",
@@ -2328,7 +2700,11 @@
     "zh": "我們需要的那篇文章是林德奎斯特寫的。",
     "wordZh": "林德奎斯特（姓氏）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.14,
+      1.7
+    ]
   },
   {
     "id": "m1-096",
@@ -2352,7 +2728,11 @@
     "zh": "水電工要到星期二早上才能來。",
     "wordZh": "水電工（修水管的師傅）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.12
+    ]
   },
   {
     "id": "m1-097",
@@ -2378,7 +2758,11 @@
     "zh": "騎腳踏車的人請走改道路線，經過舊磨坊。",
     "wordZh": "改道路線",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.72,
+      2.66
+    ]
   },
   {
     "id": "m1-098",
@@ -2428,7 +2812,11 @@
     "zh": "山谷蓋著一層薄薄的火山灰。",
     "wordZh": "火山的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.26,
+      2.99
+    ]
   },
   {
     "id": "m1-100",
@@ -2453,7 +2841,11 @@
     "maxWords": 1,
     "zh": "一個月 80 美元，隨時可以停。",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.38
+    ]
   },
   {
     "id": "m1-101",
@@ -2502,7 +2894,11 @@
     "zh": "這座農場自己做優格，在村裡賣。",
     "wordZh": "優格（美式拼法 yogurt）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.74,
+      2.54
+    ]
   },
   {
     "id": "m1-103",
@@ -2554,7 +2950,11 @@
     "zh": "鯨魚用這些聲音在深海裡辨別方向。",
     "wordZh": "辨別方向、導航",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.0,
+      2.74
+    ]
   },
   {
     "id": "m1-105",
@@ -2582,7 +2982,11 @@
     "maxWords": 1,
     "zh": "那條隧道長 2.5 公里。",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      2.2
+    ]
   },
   {
     "id": "m1-106",
@@ -2605,7 +3009,11 @@
     "zh": "廚房有新的洗碗機，但烤箱滿舊的。",
     "wordZh": "洗碗機",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.26,
+      2.2
+    ]
   },
   {
     "id": "m1-107",
@@ -2631,7 +3039,11 @@
     "zh": "除了果園，狗到哪裡都可以進去。",
     "wordZh": "果園",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.7,
+      3.07
+    ]
   },
   {
     "id": "m1-108",
@@ -2654,7 +3066,11 @@
     "zh": "我和馬丁談過之後，就用電子郵件把時間表寄給你。",
     "wordZh": "時間表",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.4,
+      2.3
+    ]
   },
   {
     "id": "m1-109",
@@ -2681,7 +3097,11 @@
     "zh": "那塊石頭已經被風磨得光滑。",
     "wordZh": "磨光",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.04,
+      1.88
+    ]
   },
   {
     "id": "m1-110",
@@ -2705,7 +3125,11 @@
     "zh": "在紅綠燈那裡下公車。",
     "wordZh": "紅綠燈",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.26,
+      1.98
+    ]
   },
   {
     "id": "m1-111",
@@ -2728,7 +3152,11 @@
     "zh": "我們把文具送到全市的辦公室。",
     "wordZh": "文具",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.84
+    ]
   },
   {
     "id": "m1-112",
@@ -2754,7 +3182,11 @@
     "zh": "爬上去很累人，但風景很值得。",
     "wordZh": "累人的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.94
+    ]
   },
   {
     "id": "m1-113",
@@ -2780,7 +3212,11 @@
     "zh": "我想在引言裡承認這一點。",
     "wordZh": "承認、提及",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.56
+    ]
   },
   {
     "id": "m1-114",
@@ -2801,7 +3237,11 @@
     "zh": "農民開始把穀物存放在地下的坑洞裡。",
     "wordZh": "地下的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.56,
+      3.48
+    ]
   },
   {
     "id": "m1-115",
@@ -2831,7 +3271,11 @@
     "maxWords": 1,
     "zh": "可以改成 9 點 20 分嗎？",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.68
+    ]
   },
   {
     "id": "m1-116",
@@ -2856,7 +3300,11 @@
     "zh": "我把證書弄丟了，可以再寄一張給我嗎？",
     "wordZh": "證書",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.06,
+      1.86
+    ]
   },
   {
     "id": "m1-117",
@@ -2879,7 +3327,11 @@
     "zh": "工程師說，西側的塔樓不穩固。",
     "wordZh": "不穩固的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.14,
+      2.58
+    ]
   },
   {
     "id": "m1-118",
@@ -2903,7 +3355,11 @@
     "zh": "她的研究比較了成人和青少年。",
     "wordZh": "青少年（複數）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.86,
+      2.35
+    ]
   },
   {
     "id": "m1-119",
@@ -2927,7 +3383,11 @@
     "zh": "那副骨骸是 1987 年在一家商店底下發現的。",
     "wordZh": "骨骸",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.22
+    ]
   },
   {
     "id": "m1-120",
@@ -2950,7 +3410,11 @@
     "maxWords": 1,
     "zh": "第二組總共犯了 70 個錯。",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.54,
+      2.4
+    ]
   },
   {
     "id": "m1-121",
@@ -2973,7 +3437,11 @@
     "zh": "我們可以更換床墊，但要等到下星期。",
     "wordZh": "床墊",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.1,
+      1.86
+    ]
   },
   {
     "id": "m1-122",
@@ -2998,7 +3466,11 @@
     "zh": "領退休金的長者平日免費入場。",
     "wordZh": "領退休金的長者（複數）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.4,
+      2.34
+    ]
   },
   {
     "id": "m1-123",
@@ -3024,7 +3496,11 @@
     "zh": "我們的結果不太一致。",
     "wordZh": "一致的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.54,
+      2.03
+    ]
   },
   {
     "id": "m1-124",
@@ -3047,7 +3523,11 @@
     "zh": "根部水平生長，就在地表下方。",
     "wordZh": "水平地",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.96
+    ]
   },
   {
     "id": "m1-125",
@@ -3069,7 +3549,11 @@
     "zh": "請到櫃檯說您要找奎格利女士。",
     "wordZh": "奎格利（姓氏）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.12,
+      2.0
+    ]
   },
   {
     "id": "m1-126",
@@ -3096,7 +3580,11 @@
     "zh": "洗衣機後面在漏水。",
     "wordZh": "漏水",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.22
+    ]
   },
   {
     "id": "m1-127",
@@ -3121,7 +3609,11 @@
     "zh": "前面那排樹籬已經有一百多年了。",
     "wordZh": "樹籬",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.02
+    ]
   },
   {
     "id": "m1-128",
@@ -3147,7 +3639,11 @@
     "zh": "這筆費用你要怎麼說明是合理的？",
     "wordZh": "說明…是合理的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.62
+    ]
   },
   {
     "id": "m1-129",
@@ -3176,7 +3672,11 @@
     "zh": "當時的孩子靠模仿學習，而不是靠教導。",
     "wordZh": "模仿",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.42,
+      2.42
+    ]
   },
   {
     "id": "m1-130",
@@ -3199,7 +3699,11 @@
     "zh": "那條鐵路把原料運到海岸。",
     "wordZh": "原料（複數）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.18,
+      2.24
+    ]
   },
   {
     "id": "m1-131",
@@ -3222,7 +3726,11 @@
     "zh": "我在一家製藥公司工作。",
     "wordZh": "製藥的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.2,
+      2.02
+    ]
   },
   {
     "id": "m1-132",
@@ -3246,7 +3754,11 @@
     "zh": "導覽員告訴我們一些關於水母的驚人事實。",
     "wordZh": "水母",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.84,
+      3.24
+    ]
   },
   {
     "id": "m1-133",
@@ -3271,7 +3783,11 @@
     "zh": "我的指導教授說，那個標題會誤導人。",
     "wordZh": "誤導人的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.06,
+      2.67
+    ]
   },
   {
     "id": "m1-134",
@@ -3294,7 +3810,11 @@
     "zh": "那塊石頭以前可能被當成日曆來用。",
     "wordZh": "日曆",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.76,
+      2.01
+    ]
   },
   {
     "id": "m1-135",
@@ -3316,7 +3836,11 @@
     "maxWords": 1,
     "zh": "我的會員號碼是 477029。",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.66,
+      2.92
+    ]
   },
   {
     "id": "m1-136",
@@ -3339,7 +3863,11 @@
     "zh": "花園是由房客負責整理嗎？",
     "wordZh": "房客",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.28
+    ]
   },
   {
     "id": "m1-137",
@@ -3362,7 +3890,11 @@
     "zh": "那間舊倉庫現在是音樂廳。",
     "wordZh": "倉庫",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.44
+    ]
   },
   {
     "id": "m1-138",
@@ -3390,7 +3922,11 @@
     "zh": "我們可以刪掉第九題嗎？",
     "wordZh": "刪除、排除",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.48
+    ]
   },
   {
     "id": "m1-139",
@@ -3415,7 +3951,11 @@
     "zh": "當地人相信那些蛇是無害的。",
     "wordZh": "無害的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.48,
+      2.75
+    ]
   },
   {
     "id": "m1-140",
@@ -3439,7 +3979,11 @@
     "zh": "研討課之後，我們在交誼廳碰面好嗎？",
     "wordZh": "交誼廳",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.12,
+      2.06
+    ]
   },
   {
     "id": "m1-141",
@@ -3463,7 +4007,11 @@
     "zh": "我需要你的國籍證明。",
     "wordZh": "國籍",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.7,
+      2.37
+    ]
   },
   {
     "id": "m1-142",
@@ -3487,7 +4035,11 @@
     "zh": "跟著三角形的標誌走，走到湖邊為止。",
     "wordZh": "三角形的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.68
+    ]
   },
   {
     "id": "m1-143",
@@ -3514,7 +4066,11 @@
     "zh": "兩位作者得出互相矛盾的結論。",
     "wordZh": "互相矛盾的",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.46,
+      2.44
+    ]
   },
   {
     "id": "m1-144",
@@ -3538,7 +4094,11 @@
     "zh": "稻米需要的水比小麥多得多。",
     "wordZh": "…得多（加強比較）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.94
+    ]
   },
   {
     "id": "m1-145",
@@ -3574,7 +4134,11 @@
     "zh": "我的班機 10 月 30 日抵達。",
     "wordZh": "10 月 30 日",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.34,
+      2.03
+    ]
   },
   {
     "id": "m1-146",
@@ -3597,7 +4161,11 @@
     "zh": "管理員有備用鑰匙。",
     "wordZh": "管理員",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.4
+    ]
   },
   {
     "id": "m1-147",
@@ -3623,7 +4191,11 @@
     "zh": "你上次參觀之後，展覽館已經重新整修過。",
     "wordZh": "重新整修",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.38,
+      2.52
+    ]
   },
   {
     "id": "m1-148",
@@ -3648,7 +4220,11 @@
     "zh": "這一節的縮寫太多了。",
     "wordZh": "縮寫（複數）",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      2.3
+    ]
   },
   {
     "id": "m1-149",
@@ -3669,7 +4245,11 @@
     "zh": "這種油漆含有少量的汞。",
     "wordZh": "汞、水銀",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      1.12,
+      2.39
+    ]
   },
   {
     "id": "m1-150",
@@ -3695,6 +4275,10 @@
     "zh": "島上將近三分之二是森林。",
     "wordZh": "三分之二",
     "source": "original",
-    "contentVersion": 1
+    "contentVersion": 1,
+    "focus": [
+      0.0,
+      1.54
+    ]
   }
 ]

@@ -15,6 +15,7 @@ test("each story question has one gap, and its answer is marked once in the dial
     const marked = item.lines.flatMap(l => [...l.text.matchAll(/\{(.+?)\}/g)].map(m => m[1]));
     expect(marked, item.id).toHaveLength(1);
     expect(grade(marked[0], item), item.id).toBe("correct");
+    for (const wrong of item.distractors ?? []) expect(grade(wrong, item), wrong).toBe("distractor");
     for (const wrong of item.confusables) expect(grade(wrong, item), wrong).toBe("confusable");
     for (const l of item.lines) expect(ep.cast.map(c => c.id)).toContain(l.who);
   }

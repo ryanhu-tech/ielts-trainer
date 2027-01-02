@@ -1,4 +1,15 @@
 export interface Fluency { talkSeconds: number; pauses: number; longest: number }
+export interface SpeechStats { words: number; wpm: number; fillers: number; fillerList: string[] }
+
+const FILLERS = /\b(?:um+|uh+|er+|erm+|hmm+|you know|i mean|basically|actually)\b/gi;
+
+// Estimate speaking rate and hesitation fillers from ASR transcript (avoids matching "like" verb)
+export function speechStats(transcript: string, talkSeconds: number): SpeechStats {
+  const words = transcript.match(/[a-zA-Z0-9']+/g)?.length ?? 0;
+  const wpm = talkSeconds > 0 ? Math.round((words / talkSeconds) * 60) : 0;
+  const hits = [...transcript.matchAll(FILLERS)].map(m => m[0].toLowerCase());
+  return { words, wpm, fillers: hits.length, fillerList: [...new Set(hits)] };
+}
 
 const FRAME = 0.05;      // seconds
 const LONG_PAUSE = 1;    // seconds; shorter gaps are normal breathing

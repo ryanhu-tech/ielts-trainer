@@ -42,9 +42,7 @@
         "forms": [
           "beginner"
         ],
-        "confusables": [
-          "improvers"
-        ],
+        "confusables": [],
         "maxWords": 1,
         "source": "original",
         "contentVersion": 1,
@@ -79,6 +77,9 @@
             "start": 19.19,
             "end": 22.13
           }
+        ],
+        "distractors": [
+          "improvers"
         ]
       },
       {
@@ -96,9 +97,7 @@
         "forms": [
           "Thursdays"
         ],
-        "confusables": [
-          "Tuesday"
-        ],
+        "confusables": [],
         "maxWords": 1,
         "source": "original",
         "contentVersion": 1,
@@ -121,6 +120,9 @@
             "start": 36.56,
             "end": 40.55
           }
+        ],
+        "distractors": [
+          "Tuesday"
         ]
       },
       {
@@ -135,9 +137,7 @@
           "8"
         ],
         "forms": [],
-        "confusables": [
-          "10"
-        ],
+        "confusables": [],
         "maxWords": 1,
         "source": "original",
         "contentVersion": 1,
@@ -154,6 +154,9 @@
             "start": 46.4,
             "end": 51.9
           }
+        ],
+        "distractors": [
+          "10"
         ]
       },
       {
@@ -257,9 +260,7 @@
         "forms": [
           "corridors"
         ],
-        "confusables": [
-          "cafe"
-        ],
+        "confusables": [],
         "maxWords": 1,
         "source": "original",
         "contentVersion": 1,
@@ -282,6 +283,10 @@
             "start": 99.71,
             "end": 102.05
           }
+        ],
+        "distractors": [
+          "cafe",
+          "café"
         ]
       }
     ],
@@ -330,9 +335,7 @@
         "forms": [
           "platforms"
         ],
-        "confusables": [
-          "train"
-        ],
+        "confusables": [],
         "maxWords": 1,
         "source": "original",
         "contentVersion": 1,
@@ -361,6 +364,9 @@
             "start": 12.65,
             "end": 18.09
           }
+        ],
+        "distractors": [
+          "train"
         ]
       },
       {
@@ -376,9 +382,7 @@
           "leather"
         ],
         "forms": [],
-        "confusables": [
-          "cloth"
-        ],
+        "confusables": [],
         "maxWords": 1,
         "source": "original",
         "contentVersion": 1,
@@ -407,6 +411,9 @@
             "start": 28.22,
             "end": 32.65
           }
+        ],
+        "distractors": [
+          "cloth"
         ]
       },
       {
@@ -631,9 +638,7 @@
           "autumn"
         ],
         "forms": [],
-        "confusables": [
-          "spring"
-        ],
+        "confusables": [],
         "maxWords": 1,
         "source": "original",
         "contentVersion": 1,
@@ -656,6 +661,9 @@
             "start": 30.16,
             "end": 35.67
           }
+        ],
+        "distractors": [
+          "spring"
         ]
       },
       {
@@ -793,9 +801,7 @@
         "forms": [
           "bridges"
         ],
-        "confusables": [
-          "signs"
-        ],
+        "confusables": [],
         "maxWords": 1,
         "source": "original",
         "contentVersion": 1,
@@ -818,6 +824,9 @@
             "start": 98.04,
             "end": 100.79
           }
+        ],
+        "distractors": [
+          "signs"
         ]
       }
     ],
@@ -866,9 +875,7 @@
         "forms": [
           "household"
         ],
-        "confusables": [
-          "supermarkets"
-        ],
+        "confusables": [],
         "maxWords": 1,
         "source": "original",
         "contentVersion": 1,
@@ -897,6 +904,9 @@
             "start": 15.47,
             "end": 18.28
           }
+        ],
+        "distractors": [
+          "supermarkets"
         ]
       },
       {
@@ -1003,9 +1013,7 @@
         "forms": [
           "definition"
         ],
-        "confusables": [
-          "introduction"
-        ],
+        "confusables": [],
         "maxWords": 1,
         "source": "original",
         "contentVersion": 1,
@@ -1028,6 +1036,9 @@
             "start": 58.45,
             "end": 63.1
           }
+        ],
+        "distractors": [
+          "introduction"
         ]
       },
       {
@@ -1087,9 +1098,7 @@
         "forms": [
           "reference"
         ],
-        "confusables": [
-          "timing"
-        ],
+        "confusables": [],
         "maxWords": 1,
         "source": "original",
         "contentVersion": 1,
@@ -1118,6 +1127,9 @@
             "start": 88.94,
             "end": 91.67
           }
+        ],
+        "distractors": [
+          "timing"
         ]
       }
     ],
@@ -1200,8 +1212,7 @@
         ],
         "forms": [],
         "confusables": [
-          "sunrise",
-          "midday"
+          "sunrise"
         ],
         "maxWords": 1,
         "source": "original",
@@ -1225,6 +1236,9 @@
             "start": 33.21,
             "end": 38.67
           }
+        ],
+        "distractors": [
+          "midday"
         ]
       },
       {
@@ -1385,7 +1399,8 @@
         ]
       }
     ],
-    "rest": 0.6
+    "rest": 0.6,
+    "acoustic": "room"
   },
   {
     "id": "t6",
@@ -1478,20 +1493,20 @@
           {
             "who": "speaker",
             "text": "To test his memory fairly, he couldn't use ordinary words.",
-            "start": 16.86,
-            "end": 19.97
+            "start": 17.26,
+            "end": 20.37
           },
           {
             "who": "speaker",
             "text": "Words have {meanings}, and anything that means something to you is easier to remember.",
-            "start": 20.32,
-            "end": 24.37
+            "start": 20.72,
+            "end": 24.77
           },
           {
             "who": "speaker",
             "text": "So he made up more than two thousand short syllables that meant nothing at all.",
-            "start": 24.72,
-            "end": 28.65
+            "start": 25.12,
+            "end": 29.05
           }
         ]
       },
@@ -1518,20 +1533,20 @@
           {
             "who": "speaker",
             "text": "He learned lists of these syllables, waited, and then checked how much was left.",
-            "start": 29.4,
-            "end": 33.39
+            "start": 30.2,
+            "end": 34.19
           },
           {
             "who": "speaker",
             "text": "What he found was that we forget very quickly at first. More than half was gone within an hour.",
-            "start": 33.74,
-            "end": 38.56
+            "start": 34.54,
+            "end": 39.36
           },
           {
             "who": "speaker",
             "text": "After that, though, the loss became much more {gradual}.",
-            "start": 38.91,
-            "end": 41.49
+            "start": 39.71,
+            "end": 42.29
           }
         ]
       },
@@ -1560,20 +1575,20 @@
           {
             "who": "speaker",
             "text": "Now, here's the useful part.",
-            "start": 42.24,
-            "end": 43.97
+            "start": 43.44,
+            "end": 45.17
           },
           {
             "who": "speaker",
             "text": "If you have an hour to study something, it's better to divide that hour over several days than to use it all at once.",
-            "start": 44.32,
-            "end": 50.08
+            "start": 45.52,
+            "end": 51.28
           },
           {
             "who": "speaker",
             "text": "We call this the spacing effect, and it's been found in subjects from vocabulary to {mathematics}.",
-            "start": 50.43,
-            "end": 55.53
+            "start": 51.63,
+            "end": 56.73
           }
         ]
       },
@@ -1603,20 +1618,20 @@
           {
             "who": "speaker",
             "text": "So why doesn't everybody study like this?",
-            "start": 56.28,
-            "end": 58.47
+            "start": 57.88,
+            "end": 60.07
           },
           {
             "who": "speaker",
             "text": "One reason is that it doesn't feel {effective}.",
-            "start": 58.82,
-            "end": 61.09
+            "start": 60.42,
+            "end": 62.69
           },
           {
             "who": "speaker",
             "text": "When you read the same page five times in one evening, it becomes easy, and you mistake that easy feeling for learning.",
-            "start": 61.44,
-            "end": 67.69
+            "start": 63.04,
+            "end": 69.29
           }
         ]
       },
@@ -1643,24 +1658,25 @@
           {
             "who": "speaker",
             "text": "What should you do, then?",
-            "start": 68.44,
-            "end": 69.67
+            "start": 70.44,
+            "end": 71.67
           },
           {
             "who": "speaker",
             "text": "Come back to the material just as you're beginning to forget it, and don't only read it again. Close the book and test yourself.",
-            "start": 70.02,
-            "end": 76.49
+            "start": 72.02,
+            "end": 78.49
           },
           {
             "who": "speaker",
             "text": "It's harder, and you'll make {mistakes}, but each one shows you what to practise next.",
-            "start": 76.84,
-            "end": 80.91
+            "start": 78.84,
+            "end": 82.91
           }
         ]
       }
     ],
-    "rest": 0.2
+    "rest": 0.6,
+    "acoustic": "room"
   }
 ]

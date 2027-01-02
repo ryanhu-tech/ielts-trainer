@@ -19,8 +19,11 @@ test.each([
   expect(grade(input, key(answer))).toBe(result);
 });
 
-test("uses word forms, confusable words and the word limit", () => {
+test("uses word forms, distractors, confusable words and the word limit", () => {
   expect(grade("books", key("book", { forms: ["books"] }))).toBe("inflection");
+  expect(grade("improvers", key("beginners", { distractors: ["improvers"] }))).toBe("distractor");
+  expect(grade("150", key(["85", "£85"], { distractors: ["150", "£150"] }))).toBe("distractor");
+  expect(grade("£150", key(["85", "£85"], { distractors: ["150", "£150"] }))).toBe("distractor");
   expect(grade("farm", key("form", { confusables: ["farm"] }))).toBe("confusable");
   expect(grade("the big bus", key("bus", { maxWords: 2 }))).toBe("over_limit");
 });

@@ -25,7 +25,8 @@ test("trial: six recorded questions, no key and no Google", async ({ page }) => 
   const outside = [];
   page.on("request", r => { if (/google/.test(r.url())) outside.push(r.url()); });
   await openApp(page);
-  await expect(page.locator("#talk svg")).toBeVisible();
+  await expect(page.locator("#talk .face img.base")).toBeVisible();
+  expect(await page.locator("#talk .face img.base").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   await fits(page);
   await page.locator("#talk").scrollIntoViewIfNeeded();
   await shot(page, "0-home");

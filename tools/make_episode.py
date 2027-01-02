@@ -31,6 +31,36 @@ def phone(x: np.ndarray) -> np.ndarray:
     return np.fft.irfft(spectrum * gain, len(x)).astype(np.float32)
 
 
+def room_pa(x: np.ndarray, snr_db: float = 21.0) -> np.ndarray:
+    """Subtle lecture-room reverb, mild PA speaker roll-off, and faint pink room tone."""
+    ir_len = int(0.065 * RATE)
+    t = np.arange(ir_len, dtype=np.float32) / RATE
+    rng = np.random.default_rng(7)
+    ir = np.zeros(ir_len, dtype=np.float32)
+    ir[0] = 1.0
+    ir[1:] = rng.standard_normal(ir_len - 1).astype(np.float32) * np.exp(-t[1:] * 52.0) * 0.055
+    # Early reflections from a small exam hall
+    for delay_ms, gain in ((13, 0.14), (27, 0.09), (44, 0.05)):
+        idx = int(delay_ms / 1000 * RATE)
+        if idx < ir_len:
+            ir[idx] += gain
+    ir /= np.sqrt(np.sum(ir**2))
+    n_fft = 1 << (len(x) + ir_len - 1).bit_length()
+    wet = np.fft.irfft(np.fft.rfft(x, n_fft) * np.fft.rfft(ir, n_fft), n_fft)[: len(x)]
+    # Gentle PA bandwidth shaping (180 Hz - 6.2 kHz)
+    spec, f = np.fft.rfft(wet), np.fft.rfftfreq(len(wet), 1 / RATE)
+    gain = 1 / (1 + (180 / np.maximum(f, 1)) ** 4) / (1 + (f / 6200) ** 6)
+    shaped = np.fft.irfft(spec * gain, len(wet)).astype(np.float32)
+    # Deterministic faint pink noise for non-sterile exam room ambience
+    white = rng.standard_normal(len(shaped)).astype(np.float32)
+    ws, wf = np.fft.rfft(white), np.fft.rfftfreq(len(white), 1 / RATE)
+    pink = np.fft.irfft(ws / np.sqrt(np.maximum(wf, 20.0)), len(white)).astype(np.float32)
+    sig_rms = np.sqrt(np.mean(shaped[np.abs(shaped) > 0.015] ** 2)) if np.any(np.abs(shaped) > 0.015) else 0.1
+    pink_rms = np.sqrt(np.mean(pink**2)) + 1e-9
+    noise_gain = sig_rms / (10 ** (snr_db / 20.0)) / pink_rms
+    return (shaped + pink * noise_gain).astype(np.float32)
+
+
 def level(x: np.ndarray, rms: float) -> np.ndarray:
     """Bring speech to one loudness, measured where somebody is talking."""
     loud = x[np.abs(x) > 0.02]
@@ -106,7 +136,7 @@ def clock() -> np.ndarray:
     return np.concatenate([np.concatenate([tick, silence(0.45), tock, silence(0.45)])] * 2 + [silence(0.1)])
 
 
-def render(tts: Kokoro, item: dict, cast: dict, over_phone: bool) -> tuple[np.ndarray, list[tuple[float, float]]]:
+def render(tts: Kokoro, item: dict, cast: dict, over_phone: bool, acoustic: str | None = None) -> tuple[np.ndarray, list[tuple[float, float]]]:
     out, times, music_from = silence(0.25), [], None
     # In a phone call the piano is heard down the line, otherwise in the room
     distant = phone if over_phone else (lambda x: x)
@@ -128,7 +158,11 @@ def render(tts: Kokoro, item: dict, cast: dict, over_phone: bool) -> tuple[np.nd
             out = np.concatenate([out, silence(line["pause"])])
         x, rate = tts.create(line["text"].replace("{", "").replace("}", ""), voice=who["voice"], speed=who["speed"], lang=who["accent"].lower())
         assert rate == RATE
-        x = level(phone(x) if who["phone"] else x, 0.13)
+        if who["phone"]:
+            x = phone(x)
+        elif acoustic == "room":
+            x = room_pa(x)
+        x = level(x, 0.13)
         start = len(out) / RATE
         out = np.concatenate([out, x])
         times.append((start, len(out) / RATE))
@@ -151,7 +185,7 @@ def sample(tts: Kokoro, speak: dict) -> None:
     # One sentence at a time: read as a whole it is rushed, without room to breathe
     x = silence(0.2)
     for sentence in re.split(r"(?<=[.?!])\s+", speak["sample"]):
-        voice, rate = tts.create(sentence, voice=speak["voice"], speed=0.84, lang=speak["accent"].lower())
+        voice, rate = tts.create(sentence, voice=speak["voice"], speed=0.94, lang=speak["accent"].lower())
         assert rate == RATE
         x = np.concatenate([x, voice, silence(0.5)])
     write(ROOT / "public" / speak["audio"], level(x, 0.13))
@@ -161,7 +195,7 @@ def sample(tts: Kokoro, speak: dict) -> None:
 def clips(tts: Kokoro, series: dict) -> None:
     cast, full = {c["id"]: c for c in series["cast"]}, silence(0)
     for item in series["items"]:
-        x, times = render(tts, item, cast, series.get("overPhone", False))
+        x, times = render(tts, item, cast, series.get("overPhone", False), series.get("acoustic"))
         x = np.concatenate([x, silence(series.get("rest", 0))])
         offset = len(full) / RATE
         for line, (start, end) in zip(item["lines"], times, strict=True):

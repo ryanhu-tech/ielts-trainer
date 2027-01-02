@@ -1,9 +1,9 @@
 import { wordsToDigits } from "./numbers";
 import { american } from "./spelling";
 
-export type Result = "correct" | "spelling" | "inflection" | "misheard" | "confusable" | "blank" | "over_limit";
+export type Result = "correct" | "spelling" | "inflection" | "misheard" | "confusable" | "distractor" | "blank" | "over_limit";
 
-export interface Key { accepted: string[]; forms: string[]; confusables: string[]; maxWords: number }
+export interface Key { accepted: string[]; forms: string[]; confusables: string[]; distractors?: string[]; maxWords: number }
 
 // Keep . , : / between digits, and keep currency and percent signs
 export const norm = (s: string): string => s.normalize("NFKC").toLowerCase()
@@ -52,11 +52,13 @@ export function grade(input: string, key: Key): Result {
   if (isNumber(key)) {
     // A number is one answer however many words it takes to write out
     if (gold.map(sameNumber).includes(sameNumber(x))) return "correct";
+    if (both(key.distractors ?? []).map(sameNumber).includes(sameNumber(x))) return "distractor";
     return both(key.confusables).map(sameNumber).includes(sameNumber(x)) ? "confusable" : "misheard";
   }
   if (x.split(" ").length > key.maxWords) return "over_limit";
   if (gold.includes(x)) return "correct";
   if (both(key.forms).includes(x)) return "inflection";
+  if (both(key.distractors ?? []).includes(x)) return "distractor";
   if (both(key.confusables).includes(x)) return "confusable";
   if (/\d/.test(x)) return "misheard";
   const r = Math.min(...gold.map(g => editDistance(x, g) / g.length));

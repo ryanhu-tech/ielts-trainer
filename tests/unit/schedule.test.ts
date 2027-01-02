@@ -35,9 +35,13 @@ test("maps results to error types", () => {
   expect(errorType("correct", null)).toBeNull();
   expect(errorType("over_limit", null)).toBeNull();
   expect(errorType("spelling", false)).toBe("spelling");
+  expect(errorType("distractor", true)).toBe("distractor");
   for (const r of ["misheard", "confusable", "blank"] as const) {
     expect(errorType(r, false)).toBe("vocab");
     expect(errorType(r, true)).toBe("misheard");
   }
   expect([outcome(true, 1), outcome(true, 2), outcome(false, 3)]).toEqual(["shaky", "solid", "wrong"]);
+  expect(outcome(true, 3, { firstKeyMs: 4200, backspaces: 0 })).toBe("shaky");
+  expect(outcome(true, 3, { firstKeyMs: 900, backspaces: 2 })).toBe("shaky");
+  expect(outcome(true, 3, { firstKeyMs: 900, backspaces: 1 })).toBe("solid");
 });

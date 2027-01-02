@@ -1,7 +1,7 @@
 import type { Result } from "./grade";
 
 export type Form = "dictation" | "spot" | "speak" | "write";
-export type ErrorType = "spelling" | "inflection" | "misheard" | "vocab" | "grammar";
+export type ErrorType = "spelling" | "inflection" | "misheard" | "vocab" | "grammar" | "distractor";
 export type Outcome = "solid" | "shaky" | "wrong";
 export type Confidence = 1 | 2 | 3; // 1 guess, 2 unsure, 3 certain
 
@@ -16,6 +16,8 @@ export interface Review {
 
 export const LADDER = [1, 3, 7, 14, 30, 60]; // days
 export const REPAIR_STEP = 3;                // the 14-day review must itself be passed
+export const SLOW_FIRST_KEY_MS = 3500;
+export const HESITANT_BACKSPACES = 2;
 
 export const REQUIRED: Record<ErrorType, Form[]> = {
   spelling:   ["dictation", "write"],
@@ -23,18 +25,25 @@ export const REQUIRED: Record<ErrorType, Form[]> = {
   misheard:   ["dictation"],
   vocab:      ["dictation", "spot"],
   grammar:    ["dictation", "spot", "speak", "write"],
+  distractor: ["dictation"],
 };
 
 // grade() result -> error type; null means "log the attempt, create no error"
 export function errorType(result: Result, knewWord: boolean | null): ErrorType | null {
   if (result === "correct" || result === "over_limit") return null;
-  if (result === "spelling" || result === "inflection") return result;
+  if (result === "spelling" || result === "inflection" || result === "distractor") return result;
   return knewWord === false ? "vocab" : "misheard";
 }
 
-export function outcome(correct: boolean, confidence: Confidence): Outcome {
+export function outcome(
+  correct: boolean,
+  confidence: Confidence,
+  metrics?: { firstKeyMs: number | null; backspaces: number },
+): Outcome {
   if (!correct) return "wrong";
-  return confidence === 1 ? "shaky" : "solid";
+  // Correct but slow to start or heavily edited means retrieval is not yet automatic
+  const hesitant = (metrics?.firstKeyMs ?? 0) > SLOW_FIRST_KEY_MS || (metrics?.backspaces ?? 0) >= HESITANT_BACKSPACES;
+  return confidence === 1 || hesitant ? "shaky" : "solid";
 }
 
 export function addDays(day: string, n: number): string {

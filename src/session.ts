@@ -3,7 +3,7 @@ import type { Key, Result } from "./grade";
 import type { Confidence, ErrorType, Form, Review } from "./schedule";
 import { errorType } from "./schedule";
 
-export interface Item extends Key { id: string; part: number; audio: string; prompt: string; transcript: string; zh?: string; wordZh?: string; lines?: Line[] }
+export interface Item extends Key { id: string; part: number; audio: string; prompt: string; transcript: string; accent?: string; focus?: [number, number]; zh?: string; wordZh?: string; lines?: Line[] }
 
 // new and review count towards the score; retry and extra are practice only
 export type Kind = "new" | "review" | "retry" | "extra";
@@ -58,7 +58,7 @@ export function planToday(items: Item[], attempts: Attempt[], errors: ErrorRecor
   const byId = new Map(items.map(i => [i.id, i]));
   const ask = (item: Item, kind: Kind): Question => ({ item, kind, retries: 0 });
   const due = errors
-    .filter(e => e.due <= today && e.nextForm !== null && byId.has(e.itemId))
+    .filter(e => !e.repaired && e.due <= today && e.nextForm !== null && byId.has(e.itemId))
     // Certain but wrong comes first: the learner cannot notice those alone
     .sort((a, b) => Number(b.highConfidence) - Number(a.highConfidence) || a.due.localeCompare(b.due))
     .slice(0, REVIEWS_PER_DAY)

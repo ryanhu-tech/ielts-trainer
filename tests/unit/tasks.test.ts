@@ -5,7 +5,8 @@ import type { StoredRow } from "../../src/db";
 import type { Episode } from "../../src/episode";
 import { fluency } from "../../src/pauses";
 import type { Attempt, ErrorRecord } from "../../src/session";
-import { codeFor, didShare, finishedAt, halves, isRight, lockAfter, newPlayerId, nextPart, partnerRow, questionsOf, readCode, readingScore, rescued, stages, taskRows } from "../../src/tasks";
+import { markedRanges } from "../../src/read";
+import { codeFor, completeForm, didShare, finishedAt, halves, isRight, lockAfter, newPlayerId, nextPart, partnerRow, questionsOf, readCode, readingScore, rescued, stages, targetWordsFor, taskRows, usedTargetWords } from "../../src/tasks";
 
 const episodes: Episode[] = JSON.parse(readFileSync("public/episodes.json", "utf8"));
 const [ep] = episodes;
@@ -61,10 +62,22 @@ test("every reading question can be answered from its passage", () => {
   }
 });
 
-test("a reading gap wants one word, spelt right", () => {
+test("a reading gap wants one word by default, or up to maxWords when configured", () => {
   const g = episodes[0].read.groups[1], nails = g.questions[2];
   expect(["nails", " Nails ", "NAILS"].every(x => isRight(g, nails, x))).toBe(true);
   expect(["nail", "nailes", "the nails", "stairs"].some(x => isRight(g, nails, x))).toBe(false);
+  expect(isRight({ ...g, maxWords: 2 }, { ...nails, answer: "old house" }, "old house")).toBe(true);
+  expect(isRight(g, { ...nails, answer: "old house" }, "old house")).toBe(false);
+});
+
+test("markedRanges prevents duplicated or dropped text when evidence spans overlap", () => {
+  const text = "Alpha beta gamma delta epsilon.";
+  const spans = markedRanges(text, [
+    { at: 0, len: 16, n: 1 },
+    { at: 6, len: 16, n: 2 },
+  ]);
+  expect(spans.map(s => s.text).join("")).toBe(text);
+  expect(spans.filter(s => s.kind === "mark").map(s => s.n)).toEqual([1, 2]);
 });
 
 test("an episode is finished when all four parts are, at the time of the last one", () => {
@@ -144,5 +157,28 @@ test("writing slips are found, and correct writing is left alone", () => {
   expect(fixes("I don't need many informations.")).toEqual(["don't", "informations"]);
   expect(fixes(`${"word ".repeat(36)}end.`.replace("word", "Word"))).toContain("Word word word word word ...");
   expect(fixes("I had had a useful, one-hour talk at a university in the U.S. Dr. Smith's advice was that that rule, e.g. rule 3.5, is a one-off. Is it? Yes!")).toEqual([]);
+  expect(fixes("Although it rained but we went out.")).toHaveLength(1);
+  expect(fixes("Because I was late so I ran.")).toHaveLength(1);
+  expect(fixes("I very like this song.")).toEqual(["very like"]);
+  expect(fixes("Students learn a lot of knowledge online.")).toHaveLength(1);
+  expect(fixes("Please open the light now.")).toEqual(["open the light"]);
   expect(countWords("It's a well-known fact: 3 dogs.")).toBe(6);
+});
+
+test("cross-modal target words ignore numbers and advance repair state", () => {
+  const err = (id: string, right: string, type: ErrorRecord["type"], passed: ErrorRecord["passed"] = []): ErrorRecord => ({
+    id, itemId: id, wrong: "x", right, type, passed, step: 0, due: "2027-01-03", nextForm: "dictation", repaired: false, highConfidence: false, createdAt: "2027-01-01T00:00:00Z", updatedAt: "2027-01-01T00:00:00Z",
+  });
+  const list = [err("1", "315", "misheard"), err("2", "accommodation", "spelling"), err("3", "corridor", "spelling", ["write"])];
+  const targets = targetWordsFor(list, "write");
+  expect(targets.map(e => e.right)).toEqual(["accommodation"]);
+  expect(usedTargetWords("I stayed in good accommodation.", targets).map(e => e.id)).toEqual(["2"]);
+  const updated = completeForm(list, ["2"], "write", "2027-01-02");
+  expect(updated[0].passed).toContain("write");
+  const extras = taskRows([
+    { id: "b", milestone: "task", itemId: "blitz", skill: "listen", input: "", seconds: 10, createdAt: "2027-01-02T01:00:00Z" } as StoredRow,
+    { id: "s", milestone: "task", itemId: "spot", skill: "write", input: "", seconds: 10, createdAt: "2027-01-02T01:00:00Z" } as StoredRow,
+    { id: "t1", milestone: "task", itemId: "task1-line", skill: "write", input: "", seconds: 10, createdAt: "2027-01-02T01:00:00Z" } as StoredRow,
+  ]);
+  expect(didShare([ep], [], extras, "2027-01-02")).toBe(false);
 });

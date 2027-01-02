@@ -26,6 +26,11 @@ export function slips(text: string): Slip[] {
   all(/\p{L}+\s+[,.;?!]/gu, () => "標點前面不用空格");
   all(/\b\w+(?:n['’]t|['’](?:re|ve|ll|m))\b/gi, () => "正式作文寫完整，例如 don't 寫成 do not");
   all(/\ba\s+(?!one\b|once\b|eu)[aeio]\w*/gi, () => "母音開頭前面用 an");
+  all(/\b(?:although|though|even though)\b[^.?!]{1,120}\bbut\b/gi, () => "although 和 but 不能同時用，刪掉其中一個");
+  all(/\bbecause\b[^.?!]{1,120}\bso\b/gi, () => "because 和 so 不能同時用，刪掉其中一個");
+  all(/\bvery\s+(?:like|love|enjoy|hate|want|need|agree|disagree)\b/gi, () => "very 不能直接修飾動詞，改用 really 或 strongly");
+  all(/\b(?:learn|study)\s+(?:a\s+lot\s+of\s+|more\s+|new\s+)?knowledge\b/gi, () => "英文不說 learn knowledge，改用 gain knowledge 或 learn skills");
+  all(/\b(?:open|close)\s+the\s+(?:light|lights|tv|television|computer|air\s+conditioner)\b/gi, () => "開關電器用 turn on / turn off，不用 open / close");
   all(/\b\w+s\b/gi, m => {
     const right = UNCOUNTABLE[m[0].toLowerCase()];
     return right ? `不可數，寫成 ${right}` : null;

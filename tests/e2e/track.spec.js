@@ -15,8 +15,12 @@ test("one recording, six gaps: keys, blanks, where the listener got lost, review
   await page.locator("#open-track").click();
   await expect(page.locator("#main")).toContainText("開始播放");
   await expect(page.locator(".fill").first()).toBeDisabled();
+  await page.locator('.pos-tag[data-gap="0"]').click();
+  await expect(page.locator('.pos-tag[data-gap="0"]')).toHaveText("單數名");
   await shot(page, "1-preview");
   await page.locator("#main").click();
+  await expect(page.locator('.pos-tag[data-gap="0"]')).toBeVisible();
+  await expect(page.locator('.pos-tag[data-gap="1"]')).toBeHidden();
   await expect(page.locator(".fill").first()).toBeFocused();
   await expect(page.locator("#main")).toHaveText("交卷");
   // Right, misspelt, then three lost in a row, then right
@@ -50,6 +54,7 @@ test("one recording, six gaps: keys, blanks, where the listener got lost, review
   expect(errors.map(e => e.right).sort()).toEqual([answers[1], answers[2], answers[3], answers[4]].sort());
 
   // Doing it again is practice only
+  await page.locator("#tab-library").click();
   await page.locator("#tracks summary").click();
   await expect(page.locator("#tracks li").nth(1)).toContainText("下次做這段");
   await page.locator("#tracks li button").first().click();
